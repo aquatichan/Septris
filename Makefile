@@ -60,6 +60,12 @@ web:
 	$(PY) scripts/13_web_export.py
 	$(PY) scripts/16_lite_model.py
 
+budget:  # docs/tasks/02_budget_slider.md
+	$(PY) scripts/20_budget_sweep.py
+
+replay:  # docs/tasks/01_shift_replay.md
+	$(PY) scripts/21_replay_export.py
+
 compare:
 	$(PY) scripts/11_compare_models.py
 
