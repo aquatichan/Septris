@@ -2,6 +2,10 @@
 // examples and commands to the shared state.
 import { loadData, beds, slotAt, shiftLabel, ordinal } from "./data.js";
 import { FIELDS, EXAMPLES, loadLite, liteRisk, rebuild, admit, addReading, discharge } from "./manual.js";
+import { mountReplay } from "./ui/replay.js";
+import { publishedBudget, mountBudget } from "./ui/budget.js";
+import { inputsFor, mountWhatIf } from "./ui/whatif.js";
+import { familiarity, guardText } from "./familiarity.js";
 import { state, set, subscribe } from "./store.js";
 import { createWorld } from "./scene/world.js";
 import { createBeds } from "./scene/beds.js";
@@ -127,6 +131,16 @@ async function main() {
     },
   });
   const lite = await loadLite();
+  const budget = await fetch("data/budget.json").then(r => r.ok ? r.json() : null).catch(() => null) ?? publishedBudget(data.results);
+  const budgetSelection = {};
+  new ResizeObserver(() => {
+    const zoom = Number(getComputedStyle($("page")).zoom) || 1;
+    $("page").style.setProperty("--page-top", ($("hud").getBoundingClientRect().bottom / zoom) + "px");
+  }).observe($("hud"));
+  const replay = await fetch("data/replay.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  document.querySelector('[data-page="replay"]').hidden = !replay;
+  let closeReplay;
+  data.guard = await fetch("data/familiarity.json").then(r => r.ok ? r.json() : null).catch(() => null);
   data.lite = lite;
   data.manual = [];
   const TOUR = tourSlot(data);
@@ -219,7 +233,33 @@ async function main() {
     if (state.page !== render.lastPage) { $("page").scrollTop = 0; render.lastPage = state.page; }
     if (state.page && views.mode) { views.exit(false); syncViews(null); }
     document.querySelectorAll(".pg").forEach((b) => b.classList.toggle("on", b.dataset.page === state.page));
-    if (state.page === "results") $("pageBody").innerHTML = resultsHTML(data);
+    if (state.page !== "replay" && closeReplay) { closeReplay(); closeReplay = null; }
+    if (state.page === "replay" && !closeReplay) {
+      $("pageBody").innerHTML = '<section id="replayPanel"></section>';
+      closeReplay = mountReplay($("replayPanel"), { replay, data, onSelectBed: (i, bed, reveal) => {
+        const historical = { ...data, overlay:null };
+        const original = beds(historical, i).find(r => r.bed === bed);
+        if (beds(data, i).find(r => r.bed === bed)?.p !== original.p) {
+          const chart = { ...state, slot:i, selectedBed:bed, showKey:reveal };
+          const dialog = document.createElement("dialog");
+          dialog.className = "modalbox";
+          dialog.innerHTML = '<button class="btn">Close chart</button><p>Historical ward replay</p>' + patientHTML(historical, chart);
+          dialog.querySelectorAll("[data-action]").forEach(b => b.remove());
+          dialog.querySelector("button").onclick = () => dialog.close();
+          dialog.onclose = () => dialog.remove();
+          document.body.append(dialog);
+          dialog.showModal();
+          drawBedChart(historical, chart, dialog.querySelector("canvas"));
+          return;
+        }
+        goSlot(i, { page: "", playing:false, focus:null, showKey:reveal });
+        selectBed(bed);
+      } });
+    }
+    if (state.page === "results") {
+      $("pageBody").innerHTML = resultsHTML(data);
+      mountBudget($("budgetPanel"), { budget, mainK:data.meta.k, selection:budgetSelection });
+    }
     if (state.page === "model") $("pageBody").innerHTML = modelHTML(data);
     if (state.page === "faq") $("pageBody").innerHTML = faqHTML(data);
     // running tally of early predictions
@@ -303,16 +343,21 @@ async function main() {
     return Object.fromEntries(FIELDS.map((f) => [f.key, fval(`f_${f.key}`) === "" ? "" : Number(fval(`f_${f.key}`))]));
   }
   function refreshEstimate() {
-    const age = editing ? editing.age : Number(fval("f_age")) || 65;
+    const age = editing ? editing.age : fval("f_age") === "" ? null : Number(fval("f_age"));
     const sex = editing ? editing.sex : $("f_sex").value;
-    const filled = FIELDS.filter((f) => fval(`f_${f.key}`) !== "").length;
+    const filled = FIELDS.filter((f) => lite.fields.includes(f.key) && fval(`f_${f.key}`) !== "").length;
     const pct = liteRisk(lite, { ...formValues(), Age: age, Male: sex === "M" ? 1 : 0 });
     const tier = pct >= 95 ? ["high", "High"] : pct >= 80 ? ["med", "Medium"] : ["low", "Low"];
     const el = $("admitEstimate");
     el.className = `estimate ${tier[0]}`;
     el.innerHTML = filled
-      ? `Estimated sepsis risk: <b>${pct} of 100</b> · ${tier[1]} · from ${filled} of ${FIELDS.length} readings`
+      ? `Estimated sepsis risk: <b>${pct} of 100</b> · ${tier[1]} · from ${filled} of ${FIELDS.filter(f => lite.fields.includes(f.key)).length} model readings`
       : `<span class="muted">Enter at least one reading to see the estimated risk.</span>`;
+    if (filled && data.guard) {
+      const note = document.createElement("p");
+      note.textContent = guardText(familiarity(formValues(), data.guard));
+      el.append(note);
+    }
   }
   function openAdmit(m = null) {
     editing = m;
@@ -361,7 +406,7 @@ async function main() {
   }
   function closeAdmit() { $("admit").hidden = true; editing = null; }
   $("admitFields").innerHTML = FIELDS.map((f) => `<label>${f.label} <span>${f.unit}</span>
-    <input id="f_${f.key}" type="number" inputmode="decimal" min="${f.min}" max="${f.max}" step="${f.step ?? 1}" placeholder="${f.lab ? "not measured" : `typical ${lite.typical[f.key]}`}"></label>`).join("");
+    <input id="f_${f.key}" type="number" inputmode="decimal" min="${f.min}" max="${f.max}" step="any" placeholder="${f.lab ? "not measured" : `${lite.typical[f.key] == null ? "not measured" : "typical " + lite.typical[f.key]}`}"></label>`).join("");
   $("admitExamples").innerHTML = Object.entries(EXAMPLES).map(([k, e]) => `<button type="button" class="btn" data-example="${k}">${e.label}</button>`).join("");
   $("admitExamples").onclick = (e) => {
     const ex = EXAMPLES[e.target.dataset.example];
@@ -379,24 +424,23 @@ async function main() {
     e.preventDefault();
     const values = formValues();
     const err = (msg) => { $("admitError").textContent = msg; $("admitError").hidden = false; };
-    if (!FIELDS.some((f) => values[f.key] !== "")) return err("Enter at least one reading so the patient can be scored.");
-    for (const f of FIELDS) {
-      const v = values[f.key];
-      if (v !== "" && (Number.isNaN(v) || v < f.min || v > f.max)) return err(`${f.label} should be between ${f.min} and ${f.max} ${f.unit}.`);
+    for (const input of $("admitForm").querySelectorAll("input[type=number]")) {
+      if (editing && $("admitWho").contains(input)) continue;
+      if (!input.checkValidity()) { input.reportValidity(); return err(input.validationMessage); }
     }
     const hour = slotAt(data, state.slot).unit_hour;
     let bed;
-    if (editing) {
-      addReading(editing, hour, values);
-      bed = editing.bed;
-    } else {
-      const age = Number(fval("f_age")), stay = Number(fval("f_stay"));
-      if (!(age >= 18 && age <= 110)) return err("Age should be between 18 and 110.");
-      if (!(stay >= 6 && stay <= 240)) return err("Expected stay should be between 6 and 240 hours.");
-      bed = Number($("f_bed").value);
-      audio.chime("admit");
-      admit(data, { name: fval("f_name"), age, sex: $("f_sex").value, bed, stay: Math.round(stay), values, hour });
-    }
+    try {
+      if (editing) {
+        addReading(editing, hour, values);
+        bed = editing.bed;
+      } else {
+        bed = Number($("f_bed").value);
+        admit(data, { name: fval("f_name"), age: fval("f_age") === "" ? null : Number(fval("f_age")),
+          sex: $("f_sex").value, bed, stay: Number(fval("f_stay")), values, hour });
+        audio.chime("admit");
+      }
+    } catch (error) { return err(error.message); }
     rebuild(data, lite);
     closeAdmit();
     set({ manualVersion: state.manualVersion + 1, selectedBed: bed, tab: "patient", page: "", focus: null });
@@ -404,10 +448,27 @@ async function main() {
   };
   $("tab-patient").onclick = (e) => {
     const act = e.target.dataset.manual;
-    if (!act) return;
     const s = slotAt(data, state.slot);
     const r = beds(data, state.slot).find((x) => x.bed === (state.selectedBed ?? s.bed));
-    const m = r && data.patients[r.p]?.record;
+    if (!r) return;
+    if (e.target.dataset.action === "whatif") {
+      mountWhatIf($("tab-patient").querySelector("[data-experiment]"), { data, lite, bed: r.bed, slot: state.slot });
+      return;
+    }
+    if (e.target.dataset.action === "rescore") {
+      const snapshot = { ...data, patients: Object.assign([], data.patients) };
+      rebuild(snapshot, lite);
+      const replayed = beds(snapshot, state.slot).find(x => x.p === r.p);
+      const score = r.manual ? liteRisk(lite, inputsFor(data, r, lite)) : data.patients[r.p].risk[r.record_hour];
+      const rank = n => n || "recently reviewed";
+      $("tab-patient").querySelector("[data-repeat]").textContent =
+        (r.manual ? "Recomputed from entered readings" : "Replayed from the stored historical score") +
+        `: ${r.percentile} → ${score}, rank ${rank(r.rank)} → ${rank(replayed.rank)}` +
+        (score === r.percentile && replayed.rank === r.rank ? " ✓" : " (changed)");
+      return;
+    }
+    if (!act) return;
+    const m = data.patients[r.p]?.record;
     if (!m) return;
     if (act === "update") openAdmit(m);
     if (act === "discharge") {
@@ -441,7 +502,7 @@ async function main() {
     const b = e.target.closest("[data-bed]");
     if (b) selectBed(Number(b.dataset.bed));
   };
-  document.querySelectorAll(".pg").forEach((b) => (b.onclick = () => set({ page: b.dataset.page })));
+  document.querySelectorAll(".pg").forEach((b) => (b.onclick = () => set({ page: b.dataset.page, playing: false, tourStep: null })));
   $("pageClose").onclick = () => set({ page: "" });
   $("pageBody").onclick = (e) => {
     const b = e.target.closest("[data-k]");

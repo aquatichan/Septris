@@ -558,3 +558,16 @@ body.paged .tour, body.paged .note { display: none !important; }
 .ed-pull { clear: none; background: rgba(14, 36, 50, 0.9); border-left: 4px solid var(--warn); border-radius: 8px; padding: 14px 18px; margin: 6px 0 18px; }
 .ed-pull .eyebrow { color: var(--warn); margin-bottom: 6px; }
 .ed-pull p { margin: 0 !important; font-size: 16.5px !important; }
+
+.replay-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.replay-columns ol { padding-inline-start: 1.6em; }
+.replay-columns li { margin-block: .5em; }
+#budgetPanel svg { display: block; width: 100%; max-width: 42rem; font-size: 12px; }
+#budgetPanel input[type=range] { display: block; width: min(100%,32rem); }
+@media (max-width: 700px) { .replay-columns { grid-template-columns: 1fr; } }
+body.paged .page { top: var(--page-top, 150px); padding-top: 12px; }
+@media (max-width: 860px) {
+  body.paged .hud .viewbar, body.paged .hud .add { display: none; }
+  .hud-top .pages { max-width: 100%; overflow-x: auto; }
+  .pg { white-space: nowrap; }
+}

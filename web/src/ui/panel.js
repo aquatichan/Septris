@@ -6,6 +6,7 @@
 //   model     what is inside Septris and how it was tested
 //   faq       plain questions and answers
 import { beds, slotAt, ordinal, VERDICT, whatHappened } from "../data.js";
+import { bedGuard, guardText } from "../familiarity.js";
 import { FIELDS } from "../manual.js";
 import { drawChart, chartLegend } from "./chart.js";
 
@@ -174,7 +175,10 @@ export function patientHTML(data, st) {
       <div><span>Highest so far</span><b>${peak} of 100</b></div>
     </div>
     <p class="small muted">${tier.name} risk: ${tier.note}. ${r.snoozed ? "Skipped for now because it was checked in the last 12 hours." : r.picked ? "Septris recommends checking this bed now." : `${r.rank - 1} bed${r.rank - 1 === 1 ? " is" : "s are"} ahead of it in line.`}</p>
+    <p class="small">${esc(guardText(bedGuard(data, r)))}</p>
     ${why}
+    <div class="row"><button class="btn" data-action="rescore">Re-score</button><button class="btn" data-action="whatif">What if…?</button></div>
+    <p data-repeat aria-live="polite"></p><section data-experiment></section>
     <h3>Latest readings</h3>
     <table class="res vit"><tbody>${rows.map(([name, x, unit, tr]) => `<tr><td>${name}</td><td class="n">${x ? `${x.v} ${unit}` : "not measured"}</td><td class="muted small">${x ? when(x) : ""}${tr ? ` · ${tr}` : ""}</td></tr>`).join("")}</tbody></table>
     <h3>Check history</h3>
@@ -186,8 +190,7 @@ export function patientHTML(data, st) {
     ${chartLegend(st.showKey)}`;
 }
 
-export function drawBedChart(data, st) {
-  const c = document.getElementById("bedChart");
+export function drawBedChart(data, st, c = document.getElementById("bedChart")) {
   if (!c) return;
   const s = slotAt(data, st.slot);
   const bed = st.selectedBed ?? s.bed;
@@ -207,7 +210,7 @@ export function queueHTML(data, st) {
       return `<button class="qrow ${x.picked ? "top" : ""}" data-bed="${x.bed}">
         <span class="rank">${x.snoozed ? "–" : x.rank}</span><b>Bed ${x.bed}</b>
         <div class="bar"><i class="${stt.cls}" style="width:${x.percentile}%"></i></div>
-        <span class="num">${x.percentile}</span><span class="pill ${stt.cls}">${x.picked ? "Check now" : x.snoozed ? "Checked" : TIER[x.tier].name}</span></button>`;
+        <span class="num">${x.percentile}</span><span class="pill ${stt.cls}">${x.picked ? "Check now" : x.snoozed ? "Checked" : TIER[x.tier].name}</span><small style="grid-column:2/-1">${esc(guardText(bedGuard(data, x)))}</small></button>`;
     }).join("")}</div>
     <p class="small"><b>This order only holds for this moment.</b> Before the next chart check, every bed is scored again with its newest data. So the bed that is 2nd now is often not the next one checked.</p>
     <p class="small muted">The risk score runs from 0 to 100. It shows how worrying this hour looks compared with past ICU hours (100 = most worrying). Beds checked in the last 12 hours go to the bottom, so the nurse isn't sent back to the same patient.</p>`;

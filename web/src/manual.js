@@ -13,12 +13,14 @@
 // to { rows, slot }. beds() and slotAt() in data.js read the overlay first,
 // so the scene and every panel see entered patients without special cases.
 
+// Vital bounds from api/schemas.py. Lab limits are the entry form’s existing bounds.
 export const FIELDS = [
-  { key: "HR", label: "Heart rate", unit: "bpm", min: 20, max: 250, series: "hr" },
-  { key: "MAP", label: "Blood pressure (MAP)", unit: "mmHg", min: 20, max: 200, series: "map" },
-  { key: "Resp", label: "Breathing rate", unit: "/min", min: 4, max: 70, series: "resp" },
-  { key: "Temp", label: "Temperature", unit: "°C", min: 30, max: 43, step: 0.1, series: "temp" },
-  { key: "O2Sat", label: "Oxygen saturation", unit: "%", min: 50, max: 100 },
+  { key: "HR", label: "Heart rate", unit: "bpm", min: 10, max: 300, series: "hr" },
+  { key: "SBP", label: "Systolic blood pressure", unit: "mmHg", min: 20, max: 300 },
+  { key: "MAP", label: "Blood pressure (MAP)", unit: "mmHg", min: 10, max: 250, series: "map" },
+  { key: "Resp", label: "Breathing rate", unit: "/min", min: 1, max: 100, series: "resp" },
+  { key: "Temp", label: "Temperature", unit: "°C", min: 20, max: 45, step: 0.1, series: "temp" },
+  { key: "O2Sat", label: "Oxygen saturation", unit: "%", min: 0, max: 100 },
   { key: "Lactate", label: "Lactate", unit: "mmol/L", min: 0.1, max: 25, step: 0.1, lab: true },
   { key: "WBC", label: "White blood cells", unit: "×10³/µL", min: 0.1, max: 100, step: 0.1, lab: true },
   { key: "Creatinine", label: "Creatinine", unit: "mg/dL", min: 0.1, max: 20, step: 0.1, lab: true },
@@ -155,6 +157,12 @@ let nextId = 1;
 
 /** Adds a patient. Returns the new record. `values` holds the form's readings. */
 export function admit(data, { name, age, sex, bed, stay, values, hour }) {
+  validateValues(values);
+  if (age === "" || age == null || !Number.isFinite(Number(age)) || age < 0 || age > 130)
+    throw new RangeError("Enter an age from 0 to 130.");
+  if (!Number.isInteger(stay) || stay < 6 || stay > 240) throw new RangeError("Enter a whole stay from 6 to 240 hours.");
+  if (!Number.isInteger(hour) || hour < 0 || !Number.isInteger(bed) || bed < 1 || bed > 20)
+    throw new RangeError("Choose a valid admission hour and bed.");
   data.manual = data.manual || [];
   // one entered patient per bed at a time: a new arrival ends the previous one's stay
   for (const m of data.manual) if (m.bed === bed && m.admit + m.stay > hour) m.stay = Math.max(0, hour - m.admit);
@@ -164,8 +172,23 @@ export function admit(data, { name, age, sex, bed, stay, values, hour }) {
   return m;
 }
 
+export function validateValues(values) {
+  let count = 0;
+  for (const field of FIELDS) {
+    const value = values[field.key];
+    if (value == null || value === "") continue;
+    if (!Number.isFinite(Number(value)) || value < field.min || value > field.max)
+      throw new RangeError(field.label + " must be between " + field.min + " and " + field.max + " " + field.unit + ".");
+    count++;
+  }
+  if (!count) throw new RangeError("Enter at least one reading.");
+}
+
 export function addReading(m, hour, values) {
-  m.readings = m.readings.filter((r) => r.hour !== hour);
+  validateValues(values);
+  if (!Number.isInteger(hour) || hour <= m.readings.at(-1).hour)
+    throw new RangeError("Choose a review time later than the last saved reading.");
+  if (hour >= m.admit + m.stay) throw new RangeError("This reading is beyond the patient’s stay.");
   m.readings.push({ hour, values });
   m.readings.sort((a, b) => a.hour - b.hour);
 }
@@ -178,9 +201,9 @@ export function discharge(data, m, hour) {
 /** Ready-made examples so the form can be tried in one click. */
 export const EXAMPLES = {
   worrying: { label: "Fill in: early warning signs", name: "Example: early warning signs", age: 71, sex: "M",
-    values: { HR: 118, MAP: 62, Resp: 26, Temp: 38.6, O2Sat: 92, Lactate: 3.4, WBC: 17.5, Creatinine: 1.9, Platelets: 110 } },
+    values: { HR: 118, SBP: 92, MAP: 62, Resp: 26, Temp: 38.6, O2Sat: 92, Lactate: 3.4, WBC: 17.5, Creatinine: 1.9, Platelets: 110 } },
   stable: { label: "Fill in: stable patient", name: "Example: stable patient", age: 54, sex: "F",
-    values: { HR: 76, MAP: 84, Resp: 15, Temp: 36.9, O2Sat: 98, Lactate: "", WBC: 8.2, Creatinine: 0.8, Platelets: 240 } },
+    values: { HR: 76, SBP: 117, MAP: 84, Resp: 15, Temp: 36.9, O2Sat: 98, Lactate: "", WBC: 8.2, Creatinine: 0.8, Platelets: 240 } },
 };
 
 export { BY_KEY };

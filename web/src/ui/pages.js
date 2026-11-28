@@ -75,6 +75,7 @@ export function resultsHTML(data) {
     ${masthead("Results", "How well it works",
       "Twenty beds, five chart checks a shift, and every pick checked against what the patient's record shows happened next.", ticker)}
 
+    <section class="ed-sec" id="budgetPanel"></section>
     <section class="ed-sec">
       <h2>Which patients are caught early?</h2>
       ${barFigure(1, `Caught early at Hospital A (${A.septris.eligible} eligible sepsis cases)`, rows("A", "B"),

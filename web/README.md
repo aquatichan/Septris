@@ -61,3 +61,7 @@ show me a false alarm · why? · answer key on/off · results · start tour
 ## Credits
 
 - Night-sky background: shader adapted from the **Galaxy** background in [React Bits](https://reactbits.dev/backgrounds/galaxy) by David Haz (MIT + Commons Clause), ported to a three.js material in `src/scene/galaxy.js`.
+
+Run the browser-model regression checks with `node web/tests/whatif.test.mjs`.
+The Results slider reads `data/budget.json` from the frozen-model sweep.
+The shift replay reads `data/replay.json`. Both run entirely in the browser.

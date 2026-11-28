@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { rerank } from "../src/ui/whatif.js";
+import { familiarity } from "../src/familiarity.js";
+import { admit, addReading } from "../src/manual.js";
+import { picksUpTo } from "../src/ui/replay.js";
+import { series,publishedBudget } from "../src/ui/budget.js";
+const load = name => JSON.parse(readFileSync(new URL("../data/" + name + ".json", import.meta.url)));
+const lite = load("lite");
+const stable = {...lite.typical}, changed = {...stable, HR:145};
+const rows = [{bed:2,values:stable},{bed:1,values:stable}];
+const before = structuredClone(rows);
+assert.equal(rerank(rows,null,lite)[0].bed,1);
+const ranking = rerank(rows,{bed:2,values:changed},lite);
+assert.equal(ranking[0].bed,2);
+assert.deepEqual(ranking,rerank(rows,{bed:2,values:changed},lite));
+assert.deepEqual(rows,before);
+const guard = load("familiarity"), valid = Object.fromEntries(Object.entries(guard.ranges).map(([k,[a,b]])=>[k,(a+b)/2]));
+assert.equal(familiarity(valid,guard).status,"within_validated_range");
+assert.equal(familiarity({...valid,Temp:41,Lactate:15},guard).status,"unfamiliar_pattern");
+assert.equal(familiarity(valid,guard,{HR:3}).status,"insufficient_data");
+const data = {overlay:new Map([[0,"original"]])};
+const input = {bed:1,stay:12,hour:4,age:65,sex:"M",values:{HR:76}};
+const record = admit(data,input);
+addReading(record,6,input.values);
+const snapshot = structuredClone(data);
+for (const [hour,values] of [[5,input.values],[6,input.values],[16,input.values],[7,{HR:900}],[7,{HR:"x"}],[7,{}]]) {
+  assert.throws(()=>addReading(record,hour,values));
+  assert.deepEqual(data,snapshot);
+}
+assert.throws(()=>admit(data,{...input,age:""}));
+assert.deepEqual(data,snapshot);
+const shift=load("replay").shifts.typical;
+assert.ok(picksUpTo(shift,"septris",0).every(x=>!("verdict" in x)));
+assert.ok(picksUpTo(shift,"septris",11,true).every(x=>x.verdict));
+const published = publishedBudget(load("septris").results);
+assert.equal(series(published,"A","other")[0].points.at(-1).estimate.caught,published.A[5].septris_new_hospital.caught);

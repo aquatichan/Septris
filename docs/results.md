@@ -184,3 +184,11 @@ Admission order 1, 3 reviews per shift. Lab times are result times, not order ti
 - **False alert:** p008132, a 336-hour stay with 24 false reviews and no recorded onset.
 
 Open both in the app (Review round → jump buttons).
+
+## Interactive comparisons
+
+The Results slider holds the test hospital fixed while changing the number of reviews, with five reviews per shift as the main budget and the pre-registered three alongside. The training-hospital switch uses the other hospital’s frozen model on those same patients. The displayed intervals describe each method individually. They are not paired intervals for differences. The full sweep uses the original five admission orders and 200 patient bootstrap resamples.
+
+The replay uses the ward’s original admission order. Among complete shifts with at least two eligible onsets in the shift, the typical example is closest to the whole-run mean difference in early catches between Septris and random. Best and worst maximize and minimize that difference, with earliest-shift tie breaking. Outcomes appear after the final hour.
+
+The what-if panel uses the simplified in-browser model for every bed, with typical values for unavailable historical readings. Its ranks describe a hypothetical change in inputs. Re-score recomputes entered patients and replays historical scores at the selected hour. Familiarity uses Hospital A training ranges and flags missing or stale critical vitals first. Rejected entries leave the queue in place.

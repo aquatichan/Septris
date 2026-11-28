@@ -33,6 +33,7 @@
       <nav class="pages" aria-label="Sections">
         <button class="pg on" data-page="">Ward</button>
         <button class="pg" data-page="results">Results</button>
+        <button class="pg" data-page="replay">Shift replay</button>
         <button class="pg" data-page="model">How it works</button>
         <button class="pg" data-page="faq">FAQ</button>
       </nav>
@@ -116,7 +117,7 @@
       <div class="exrow" id="admitExamples"></div>
       <div class="fgrid" id="admitWho">
         <label>Name or label<input id="f_name" type="text" maxlength="40" placeholder="e.g. New admission"></label>
-        <label>Age<input id="f_age" type="number" min="18" max="110" value="65"></label>
+        <label>Age<input id="f_age" type="number" min="0" max="130" required value="65"></label>
         <label>Sex<select id="f_sex"><option value="F">Woman</option><option value="M">Man</option></select></label>
         <label>Bed<select id="f_bed"></select></label>
         <label>Expected stay (hours)<input id="f_stay" type="number" min="6" max="240" value="48"></label>
@@ -124,7 +125,7 @@
       <div class="eyebrow">Readings</div>
       <div class="fgrid" id="admitFields"></div>
       <div class="estimate" id="admitEstimate"></div>
-      <div class="error" id="admitError" hidden></div>
+      <div class="error" id="admitError" role="alert" hidden></div>
       <div class="row">
         <button type="button" class="btn ghost" id="admitCancel">Cancel</button>
         <button type="submit" class="btn on" id="admitSubmit">Admit patient</button>
