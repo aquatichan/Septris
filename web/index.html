@@ -37,60 +37,49 @@
         <button class="pg" data-page="model">How it works</button>
         <button class="pg" data-page="faq">FAQ</button>
       </nav>
+      <details class="ward-tools">
+        <summary class="btn">View &amp; examples</summary>
+        <div class="ward-menu card">
       <nav class="viewbar" aria-label="View">
         <button id="overview" class="vb" title="Zoom out to see the whole ward"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Overview</button>
-        <button id="beNurse" class="vb" title="Step into the ward: be the charge nurse, or roam freely"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>First-person mode</button>
+        <button id="beNurse" class="vb" title="Step into the ward: be the charge nurse, or roam freely"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>Walk the ward</button>
         <button id="startTour" class="vb" title="A two-minute guided tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg>Tour</button>
         <button id="replayIntro" class="vb" title="Ride the elevator in again"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Replay intro</button>
         <button id="sound" class="vb" title="Sound"></button>
       </nav>
+          <div id="examples" class="ward-examples" aria-label="Jump to an example">
+            <button class="ex" data-kind="good"><i class="dot good"></i>Caught early</button>
+            <button class="ex" data-kind="miss"><i class="dot miss"></i>Missed</button>
+            <button class="ex" data-kind="false"><i class="dot false"></i>False alarm</button>
+          </div>
+          <div class="ward-colours" aria-label="Floor ring colours">
+            <span><i class="sw pick"></i>Check now</span><span><i class="sw high"></i>High</span>
+            <span><i class="sw med"></i>Medium</span><span><i class="sw low"></i>Low</span>
+            <span><i class="sw snooze"></i>Recently checked</span>
+          </div>
+        </div>
+      </details>
       <button id="addPatient" class="btn add">＋ Add a patient</button>
     </div>
     <nav class="timebar" aria-label="Move through time">
       <div class="clock" id="clock" aria-live="polite"></div>
-      <button id="prevShift" class="btn ghost" title="Previous shift">◀ Previous shift</button>
+      <button id="prevShift" class="btn ghost" title="Previous shift" aria-label="Previous shift">← <span>Previous shift</span></button>
       <div id="reviewChips" class="chips" role="group" aria-label="This shift's checks"></div>
-      <button id="nextShift" class="btn ghost" title="Next shift">Next shift ▶</button>
+      <button id="nextShift" class="btn ghost" title="Next shift" aria-label="Next shift"><span>Next shift</span> →</button>
       <button id="play" class="btn" title="Play through the checks">▶ Play</button>
     </nav>
     <!-- kept for the scripts; outcomes always show and read-aloud is a voice command -->
     <input type="checkbox" id="showKey" checked hidden><input type="checkbox" id="narrate" hidden>
   </header>
 
-  <div class="leftcol">
-    <aside id="nextCard" class="card nextcard" aria-label="Check next" aria-live="polite"></aside>
-    <div id="tally" class="tally card" hidden></div>
-    <aside class="card admitcard" aria-label="Admit a patient">
-      <div class="eyebrow">New admission</div>
-      <p>Enter a patient's vital signs and labs. Septris scores them and ranks them against every bed in seconds.</p>
-      <button id="admitBig" class="btn add wide">＋ Admit a patient</button>
-    </aside>
-    <aside id="examples" class="examples card" aria-label="Jump to an example">
-      <div class="eyebrow">Examples from the record</div>
-      <div class="exrow2">
-        <button class="ex" data-kind="good"><i class="dot good"></i>Caught early</button>
-        <button class="ex" data-kind="miss"><i class="dot miss"></i>Missed</button>
-        <button class="ex" data-kind="false"><i class="dot false"></i>False alarm</button>
-      </div>
-    </aside>
-  </div>
-
-  <div class="leftfoot">
-  <aside id="legend" class="legendbox card" aria-label="Colour key">
-    <div class="eyebrow">Floor rings</div>
-    <div><i class="sw pick"></i>Check now</div>
-    <div><i class="sw high"></i>High risk</div>
-    <div><i class="sw med"></i>Medium risk</div>
-    <div><i class="sw low"></i>Low risk</div>
-    <div><i class="sw snooze"></i>Checked in the last 12 h</div>
-  </aside>
-  </div>
-
   <aside id="panel" class="panel" aria-label="Details">
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="priority" class="tab on">Priority</button>
-      <button role="tab" data-tab="patient" class="tab">Patient</button>
+    <div class="ward-panel-head">
+    <div class="tabs" role="tablist" aria-label="Ward details">
+      <button role="tab" data-tab="priority" class="tab on">Check now</button>
+      <button role="tab" data-tab="patient" class="tab">Chart</button>
       <button role="tab" data-tab="queue" class="tab">Queue</button>
+    </div>
+    <button type="button" id="wardPanelToggle" aria-controls="tab-priority tab-patient tab-queue" aria-expanded="true" aria-label="Collapse ward details">⌄</button>
     </div>
     <div class="tabbody" id="tab-priority"></div>
     <div class="tabbody" id="tab-patient" hidden></div>
@@ -101,7 +90,7 @@
     <button type="button" id="mic" class="mic" title="Speak a command" aria-label="Speak a command">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
     </button>
-    <input id="cmdInput" type="text" placeholder="Try “show bed 6”, “next check”, “queue”, “why?”" aria-label="Type a command">
+    <input id="cmdInput" type="text" placeholder="Try “show bed 6”" aria-label="Type a command">
     <div id="cmdEcho" class="cmd-echo" aria-live="polite"></div>
   </form>
 
@@ -113,7 +102,7 @@
     <form id="admitForm" class="modalbox" autocomplete="off" novalidate>
       <div class="eyebrow" id="admitEyebrow">Check-in desk</div>
       <h2 id="admitTitle">Add a patient</h2>
-      <p class="small muted" id="admitIntro">In a hospital these readings would arrive automatically from the patient record. Here you can enter them by hand. Leave anything blank that hasn't been measured.</p>
+      <p class="small muted" id="admitIntro">Enter the readings you have. Leave the others blank.</p>
       <div class="exrow" id="admitExamples"></div>
       <div class="fgrid" id="admitWho">
         <label>Name or label<input id="f_name" type="text" maxlength="40" placeholder="e.g. New admission"></label>

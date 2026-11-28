@@ -87,7 +87,7 @@ export function createWorld(container) {
     const span = freeSpan(w);
     if (world.fullView) camera.clearViewOffset();
     else if (w > 860) camera.setViewOffset(w, h, w / 2 - (span.left + span.right) / 2, 0, w, h);
-    else camera.setViewOffset(w, h, 0, h * 0.2, w, h);
+    else camera.setViewOffset(w, h, 0, h * 0.12, w, h);
     camera.updateProjectionMatrix();
   }
   window.addEventListener("resize", resize);
@@ -109,12 +109,11 @@ export function createWorld(container) {
   return world;
 }
 
-/** The horizontal stretch of screen not covered by the side columns (left column, right panel). */
+/** The horizontal stretch of screen not covered by the the right panel. */
 export function freeSpan(w = window.innerWidth) {
-  const rect = (id) => document.querySelector(id)?.getBoundingClientRect();
-  const panel = rect("#panel"), left = rect(".leftcol");
+  const panel = document.getElementById("panel")?.getBoundingClientRect();
   if (w <= 860 || !panel || !panel.width) return { left: 0, right: w };
-  return { left: left && left.width ? left.right + 12 : 0, right: panel.left - 12 };
+  return { left: 0, right: panel.left - 12 };
 }
 
 /** A ceiling light: a one-sided glowing panel in a thin housing. Returns its material so it can flicker. */

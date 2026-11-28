@@ -79,9 +79,7 @@ async function main() {
       <div class="fpm"><span class="fpm-title">First-person mode</span>
         <span class="fpm-state">${roaming ? "Roaming on your own" : "Following the charge nurse"}</span>
         <button data-fp="exit" class="fpm-exit">Leave <kbd>Esc</kbd></button></div>
-      <div class="fpm-text">You see the ward through the charge nurse's eyes: she walks to each bed Septris picks and lifts its chart on her clipboard.
-        Press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys (drag to look) to <b>roam freely</b>; walk up to any bed to read its chart.
-        <b>Stand still for 3 seconds and you become the nurse again${roaming ? '<span id="fpCount"></span>' : ""}.</b></div>`;
+      <div class="fpm-text">Drag to look. Use the arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk. Pause to rejoin the nurse${roaming ? '<span id="fpCount"></span>' : ""}.</div>`;
   }
   $("viewHint").addEventListener("click", (e) => {
     const b = e.target.closest("[data-fp]");
@@ -155,6 +153,7 @@ async function main() {
     if (state.narrate) speakPick();
   }
   function selectBed(bed) {
+    collapseWardPanel(false);
     set({ selectedBed: bed, tab: "patient" });
     if (views.mode) paper.show(bed); // in first person, the chart comes to you
     rig.bed(bed);
@@ -208,6 +207,27 @@ async function main() {
     if (spoken && a.type !== "explain" && state.narrate) speakPick();
   }
 
+  const toolsMenu = document.querySelector(".ward-tools");
+  toolsMenu.addEventListener("click", e => {
+    if (e.target.closest("button")) toolsMenu.open = false;
+  });
+  document.addEventListener("click", e => {
+    if (toolsMenu.open && !toolsMenu.contains(e.target)) toolsMenu.open = false;
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && toolsMenu.open) {
+      toolsMenu.open = false;
+      toolsMenu.querySelector("summary").focus();
+    }
+  });
+  function collapseWardPanel(collapsed) {
+    $("panel").classList.toggle("collapsed", collapsed);
+    $("wardPanelToggle").setAttribute("aria-expanded", String(!collapsed));
+    $("wardPanelToggle").setAttribute("aria-label", collapsed ? "Expand ward details" : "Collapse ward details");
+    if (!collapsed && state.tab === "patient") requestAnimationFrame(() => drawBedChart(data, state));
+  }
+  $("wardPanelToggle").onclick = () => collapseWardPanel(!$("panel").classList.contains("collapsed"));
+
   // ---------- render ----------
   function renderHud() {
     const s = slotAt(data, state.slot);
@@ -222,7 +242,11 @@ async function main() {
     $("narrate").checked = state.narrate;
   }
   function renderPanel() {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.tab === state.tab));
+    document.querySelectorAll(".tab").forEach(t => {
+      const selected = t.dataset.tab === state.tab;
+      t.classList.toggle("on", selected);
+      t.setAttribute("aria-selected", String(selected));
+    });
     for (const t of ["priority", "patient", "queue"]) $(`tab-${t}`).hidden = t !== state.tab;
     if (state.tab === "priority") $("tab-priority").innerHTML = priorityHTML(data, state);
     if (state.tab === "patient") { $("tab-patient").innerHTML = patientHTML(data, state); requestAnimationFrame(() => drawBedChart(data, state)); }
@@ -262,11 +286,6 @@ async function main() {
     }
     if (state.page === "model") $("pageBody").innerHTML = modelHTML(data);
     if (state.page === "faq") $("pageBody").innerHTML = faqHTML(data);
-    // running tally of early predictions
-    const s = data.slots[state.slot];
-    const tally = $("tally");
-    tally.hidden = !state.showKey || !s.sepsis_so_far;
-    tally.innerHTML = `<b>${s.sb_caught_so_far} of ${s.sepsis_so_far}</b>sepsis cases so far were flagged 6–12 hours early by Septris (random picking: ${s.random_caught_so_far}).`;
   }
   function renderNote() {
     const f = state.focus;
@@ -278,8 +297,8 @@ async function main() {
     if (f && f.slot === state.slot && f.kind !== "good") {
       const b = beds(data, state.slot).find((x) => x.bed === f.bed);
       text = f.kind === "false"
-        ? `Example of a false alarm: Septris put Bed ${s.bed} first, but no sepsis followed. This is the most common outcome, because only about 8% of ICU patients develop sepsis.`
-        : b ? `Example of a miss: the record shows Bed ${f.bed} developed sepsis ${Math.round(b.hours_to_sepsis)} hours after this point, but Septris had it ${b.rank ? `${ordinal(b.rank)} in line` : "paused because it was checked recently"}, so nobody looked in time.` : "";
+        ? `False alarm · Bed ${s.bed} was flagged, and no sepsis followed in the review window.`
+        : b ? `Missed case · Bed ${f.bed} developed sepsis ${Math.round(b.hours_to_sepsis)} hours later. At this check it was ${b.rank ? `${ordinal(b.rank)} in line` : "paused because it was checked recently"}.` : "";
       el.className = "note";
     } else if (hit && state.tourStep == null) {
       const lead = Math.round(s.lead_hours);
@@ -293,23 +312,6 @@ async function main() {
     if (key && key !== renderNote.last) audio.chime(f && f.slot === state.slot && f.kind === "miss" ? "alarm" : hit ? "caught" : "select");
     renderNote.last = key;
   }
-  // the tool's core answer, always in view: whose chart to open next, then who is after them
-  function renderNext() {
-    const s = slotAt(data, state.slot);
-    const all = beds(data, state.slot);
-    const pick = all.find((r) => r.picked);
-    if (!pick) { $("nextCard").innerHTML = ""; return; }
-    const then = all.filter((r) => !r.picked && !r.snoozed).sort((a, b) => a.rank - b.rank).slice(0, 3);
-    const reason = (s.reasons || "").split(" | ").filter(Boolean)[0];
-    const tier = ["Low", "Medium", "High"][pick.tier], cls = ["low", "med", "high"][pick.tier];
-    $("nextCard").innerHTML = `
-      <div class="eyebrow">Check next · ${s.clock}</div>
-      <div class="nc-main"><b>Bed ${pick.bed}</b><span class="nc-score"><i>${pick.percentile}</i>/100</span><span class="pill ${cls}">${tier} risk</span></div>
-      ${reason ? `<p class="nc-why">${reason.charAt(0).toUpperCase() + reason.slice(1)}</p>` : ""}
-      <button class="btn on wide" data-bed="${pick.bed}">Open Bed ${pick.bed}'s chart</button>
-      <div class="nc-then"><span>Then</span>${then.map((r) => `<button data-bed="${r.bed}">Bed ${r.bed} <i>${r.percentile}</i></button>`).join("")}</div>`;
-  }
-
   function render(patch) {
     const s = slotAt(data, state.slot);
     if (!patch || "slot" in patch || "showKey" in patch || "selectedBed" in patch || "focus" in patch || "manualVersion" in patch) {
@@ -317,7 +319,6 @@ async function main() {
     }
     renderHud();
     renderPanel();
-    renderNext();
     renderNote();
     renderTour($("tour"), steps, state.tourStep, {
       onNext: () => (state.tourStep >= steps.length - 1 ? set({ tourStep: null, showKey: true }) : set({ tourStep: state.tourStep + 1 })),
@@ -351,7 +352,7 @@ async function main() {
     const el = $("admitEstimate");
     el.className = `estimate ${tier[0]}`;
     el.innerHTML = filled
-      ? `Estimated sepsis risk: <b>${pct} of 100</b> · ${tier[1]} · from ${filled} of ${FIELDS.filter(f => lite.fields.includes(f.key)).length} model readings`
+      ? `Chart priority: <b>${pct} of 100</b> · ${tier[1]} · from ${filled} of ${FIELDS.filter(f => lite.fields.includes(f.key)).length} model readings`
       : `<span class="muted">Enter at least one reading to see the estimated risk.</span>`;
     if (filled && data.guard) {
       const note = document.createElement("p");
@@ -365,8 +366,8 @@ async function main() {
     $("admitTitle").textContent = m ? `Update readings: ${m.name}` : "Add a patient";
     $("admitEyebrow").textContent = `${m ? `Bed ${m.bed}` : "Check-in desk"} · day ${s.day}, ${s.clock}`;
     $("admitIntro").textContent = m
-      ? "Enter the newest readings. The patient is re-scored from this moment on, and their place in the queue updates."
-      : "In a hospital these readings would arrive automatically from the patient record. Here you can enter them by hand. Leave anything blank that hasn't been measured.";
+      ? "Add readings for this check to update the chart’s priority."
+      : "Enter the readings you have. Leave the others blank.";
     $("admitWho").hidden = !!m;
     $("admitSubmit").textContent = m ? "Save readings" : "Admit patient";
     $("admitError").hidden = true;
@@ -418,8 +419,6 @@ async function main() {
   $("admitForm").oninput = refreshEstimate;
   $("admitCancel").onclick = closeAdmit;
   $("addPatient").onclick = () => openAdmit();
-  $("admitBig").onclick = () => openAdmit();
-  $("nextCard").onclick = (e) => { const b = e.target.closest("[data-bed]"); if (b) selectBed(Number(b.dataset.bed)); };
   $("admitForm").onsubmit = (e) => {
     e.preventDefault();
     const values = formValues();
@@ -443,6 +442,7 @@ async function main() {
     } catch (error) { return err(error.message); }
     rebuild(data, lite);
     closeAdmit();
+    collapseWardPanel(false);
     set({ manualVersion: state.manualVersion + 1, selectedBed: bed, tab: "patient", page: "", focus: null });
     rig.bed(bed);
   };
@@ -497,7 +497,7 @@ async function main() {
   };
   $("startTour").onclick = () => set({ tourStep: 0 });
   document.querySelectorAll(".ex").forEach((b) => (b.onclick = () => example(b.dataset.kind)));
-  document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => set({ tab: t.dataset.tab })));
+  document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => { collapseWardPanel(false); set({ tab: t.dataset.tab }); }));
   for (const id of ["tab-priority", "tab-queue"]) $(id).onclick = (e) => {
     const b = e.target.closest("[data-bed]");
     if (b) selectBed(Number(b.dataset.bed));
