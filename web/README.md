@@ -20,10 +20,22 @@ Safari) and needs microphone permission; typed commands always work.
 To host it, publish the `web/` folder as a static site (GitHub Pages, Netlify,
 Vercel). Nothing is built or installed: three.js loads from a CDN.
 
+## Hackathon deployment
+
+Publish `web/` as the static project root with no build command. The committed
+JSON exports are sufficient for the demo. The API, training artifacts, and raw
+evaluation data are outside this directory. The ward loads three.js from
+jsDelivr, so the demo browser needs network access.
+
 ## Data
 
-`data/septris.json` is written by `python scripts/13_web_export.py` from
-`app/artifacts/` (run after `05_app_artifacts.py`). The site reads nothing else.
+| File | Export script |
+| --- | --- |
+| `data/septris.json` | `scripts/13_web_export.py` |
+| `data/lite.json` | `scripts/16_lite_model.py` |
+| `data/budget.json` | `scripts/20_budget_sweep.py` |
+| `data/replay.json` | `scripts/21_replay_export.py` |
+| `data/familiarity.json` | `scripts/22_web_familiarity.py` |
 
 ## Where things live
 

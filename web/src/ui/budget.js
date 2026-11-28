@@ -41,7 +41,7 @@ export function mountBudget(root, { budget, mainK, selection }) {
     <label>Model trained at <select data-model><option value="home">Same hospital</option><option value="other">Other hospital</option></select></label></div>
     <label>Reviews per shift: <output></output><input data-index type="range" min="${offset}" max="${offset+ks.length-1}" step="1"></label>
     <div data-plot></div><div aria-live="polite" data-estimates></div>
-    <p class="small">${budget.source === "published" ? "Only previously published budgets are shown. Missing estimates were not reported." : `Intervals use ${budget.n_boot} patient bootstrap resamples.`} More review slots generally increase catches across methods. Compare their gap at the same budget.</p>`;
+    <p class="small">${budget.source === "published" ? "Only previously published budgets are shown. Missing estimates were not reported." : `The 95% intervals are estimates from ${budget.n_boot} patient-level bootstrap resamples, the same count as the published evaluation. Small differences between intervals can reflect sampling variability.`} More review slots generally increase catches across methods. Compare their gap at the same budget.</p>`;
   const slider = root.querySelector("[data-index]");
   const hospital = root.querySelector("[data-h]"), model = root.querySelector("[data-model]");
   slider.value = offset + ks.indexOf(selection.k ?? mainK);
