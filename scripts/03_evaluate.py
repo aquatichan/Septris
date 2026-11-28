@@ -40,9 +40,10 @@ def age_band(a):
     return pd.cut(a, [-1, 49.999, 64.999, 79.999, 1000], labels=["<50", "50-64", "65-79", "80+"])
 
 
-def build_cohorts(rows, patients):
-    scores = {f"{H}:{m}": np.load(SC / f"{H}_{m}.npy") for H in C.HOSPITALS for m in MODELS}
-    scores.update({s: np.load(SC / f"{s}.npy") for s in SHARED})
+def build_cohorts(rows, patients, *, policies=None):
+    scores = {f"{H}:{m}": np.load(SC / f"{H}_{m}.npy") for H in C.HOSPITALS for m in MODELS
+              if policies is None or f"{H}:{m}" in policies}
+    scores.update({s: np.load(SC / f"{s}.npy") for s in SHARED if policies is None or s in policies})
     pt = patients.set_index("patient_id")
     cohorts = {}
     for T in C.HOSPITALS:

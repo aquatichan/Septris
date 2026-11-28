@@ -5,6 +5,7 @@ scripts/19_five_review_final.py (copy its main() loop; K becomes a loop).
 
 Outputs: outputs/results/budget_sweep.csv, web/data/budget.json
 """
+from concurrent.futures import ProcessPoolExecutor
 import argparse
 import importlib.util
 import json
@@ -46,6 +47,7 @@ def check_against_existing(points, test, k):
     references = [pd.read_csv(results / "results_table.csv").query("subgroup == 'all'")]
     if k == 5:
         references.append(pd.read_csv(results / "five_review_final.csv"))
+    differences = []
     for reference in references:
         rows = reference.loc[(reference.test == test) & (reference.k == k)
                              & reference.policy.isin(POLICIES)].set_index("policy")
@@ -53,8 +55,10 @@ def check_against_existing(points, test, k):
             for metric in ["eligible", *METRICS]:
                 actual = points.at[policy, metric]
                 if not np.isclose(actual, expected[metric], rtol=0, atol=1e-6):
-                    raise ValueError(f"Published result mismatch: {test} k={k} {policy} "
+                    differences.append(f"Published result mismatch: {test} k={k} {policy} "
                                      f"{metric}: expected {expected[metric]}, got {actual}")
+    if differences:
+        raise ValueError("\n".join(differences))
 
 
 def sweep_one_k(cohort_entry, k: int, n_boot: int) -> list[dict]:
@@ -99,18 +103,33 @@ def to_web_json(df, n_boot: int) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=1, help="independent hospital and budget jobs")
+    ap.add_argument("--check-only", action="store_true", help="compare all published points before any bootstrap")
     ap.add_argument("--boot", type=int, default=C.N_BOOT, help="bootstrap resamples (default: same as the main evaluation)")
     args = ap.parse_args()
-    if args.boot < 1:
-        ap.error("--boot must be positive")
+    if args.boot < 1 or args.workers < 1:
+        ap.error("--boot and --workers must be positive")
     rows = pd.read_parquet(ROOT / "data/processed/rows.parquet")
     patients = pd.read_csv(ROOT / "outputs/patients.csv")
-    cohorts, _ = ev.build_cohorts(rows, patients)
-    out = []
+    cohorts, _ = ev.build_cohorts(rows, patients, policies=POLICIES)
+    differences = []
     for T, c in cohorts.items():
-        for k in K_VALUES:
-            out += sweep_one_k(c, k, args.boot)
-            print(f"{T} k={k} done", flush=True)
+        for k in (1, 2, 3, 5):
+            try:
+                check_against_existing(point_estimates(c["cohort"], k), T, k)
+            except ValueError as exc:
+                differences.append(str(exc))
+    if differences:
+        raise SystemExit("\n".join(differences))
+    print("All available published points match within 1e-6.", flush=True)
+    if args.check_only:
+        return
+    jobs = [(c, k) for c in cohorts.values() for k in K_VALUES]
+    out = []
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futures = [pool.submit(sweep_one_k, c, k, args.boot) for c, k in jobs]
+        for future in futures:
+            out.extend(future.result())
     df = pd.DataFrame(out)
     CSV_OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(to_web_json(df, args.boot), allow_nan=False)

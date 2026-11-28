@@ -49,3 +49,9 @@ The official Challenge scoring code is vendored unchanged in
 No raw patient files are committed. `app/artifacts/` holds a derived subset
 for the demo (priority scores, a few vital signs and two labs for Hospital A
 test patients, plus review logs), which CC BY 4.0 permits with attribution.
+
+## Rebuilding frozen hourly scores
+
+After `make data` and `make audit`, run `python scripts/00_rescore_frozen.py` for the row index and score arrays. The script restores the original deterministic gap-fill pools from the training rows and reads the saved tree weights, GRU checkpoints, calibration coefficients and blend choices. The original logistic regression and experimental fine-tuned v2 variants have no saved weights. The budget and replay exports load only the policies they compare.
+
+Run `python scripts/20_budget_sweep.py --check-only` to verify every overlapping published budget point before bootstrapping. The original calibrated blend was reported at three and five reviews. Random and SIRS also have reference rows at one and two. Run `make budget`, `make replay`, and `python scripts/22_web_familiarity.py` to refresh the browser data. The familiarity export uses the same training quantiles as the API bundle exporter and does not fit a calibrator.
