@@ -294,15 +294,11 @@ vendor/     official PhysioNet 2019 scoring code (BSD-2)
 
 ## Credits
 
-Team: Miheer Parasnis, Aaron Qin, Reyansh Maheshwari · Veritas AI
-International High School Hackathon 2026 · AI + Health track. Data from
-PhysioNet (see Sources).
+Team: Miheer Parasnis, Aaron Qin, Reyansh Maheshwari.
+Data from PhysioNet Computing in Cardiology Challenge (see Sources).
 
 ## AI assistance
 
-Code, analysis scripts and documentation were drafted with Claude
-(Anthropic) during the hackathon weekend and reviewed by the team. Planning
-documents were drafted with Claude and ChatGPT. All results come from the
-code in this repository.
+Code, analysis scripts and documentation were drafted with Claude (Anthropic) during the Veritas AI hackathon weekend, but everything was reviewed by the team. Planning documents were drafted manually from research paper synthesis (https://drive.google.com/file/d/1knUZUf2W-wntAkIAkoB-wLlmNRLwzkvK/view?usp=sharing) and polished with Claude and ChatGPT. All results come from the code in this repository.
 
 > **This project is a prototype and is not medical advice.**
