@@ -104,12 +104,36 @@ zoom, with a risk ring and live monitor at every bed, a nurse who walks to
 the bed Septris picks, a guided tour, clickable beds, example buttons, and
 typed or spoken commands ("show bed 6", "next review", "show me a miss",
 "why?"). It is plain HTML + ES modules + three.js from a CDN, with no build
-step:
+step. The committed `web/data/*.json` files are enough to run it:
 
 ```bash
-python scripts/13_web_export.py     # rebuild web/data/septris.json from app/artifacts
 cd web && python -m http.server 8000   # then open http://localhost:8000
 ```
+
+Other pages and panels in the ward:
+
+- **Shift replay** — Septris, SIRS and random review side by side on the same
+  historical beds, shift by shift (`web/data/replay.json`, `scripts/21_replay_export.py`).
+- **Review budget slider** on the Results page — 1 to 10 reviews per shift
+  from the frozen-model sweep (`web/data/budget.json`, `scripts/20_budget_sweep.py`).
+- **What if** — change one reading on a bed and see how its score and rank move
+  (in-browser stand-in model).
+- **Familiarity warning** — flags entered patients whose readings fall outside
+  the range the model was validated on (`web/data/familiarity.json`,
+  `scripts/22_web_familiarity.py`).
+
+To regenerate the web data (needs `data/processed/rows.parquet` and the
+trained outputs; see [Run it](#run-it)):
+
+```bash
+make web       # septris.json + lite.json
+make budget    # budget.json
+make replay    # replay.json
+python scripts/22_web_familiarity.py   # familiarity.json
+node web/tests/whatif.test.mjs         # browser-model regression checks
+```
+
+More detail, including hosting as a static site: [web/README.md](web/README.md).
 
 **Add a patient.** The ward's “＋ Add a patient” form admits a patient typed in
 by hand (readings, bed, expected stay), wheels them in from the elevator,
@@ -118,9 +142,10 @@ automate from its record system. Entered patients are scored in the browser
 by a small stand-in model (`scripts/16_lite_model.py` → `web/data/lite.json`),
 which is weaker than the full models and is labelled as such in the app.
 
-Code map: `src/manual.js` (entered patients + the in-browser model), `src/store.js` (shared state), `src/data.js` (loading + wording),
+Code map (under `web/`): `src/manual.js` (entered patients + the in-browser model), `src/store.js` (shared state), `src/data.js` (loading + wording),
 `src/scene/` (room, beds, camera), `src/ui/` (panel, chart, tour),
-`src/commands.js` (one parser for typed and spoken commands), `src/voice.js`.
+`src/commands.js` (one parser for typed and spoken commands), `src/voice.js`,
+`src/familiarity.js`, `src/ui/replay.js`, `src/ui/budget.js`, `src/ui/whatif.js`.
 
 ## How it works
 
@@ -147,8 +172,9 @@ Code map: `src/manual.js` (entered patients + the in-browser model), `src/store.
    cross-hospital review outcome before it can be considered further. Selection
    by home validation PR-AUC.
 6. **Review-slot simulation:** every test patient passes once through a
-   20-bed unit in a shuffled admission order; each 12-hour shift has 3 slots
-   (hours 0, 4, 8); each policy picks one patient per slot, skipping anyone
+   20-bed unit in a shuffled admission order; each 12-hour shift has k
+   evenly spaced review slots (k = 5 is the main budget, at hours 0, 2, 4, 7
+   and 9; k = 3, the pre-registered budget, uses hours 0, 4, 8); each policy picks one patient per slot, skipping anyone
    reviewed in the last 12 hours. All policies face the same beds at the same
    moments. This is a capacity-stress simulation, not a real ward census.
 7. **Statistics:** mean of 5 admission orders; 200 patient-level bootstrap
@@ -157,12 +183,24 @@ Code map: `src/manual.js` (entered patients + the in-browser model), `src/store.
 
 ## Run it
 
+Python 3.10+ in a virtual environment (no `sudo` or global installs needed):
+
 ```bash
-pip install -r requirements.txt
-python scripts/01_audit.py --download   # PhysioNet files, audit, splits (~15 min)
-make reproduce                          # train, temporal GRU, evaluate, secondary, app artifacts, tests
-python app/app.py                       # http://127.0.0.1:7860 (add --share for a public link)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt         # or requirements-lock.txt for the exact versions
+make data                               # PhysioNet download, audit, splits (~15 min) → data/processed/
+make reproduce                          # train, temporal GRU, evaluate, secondary, app + web artifacts, tests
+python -m pytest -q                     # tests only
+python app/app.py                       # Gradio app, http://127.0.0.1:7860 (add --share for a public link)
 ```
+
+The five-review headline table comes from `python scripts/19_five_review_final.py`.
+
+**API (optional).** `make api` starts a local FastAPI server on
+http://127.0.0.1:8000 (docs at `/docs`). It serves the frozen LightGBM model,
+refuses bad or stale input (409/422) and flags unfamiliar patients; see
+[docs/clinical_api.md](docs/clinical_api.md). It uses port 8000, so serve the
+web ward on another port (e.g. `python -m http.server 8001`) if both run.
 
 The app has three tabs. **Try it** replays the Hospital A test patients
 through a 20-bed unit at 5 reviews per 12-hour shift, the budget the main
@@ -187,8 +225,11 @@ result. The non-PyTorch stack is pinned in `requirements-lock.txt`; PyTorch is p
 ```
 src/        data_io, labels, splits, audit, features, simulation, utility, explanations
 scripts/    01_audit → 02_train → 08_temporal_gru → 10_blend / 09_validated_ensemble / 12_gru_ensemble / 15_final_mix → 03_evaluate → 04_secondary → 05_app_artifacts → 06_report
-tests/      leakage, splits, labels, slots, alert classes, utility, explanations, temporal GRU, API and external-data contracts
+            19_five_review_final (headline k = 5), 13_web_export, 16_lite_model, 20_budget_sweep, 21_replay_export, 22_web_familiarity (web data)
+tests/      leakage, splits, labels, slots, alert classes, utility, explanations, temporal GRU, budget sweep, API and external-data contracts
 app/        Gradio app and its precomputed artifacts
+api/        FastAPI replay server (frozen model, input checks, familiarity guard)
+web/        3D ward (static site, no build step)
 docs/       results, pre-registration, data provenance
 vendor/     official PhysioNet 2019 scoring code (BSD-2)
 ```
@@ -245,7 +286,17 @@ vendor/     official PhysioNet 2019 scoring code (BSD-2)
   181(8):1065–1070 (2021).
 - Singh J, Sato M, Ohkuma T. On Missingness Features in Machine Learning
   Models for Critical Care. *JMIR Medical Informatics* 9(12):e25022 (2021).
-- Libraries: LightGBM, scikit-learn, pandas, NumPy, PyArrow, Matplotlib, Gradio, pytest.
+- Libraries: LightGBM, scikit-learn, pandas, NumPy, PyArrow, Matplotlib,
+  PyTorch, Gradio, FastAPI, Uvicorn, pytest; three.js (MIT) for the 3D ward.
+- Night-sky background in the ward: shader adapted from the **Galaxy**
+  background in [React Bits](https://reactbits.dev/backgrounds/galaxy) by
+  David Haz (MIT + Commons Clause), ported to three.js in `web/src/scene/galaxy.js`.
+
+## Credits
+
+Team: Miheer Parasnis, Aaron Qin, Reyansh Maheshwari · Veritas AI
+International High School Hackathon 2026 · AI + Health track. Data from
+PhysioNet (see Sources).
 
 ## AI assistance
 

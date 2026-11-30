@@ -53,6 +53,13 @@ jsDelivr, so the demo browser needs network access.
 | `src/ui/tour.js` | The 5-step guided tour |
 | `src/commands.js` | Sentence → action rules, shared by voice and typing |
 | `src/voice.js` | Speech recognition and read-aloud |
+| `src/manual.js` | "Add a patient" form and the in-browser stand-in model (`data/lite.json`) |
+| `src/familiarity.js` | Familiarity warning for entered patients (`data/familiarity.json`) |
+| `src/ui/pages.js` | Results / Model / FAQ pages |
+| `src/ui/replay.js` | Side-by-side shift replay (`data/replay.json`) |
+| `src/ui/budget.js` | Review budget slider on Results (`data/budget.json`) |
+| `src/ui/whatif.js` | What-if panel: change one reading, see score and rank move |
+| `src/scene/galaxy.js` | Night-sky shader |
 
 ## Adding things
 
@@ -71,6 +78,10 @@ show bed 6 · zoom out · play · pause · show me a catch · show me a miss ·
 show me a false alarm · why? · answer key on/off · results · start tour
 
 ## Credits
+
+- Team: Miheer Parasnis, Aaron Qin, Reyansh Maheshwari (Veritas AI Hackathon 2026, AI + Health).
+- Data: PhysioNet/CinC Challenge 2019, CC BY 4.0.
+- [three.js](https://threejs.org) (MIT), loaded from jsDelivr.
 
 - Night-sky background: shader adapted from the **Galaxy** background in [React Bits](https://reactbits.dev/backgrounds/galaxy) by David Haz (MIT + Commons Clause), ported to a three.js material in `src/scene/galaxy.js`.
 
