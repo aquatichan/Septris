@@ -8,7 +8,7 @@ Team: Miheer Parasnis, Aaron Qin, Reyansh Maheshwari.
 > Septris does not diagnose sepsis or recommend treatment. It only
 > orders a human review queue.
 
-![Review round tab](docs/img/review_round.png)
+![The 3D ward: Septris picks which bed to check next](docs/img/ward.png)
 
 ## The problem and the user
 
@@ -95,7 +95,7 @@ SAPS-I (AUROC 0.63–0.66 vs 0.64–0.66), better than SIRS and NEWS, though it 
 trained on death: **[docs/challenge2012_check.md](docs/challenge2012_check.md)**. Pre-registration
 (committed before any test-set number): **[docs/preregistration.md](docs/preregistration.md)**.
 
-![Results tab](docs/img/results.png)
+![Results page with the review budget slider](docs/img/results.png)
 
 ## 3D ward (web/)
 
