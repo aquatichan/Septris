@@ -1,7 +1,6 @@
 # Septris
 
 **A safety-aware sepsis review queue for a capacity-limited ICU.**
-Veritas AI International High School Hackathon 2026 · AI + Health track ·
 Team: Miheer Parasnis, Aaron Qin, Reyansh Maheshwari.
 
 > **This project is a prototype and is not medical advice.**
