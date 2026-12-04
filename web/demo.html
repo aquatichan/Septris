@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Septris replay and try-a-case</title>
+<meta name="description" content="Septris sepsis early-warning research prototype: replay synthetic ICU patients hour by hour and try your own case. Synthetic data. Not for clinical use.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<p class="warning" role="note"><strong>Research prototype. Synthetic data. Not for clinical use.</strong>
+  Every patient here was written by the team; no real patient data is used or collected, and nothing you type leaves your browser.</p>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/septris-logo.png" alt="Septris" width="132" height="31"></a>
+  <nav class="tabs" role="tablist" aria-label="Demo sections">
+    <button role="tab" class="tab on" data-tab="replay" aria-selected="true">Replay</button>
+    <button role="tab" class="tab" data-tab="try" aria-selected="false">Try a case</button>
+    <button role="tab" class="tab" data-tab="eval" aria-selected="false">How good is it?</button>
+  </nav>
+  <nav class="links">
+    <a href="https://github.com/aquatichan/SignalBridge-Sepsis/blob/main/docs/results.md#alert-burden-calibration-and-decision-curves">Evaluation results</a>
+    <a href="./">3D ward</a>
+  </nav>
+</header>
+
+<main>
+  <p id="loading" class="muted">Loading the model…</p>
+
+  <section id="replay" class="pane" hidden>
+    <div class="patients" id="patientList" role="list" aria-label="Synthetic patients"></div>
+    <div class="grid">
+      <div class="card main-card">
+        <div class="row between">
+          <div>
+            <h1 id="ptTitle"></h1>
+            <p id="ptStory" class="muted small story"></p>
+          </div>
+          <div class="nowbox">
+            <div class="eyebrow">Hour <span id="hourNow">0</span></div>
+            <div class="big" id="riskNow">–</div>
+            <div id="alertNow" class="pill"></div>
+          </div>
+        </div>
+        <svg id="chart" class="chart" role="img" aria-label="Risk over time"></svg>
+        <div class="legend small muted">
+          <span><i class="ln septris"></i>Septris (full blend)</span>
+          <span><i class="ln lgbm"></i>LightGBM part</span>
+          <span><i class="ln thr"></i>Alert threshold</span>
+          <span><i class="mk alert"></i>Alert (then 12 h snooze)</span>
+          <span><i class="mk onset"></i>Sepsis onset (in the scenario)</span>
+        </div>
+        <div class="controls">
+          <button id="play" class="btn">▶ Play</button>
+          <input id="hour" type="range" min="0" max="10" value="0" aria-label="Hour">
+          <button id="step" class="btn ghost" aria-label="Next hour">+1 h</button>
+        </div>
+        <div class="vitals" id="vitals"></div>
+        <h3 class="eyebrow">Labs (latest result by this hour)</h3>
+        <div class="labs" id="labs"></div>
+      </div>
+      <aside class="card side">
+        <h2>Why this score?</h2>
+        <p class="muted small">TreeSHAP for the LightGBM part, in log-odds, summed per reading. At Hospital A the
+          blend is <span id="wts"></span>; the GRU part has no per-reading explanation here.</p>
+        <div id="drivers" class="drivers"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="try" class="pane" hidden>
+    <div class="grid">
+      <div class="card main-card">
+        <h1>Try a case</h1>
+        <p class="muted small">Start from a synthetic patient at a chosen hour, then change this hour's readings.
+          The frozen Hospital A <strong>LightGBM part</strong> of Septris re-scores live in your browser (the same
+          trees, checked against Python). The full blend also needs the GRU, which does not run here, so this score is
+          the LightGBM part only and its alert line is that model's own validation-chosen threshold.</p>
+        <div class="row wrap gap">
+          <label>Patient <select id="tryPatient"></select></label>
+          <label>Hour <input id="tryHour" type="number" min="0" value="0"></label>
+          <button id="tryReset" class="btn ghost">Reset readings</button>
+        </div>
+        <div class="sliders" id="sliders"></div>
+      </div>
+      <aside class="card side">
+        <div class="eyebrow">LightGBM part, calibrated risk of sepsis onset in the next 12 h</div>
+        <div class="big" id="tryRisk">–</div>
+        <div id="tryDelta" class="muted small"></div>
+        <div class="meter"><div id="tryBar"></div><i id="tryThr"></i></div>
+        <div id="tryAlert" class="pill"></div>
+        <h2>What moved it</h2>
+        <div id="tryDrivers" class="drivers"></div>
+        <p class="muted small" id="tryNote"></p>
+        <p class="small flat" id="tryFlat"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="eval" class="pane" hidden>
+    <div class="row wrap gap">
+      <h1>How good is it, and where does it stop helping?</h1>
+      <div class="seg" role="group" aria-label="Test hospital">
+        <button class="btn on" data-h="A">Hospital A</button><button class="btn" data-h="B">Hospital B</button>
+      </div>
+    </div>
+    <p class="muted small">Held-out test patients the models never saw. 95% intervals from 200 patient-level
+      bootstrap resamples. All numbers are read from <code>web/data/eval_summary.json</code>, written by
+      <code>scripts/27_demo_export.py</code> from the evaluation outputs.</p>
+    <div id="evalCards" class="cards"></div>
+    <div class="card"><h2>Where Septris fails</h2><ul id="fails" class="fails"></ul></div>
+    <div class="figs" id="figs"></div>
+  </section>
+</main>
+<footer class="muted small">Septris research prototype · synthetic data · not for clinical use ·
+  <a href="https://github.com/aquatichan/SignalBridge-Sepsis">source and reproduction commands</a></footer>
+<script type="module" src="src/demo/app.js"></script>
+</body>
+</html>

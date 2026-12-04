@@ -1,0 +1,24 @@
+{
+ "script": "scripts/26_robustness.py",
+ "split": "test",
+ "repeats": [
+  0,
+  1,
+  2
+ ],
+ "seed": "numpy default_rng([2026, ord(hospital), condition_index, repeat])",
+ "conditions": [
+  "baseline",
+  "drop labs 10%",
+  "drop labs 30%",
+  "drop labs 50%",
+  "drop vitals 10%",
+  "drop vitals 30%",
+  "drop vitals 50%",
+  "noise vitals 10% SD",
+  "noise vitals 25% SD"
+ ],
+ "noise_sd": "fraction of the vital's SD over observed values in home training rows",
+ "operating_point": "validation utility threshold (outputs/results/alert_burden.json)",
+ "models": "frozen; only the input records are perturbed"
+}

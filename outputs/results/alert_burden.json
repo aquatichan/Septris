@@ -1,0 +1,6106 @@
+{
+ "config": {
+  "script": "scripts/23_alert_burden.py",
+  "split": "test",
+  "unit": "patient-hour before onset (in_training)",
+  "label": "sepsis onset within the next 12 hours",
+  "n_boot": 200,
+  "bootstrap_seed": "numpy default_rng([2026, ord(hospital), b]); same patient resamples as 03_evaluate.py",
+  "snooze_hours": 12,
+  "calibration_bins": 10,
+  "calibration_binning": "equal-frequency",
+  "table_thresholds": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5
+  ],
+  "dca_grid": [
+   0.005,
+   0.01,
+   0.015,
+   0.02,
+   0.025,
+   0.03,
+   0.035,
+   0.04,
+   0.045,
+   0.05,
+   0.055,
+   0.06,
+   0.065,
+   0.07,
+   0.075,
+   0.08,
+   0.085,
+   0.09,
+   0.095,
+   0.1,
+   0.105,
+   0.11,
+   0.115,
+   0.12,
+   0.125,
+   0.13,
+   0.135,
+   0.14,
+   0.145,
+   0.15,
+   0.155,
+   0.16,
+   0.165,
+   0.17,
+   0.175,
+   0.18,
+   0.185,
+   0.19,
+   0.195,
+   0.2,
+   0.205,
+   0.21,
+   0.215,
+   0.22,
+   0.225,
+   0.23,
+   0.235,
+   0.24,
+   0.245,
+   0.25,
+   0.255,
+   0.26,
+   0.265,
+   0.27,
+   0.275,
+   0.28,
+   0.285,
+   0.29,
+   0.295,
+   0.3,
+   0.305,
+   0.31,
+   0.315,
+   0.32,
+   0.325,
+   0.33,
+   0.335,
+   0.34,
+   0.345,
+   0.35,
+   0.355,
+   0.36,
+   0.365,
+   0.37,
+   0.375,
+   0.38,
+   0.385,
+   0.39,
+   0.395,
+   0.4,
+   0.405,
+   0.41,
+   0.415,
+   0.42,
+   0.425,
+   0.43,
+   0.435,
+   0.44,
+   0.445,
+   0.45,
+   0.455,
+   0.46,
+   0.465,
+   0.47,
+   0.475,
+   0.48,
+   0.485,
+   0.49,
+   0.495,
+   0.5
+  ],
+  "budget_alerts_per_100_patient_days": 50.0,
+  "sirs_primary_cut": 2,
+  "qsofa": "RR >= 22 and SBP <= 100; GCS not in the dataset"
+ },
+ "operating_points": {
+  "A": {
+   "utility": 0.0273697271968348,
+   "budget": 0.033372124657034874,
+   "matched_sirs_ge_2": 0.018033014610409737,
+   "matched_sirs_ge_3": 0.033945051953196526
+  },
+  "B": {
+   "utility": 0.0183884534953256,
+   "budget": 0.01653339248150587,
+   "matched_sirs_ge_2": 0.009959104470908642,
+   "matched_sirs_ge_3": 0.023097245953977108
+  }
+ },
+ "hospitals": {
+  "A": {
+   "patients": 3051,
+   "eligible_sepsis_patients": 238,
+   "evaluable_patient_hours": 117020,
+   "positive_hour_rate": 0.023611348487438046,
+   "calibration": [
+    {
+     "model": "Septris (home blend)",
+     "ece": 0.0017953895346554118,
+     "ece_ci": [
+      0.0017601291265102626,
+      0.004879714816188744
+     ],
+     "brier": 0.021975741685848694,
+     "brier_ci": [
+      0.019342721086013218,
+      0.02434996949989329
+     ],
+     "mean_predicted": 0.025040578383706377,
+     "observed_rate": 0.023611348487438046,
+     "observed_to_expected": 0.9429234471198031,
+     "brier_of_constant_prevalence": 0.023053852710042805,
+     "curve": [
+      {
+       "mean_predicted": 0.004479757032028941,
+       "observed": 0.0017945650316185267,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.0060842814453763066,
+       "observed": 0.003674585540933174,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.00782466843163006,
+       "observed": 0.004785506750982738,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.009998157831254937,
+       "observed": 0.009827379935053837,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.012665980238447717,
+       "observed": 0.010511023756622799,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.016073255391590588,
+       "observed": 0.016663818150743463,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.02055091137972816,
+       "observed": 0.02179114681251068,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.026160319403248138,
+       "observed": 0.02469663305417877,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.03619126745085342,
+       "observed": 0.03349854725687917,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.1103771852329055,
+       "observed": 0.10887027858485729,
+       "rows": 11702
+      }
+     ]
+    },
+    {
+     "model": "Septris from Hospital B (transfer)",
+     "ece": 0.00666782690330993,
+     "ece_ci": [
+      0.004038666124651665,
+      0.010146127029942201
+     ],
+     "brier": 0.022418557634858532,
+     "brier_ci": [
+      0.019750156901961927,
+      0.024832983121197066
+     ],
+     "mean_predicted": 0.023771979878656965,
+     "observed_rate": 0.023611348487438046,
+     "observed_to_expected": 0.9932428265529899,
+     "brier_of_constant_prevalence": 0.023053852710042805,
+     "curve": [
+      {
+       "mean_predicted": 0.005114058074554124,
+       "observed": 0.0038454964963254143,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.006304703085724512,
+       "observed": 0.014783797641428816,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.007531397702680798,
+       "observed": 0.011451034011280123,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.008928749522019493,
+       "observed": 0.013587420953683132,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.010932778253408961,
+       "observed": 0.017005640061527945,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.013769493378454336,
+       "observed": 0.02093659203554948,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.017672511503922367,
+       "observed": 0.019911126303196035,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.023530047051665864,
+       "observed": 0.02332934541104085,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.035228459757102176,
+       "observed": 0.02674756451888566,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.108707600457037,
+       "observed": 0.084515467441463,
+       "rows": 11702
+      }
+     ]
+    },
+    {
+     "model": "LightGBM, raw",
+     "ece": 0.3274228203650949,
+     "ece_ci": [
+      0.32053804812945935,
+      0.3361275440654761
+     ],
+     "brier": 0.1629498995052659,
+     "brier_ci": [
+      0.15628127252715884,
+      0.17117028113724922
+     ],
+     "mean_predicted": 0.35103416885253297,
+     "observed_rate": 0.023611348487438046,
+     "observed_to_expected": 0.067262251320489,
+     "brier_of_constant_prevalence": 0.023053852710042805,
+     "curve": [
+      {
+       "mean_predicted": 0.06678173776812771,
+       "observed": 0.0017091095539224065,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.12309091084228786,
+       "observed": 0.0035891300632370535,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.17544506415864827,
+       "observed": 0.006152794394120663,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.22816408504901473,
+       "observed": 0.008887369680396513,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.28839804092812105,
+       "observed": 0.016749273628439584,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.3584852560914046,
+       "observed": 0.01606562980687062,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.4312941869254439,
+       "observed": 0.018202016749273627,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.5080200260576071,
+       "observed": 0.025380276875747735,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.5954483106103315,
+       "observed": 0.04546231413433601,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.7352140700943428,
+       "observed": 0.09391556998803623,
+       "rows": 11702
+      }
+     ]
+    },
+    {
+     "model": "LightGBM, Platt-calibrated",
+     "ece": 0.0027000172120492964,
+     "ece_ci": [
+      0.0018334582180171894,
+      0.00562797791589132
+     ],
+     "brier": 0.02222170509493501,
+     "brier_ci": [
+      0.01954349659155101,
+      0.024583564116820864
+     ],
+     "mean_predicted": 0.025107745490081806,
+     "observed_rate": 0.023611348487438046,
+     "observed_to_expected": 0.9404009809150378,
+     "brier_of_constant_prevalence": 0.023053852710042805,
+     "curve": [
+      {
+       "mean_predicted": 0.0017593144754827377,
+       "observed": 0.0017091095539224065,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.0036623205356133273,
+       "observed": 0.0035891300632370535,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.005778792723409725,
+       "observed": 0.006152794394120663,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.008285388367342147,
+       "observed": 0.008887369680396513,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.01170715556517721,
+       "observed": 0.016749273628439584,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.0166167111046073,
+       "observed": 0.01606562980687062,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.023132228978852056,
+       "observed": 0.018202016749273627,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.03225320644180617,
+       "observed": 0.025380276875747735,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.047184443538271816,
+       "observed": 0.04546231413433601,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.10069789317025556,
+       "observed": 0.09391556998803623,
+       "rows": 11702
+      }
+     ]
+    },
+    {
+     "model": "GRU, raw",
+     "ece": 0.15412921373898086,
+     "ece_ci": [
+      0.14477658778312,
+      0.1650117761199549
+     ],
+     "brier": 0.07622300433412202,
+     "brier_ci": [
+      0.06790415987110031,
+      0.08744146773712501
+     ],
+     "mean_predicted": 0.17774056222641893,
+     "observed_rate": 0.023611348487438046,
+     "observed_to_expected": 0.13284164397634898,
+     "brier_of_constant_prevalence": 0.023053852710042805,
+     "curve": [
+      {
+       "mean_predicted": 0.021821693535095107,
+       "observed": 0.0020509314647068877,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.031894531211295436,
+       "observed": 0.006238249871816783,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.044412466904160876,
+       "observed": 0.006750982737993506,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.061900840829940074,
+       "observed": 0.009058280635788753,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.08613621653746059,
+       "observed": 0.01025465732353444,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.11956210933476712,
+       "observed": 0.014271064775252093,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.16546301266878533,
+       "observed": 0.02392753375491369,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.22499143247944822,
+       "observed": 0.024098444710305932,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.32438774254358316,
+       "observed": 0.03409673560075201,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.6968355762196532,
+       "observed": 0.10536660399931636,
+       "rows": 11702
+      }
+     ]
+    },
+    {
+     "model": "GRU, Platt-calibrated",
+     "ece": 0.0023792321925841407,
+     "ece_ci": [
+      0.001774389524918165,
+      0.005854501785912737
+     ],
+     "brier": 0.022070708628746636,
+     "brier_ci": [
+      0.01944353981435753,
+      0.024471706513547572
+     ],
+     "mean_predicted": 0.025023786610311908,
+     "observed_rate": 0.023611348487438046,
+     "observed_to_expected": 0.9435561793716776,
+     "brier_of_constant_prevalence": 0.023053852710042805,
+     "curve": [
+      {
+       "mean_predicted": 0.004826559024944142,
+       "observed": 0.0020509314647068877,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.0061981421532545065,
+       "observed": 0.006238249871816783,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.007720906547609984,
+       "observed": 0.006750982737993506,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.009653002828138644,
+       "observed": 0.009058280635788753,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.012109707512424147,
+       "observed": 0.01025465732353444,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.015266001877287732,
+       "observed": 0.014271064775252093,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.01939280266922138,
+       "observed": 0.02392753375491369,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.02465427282264747,
+       "observed": 0.024098444710305932,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.0338376040564552,
+       "observed": 0.03409673560075201,
+       "rows": 11702
+      },
+      {
+       "mean_predicted": 0.11657886661113587,
+       "observed": 0.10536660399931636,
+       "rows": 11702
+      }
+     ]
+    }
+   ],
+   "threshold_tables": {
+    "septris": [
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.05",
+      "threshold": 0.05,
+      "sensitivity": 0.5084033613445378,
+      "ppv": 0.09703947368421052,
+      "alerts_per_100_patient_days": 24.939326610835757,
+      "alerts_per_case_caught": 10.049586776859504,
+      "cases_caught": 121,
+      "eligible_cases": 238,
+      "alerts": 1216,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.451302972802024,
+       0.5673789515806323
+      ],
+      "ppv_ci": [
+       0.08045363277931182,
+       0.11032214865178754
+      ],
+      "alerts_per_100_patient_days_ci": [
+       22.347947404133908,
+       28.43538199806508
+      ],
+      "alerts_per_case_caught_ci": [
+       8.849169319260625,
+       11.963785046728972
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.10",
+      "threshold": 0.1,
+      "sensitivity": 0.29831932773109243,
+      "ppv": 0.13307984790874525,
+      "alerts_per_100_patient_days": 10.78789950435823,
+      "alerts_per_case_caught": 7.408450704225352,
+      "cases_caught": 71,
+      "eligible_cases": 238,
+      "alerts": 526,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.24560794346978557,
+       0.35443754478146644
+      ],
+      "ppv_ci": [
+       0.1067798448771492,
+       0.16752598314606743
+      ],
+      "alerts_per_100_patient_days_ci": [
+       8.43907917578142,
+       13.852457768888193
+      ],
+      "alerts_per_case_caught_ci": [
+       5.931052631578948,
+       9.223997867803838
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.15",
+      "threshold": 0.15,
+      "sensitivity": 0.2815126050420168,
+      "ppv": 0.16336633663366337,
+      "alerts_per_100_patient_days": 8.285763117415827,
+      "alerts_per_case_caught": 6.029850746268656,
+      "cases_caught": 67,
+      "eligible_cases": 238,
+      "alerts": 404,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.2344767136643168,
+       0.337413351416516
+      ],
+      "ppv_ci": [
+       0.12920096784959395,
+       0.21343523689032373
+      ],
+      "alerts_per_100_patient_days_ci": [
+       6.223565615361154,
+       11.170769196768982
+      ],
+      "alerts_per_case_caught_ci": [
+       4.634488795518208,
+       7.6295238095238105
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.20",
+      "threshold": 0.2,
+      "sensitivity": 0.10504201680672269,
+      "ppv": 0.21621621621621623,
+      "alerts_per_100_patient_days": 2.2765339258246455,
+      "alerts_per_case_caught": 4.44,
+      "cases_caught": 25,
+      "eligible_cases": 238,
+      "alerts": 111,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.07106176740194645,
+       0.14394352917824535
+      ],
+      "ppv_ci": [
+       0.14720313601127555,
+       0.3194583333333333
+      ],
+      "alerts_per_100_patient_days_ci": [
+       1.42074678588854,
+       3.3411660219707544
+      ],
+      "alerts_per_case_caught_ci": [
+       3.0,
+       6.0512500000000005
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.25",
+      "threshold": 0.25,
+      "sensitivity": 0.0,
+      "ppv": 0.0,
+      "alerts_per_100_patient_days": 0.02050931464706888,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 238,
+      "alerts": 1,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.062050325459568505
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.30",
+      "threshold": 0.3,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 238,
+      "alerts": 0,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.35",
+      "threshold": 0.35,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 238,
+      "alerts": 0,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.40",
+      "threshold": 0.4,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 238,
+      "alerts": 0,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.45",
+      "threshold": 0.45,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 238,
+      "alerts": 0,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.50",
+      "threshold": 0.5,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 238,
+      "alerts": 0,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "operating point: validation utility",
+      "threshold": 0.0273697271968348,
+      "sensitivity": 0.7857142857142857,
+      "ppv": 0.053176200057487785,
+      "alerts_per_100_patient_days": 71.35190565715263,
+      "alerts_per_case_caught": 18.60427807486631,
+      "cases_caught": 187,
+      "eligible_cases": 238,
+      "alerts": 3479,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.7272631779984722,
+       0.8384349908437808
+      ],
+      "ppv_ci": [
+       0.046372550271326904,
+       0.05977581334617071
+      ],
+      "alerts_per_100_patient_days_ci": [
+       67.98779290263496,
+       75.18128081879155
+      ],
+      "alerts_per_case_caught_ci": [
+       16.57037174170616,
+       21.295072880705792
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "operating point: k = 5 budget",
+      "threshold": 0.033372124657034874,
+      "sensitivity": 0.680672268907563,
+      "ppv": 0.0624509033778476,
+      "alerts_per_100_patient_days": 52.216715091437365,
+      "alerts_per_case_caught": 15.716049382716049,
+      "cases_caught": 162,
+      "eligible_cases": 238,
+      "alerts": 2546,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.6297107559564663,
+       0.7419426523297491
+      ],
+      "ppv_ci": [
+       0.054322204317490914,
+       0.07132764604107848
+      ],
+      "alerts_per_100_patient_days_ci": [
+       49.31588652467104,
+       55.867691606715226
+      ],
+      "alerts_per_case_caught_ci": [
+       13.878799343538502,
+       18.011478674203495
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 2",
+      "threshold": 0.018033014610409737,
+      "sensitivity": 0.9117647058823529,
+      "ppv": 0.03468683215518659,
+      "alerts_per_100_patient_days": 124.75816099811999,
+      "alerts_per_case_caught": 28.032258064516128,
+      "cases_caught": 217,
+      "eligible_cases": 238,
+      "alerts": 6083,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.8832187338983352,
+       0.946920044827453
+      ],
+      "ppv_ci": [
+       0.03040684500782844,
+       0.038676797619516305
+      ],
+      "alerts_per_100_patient_days_ci": [
+       122.0312997950802,
+       127.77693717140444
+      ],
+      "alerts_per_case_caught_ci": [
+       25.30046567870742,
+       31.642960706932055
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 3",
+      "threshold": 0.033945051953196526,
+      "sensitivity": 0.6722689075630253,
+      "ppv": 0.06292860024203308,
+      "alerts_per_100_patient_days": 50.84259101008375,
+      "alerts_per_case_caught": 15.49375,
+      "cases_caught": 160,
+      "eligible_cases": 238,
+      "alerts": 2479,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.6212870901080048,
+       0.7373384536610343
+      ],
+      "ppv_ci": [
+       0.05448574381945043,
+       0.07095528797956296
+      ],
+      "alerts_per_100_patient_days_ci": [
+       48.09621880413802,
+       54.56051615057027
+      ],
+      "alerts_per_case_caught_ci": [
+       13.810899936061382,
+       17.8957432775241
+      ]
+     }
+    ],
+    "septris_transfer": [
+     {
+      "score": "Septris from Hospital B",
+      "threshold_name": "source operating point: validation utility",
+      "threshold": 0.0183884534953256,
+      "sensitivity": 0.7563025210084033,
+      "ppv": 0.03800982276318599,
+      "alerts_per_100_patient_days": 96.04512049222356,
+      "alerts_per_case_caught": 26.016666666666666,
+      "cases_caught": 180,
+      "eligible_cases": 238,
+      "alerts": 4683,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.7096643884323641,
+       0.8084524554036749
+      ],
+      "ppv_ci": [
+       0.03330820183620528,
+       0.04329864388438566
+      ],
+      "alerts_per_100_patient_days_ci": [
+       92.85028054434828,
+       100.4287189996617
+      ],
+      "alerts_per_case_caught_ci": [
+       22.87039486147289,
+       29.731449044585986
+      ]
+     },
+     {
+      "score": "Septris from Hospital B",
+      "threshold_name": "source operating point: k = 5 budget",
+      "threshold": 0.01653339248150587,
+      "sensitivity": 0.7941176470588235,
+      "ppv": 0.03651903651903652,
+      "alerts_per_100_patient_days": 105.58195180311058,
+      "alerts_per_case_caught": 27.238095238095237,
+      "cases_caught": 189,
+      "eligible_cases": 238,
+      "alerts": 5148,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.7478963709377556,
+       0.8510206233887977
+      ],
+      "ppv_ci": [
+       0.031979889589247995,
+       0.041436265681382534
+      ],
+      "alerts_per_100_patient_days_ci": [
+       102.3921821139621,
+       109.6487142225993
+      ],
+      "alerts_per_case_caught_ci": [
+       23.915663986089978,
+       31.081233470467236
+      ]
+     }
+    ],
+    "sirs": [
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 1",
+      "threshold": 1.0,
+      "sensitivity": 0.957983193277311,
+      "ppv": 0.023494549687797652,
+      "alerts_per_100_patient_days": 193.79251410015382,
+      "alerts_per_case_caught": 41.44298245614035,
+      "cases_caught": 228,
+      "eligible_cases": 238,
+      "alerts": 9449,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.9315261044176707,
+       0.978544591089411
+      ],
+      "ppv_ci": [
+       0.02053137758190717,
+       0.026356518664797393
+      ],
+      "alerts_per_100_patient_days_ci": [
+       191.76957335629177,
+       195.82867547153333
+      ],
+      "alerts_per_case_caught_ci": [
+       37.09633204633205,
+       47.47087603860889
+      ]
+     },
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 2",
+      "threshold": 2.0,
+      "sensitivity": 0.7605042016806722,
+      "ppv": 0.027837613918806958,
+      "alerts_per_100_patient_days": 123.77371389506068,
+      "alerts_per_case_caught": 33.34254143646409,
+      "cases_caught": 181,
+      "eligible_cases": 238,
+      "alerts": 6035,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.7027178157072735,
+       0.808608193277311
+      ],
+      "ppv_ci": [
+       0.02357832395580205,
+       0.03150140034498161
+      ],
+      "alerts_per_100_patient_days_ci": [
+       121.2084928986585,
+       126.87883032036493
+      ],
+      "alerts_per_case_caught_ci": [
+       29.121638033175355,
+       39.63499477169745
+      ]
+     },
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 3",
+      "threshold": 3.0,
+      "sensitivity": 0.42016806722689076,
+      "ppv": 0.038148306900985855,
+      "alerts_per_100_patient_days": 47.84823107161169,
+      "alerts_per_case_caught": 23.33,
+      "cases_caught": 100,
+      "eligible_cases": 238,
+      "alerts": 2333,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.3628599683544304,
+       0.47516711229946523
+      ],
+      "ppv_ci": [
+       0.030877454859205736,
+       0.04473072305650919
+      ],
+      "alerts_per_100_patient_days_ci": [
+       45.7064718791274,
+       50.23205219270646
+      ],
+      "alerts_per_case_caught_ci": [
+       20.424599811676085,
+       28.708071646341462
+      ]
+     },
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 4",
+      "threshold": 4.0,
+      "sensitivity": 0.13025210084033614,
+      "ppv": 0.07107843137254902,
+      "alerts_per_100_patient_days": 8.367800376004102,
+      "alerts_per_case_caught": 13.161290322580646,
+      "cases_caught": 31,
+      "eligible_cases": 238,
+      "alerts": 408,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.09019607843137255,
+       0.17190301951476794
+      ],
+      "ppv_ci": [
+       0.05078482539567081,
+       0.09669666413675956
+      ],
+      "alerts_per_100_patient_days_ci": [
+       7.474052379062697,
+       9.339585472523968
+      ],
+      "alerts_per_case_caught_ci": [
+       9.61663961038961,
+       18.44095849802372
+      ]
+     }
+    ],
+    "qsofa_without_mentation": [
+     {
+      "score": "qSOFA without mentation",
+      "threshold_name": "RR >= 22 and SBP <= 100",
+      "threshold": 2.0,
+      "sensitivity": 0.20588235294117646,
+      "ppv": 0.02494061757719715,
+      "alerts_per_100_patient_days": 34.53768586566399,
+      "alerts_per_case_caught": 34.36734693877551,
+      "cases_caught": 49,
+      "eligible_cases": 238,
+      "alerts": 1684,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.15746892692132491,
+       0.25444224499301354
+      ],
+      "ppv_ci": [
+       0.01816956851026065,
+       0.032268804186518785
+      ],
+      "alerts_per_100_patient_days_ci": [
+       32.513495471422964,
+       36.22352079228533
+      ],
+      "alerts_per_case_caught_ci": [
+       26.740847414234512,
+       47.63044401544403
+      ]
+     }
+    ]
+   },
+   "paired_differences": [
+    {
+     "a": "Septris, validation utility",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.7857142857142857,
+     "sensitivity_b": 0.7605042016806722,
+     "sensitivity_diff": 0.025210084033613467,
+     "sensitivity_diff_ci": [
+      -0.045947189922480675,
+      0.09532749858836817
+     ],
+     "ppv_a": 0.053176200057487785,
+     "ppv_b": 0.027837613918806958,
+     "ppv_diff": 0.025338586138680827,
+     "ppv_diff_ci": [
+      0.021271117479888944,
+      0.030461331555114466
+     ],
+     "alerts_per_100_patient_days_a": 71.35190565715263,
+     "alerts_per_100_patient_days_b": 123.77371389506068,
+     "alerts_per_100_patient_days_diff": -52.42180823790805,
+     "alerts_per_100_patient_days_diff_ci": [
+      -56.70981751587672,
+      -48.01261286166954
+     ],
+     "alerts_per_case_caught_a": 18.60427807486631,
+     "alerts_per_case_caught_b": 33.34254143646409,
+     "alerts_per_case_caught_diff": -14.738263361597777,
+     "alerts_per_case_caught_diff_ci": [
+      -19.03887121383523,
+      -11.58515695864795
+     ]
+    },
+    {
+     "a": "Septris, k = 5 budget",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.680672268907563,
+     "sensitivity_b": 0.7605042016806722,
+     "sensitivity_diff": -0.07983193277310918,
+     "sensitivity_diff_ci": [
+      -0.16206140350877202,
+      -0.007669250645994828
+     ],
+     "ppv_a": 0.0624509033778476,
+     "ppv_b": 0.027837613918806958,
+     "ppv_diff": 0.034613289459040644,
+     "ppv_diff_ci": [
+      0.02854346412628602,
+      0.04086322773666191
+     ],
+     "alerts_per_100_patient_days_a": 52.216715091437365,
+     "alerts_per_100_patient_days_b": 123.77371389506068,
+     "alerts_per_100_patient_days_diff": -71.55699880362332,
+     "alerts_per_100_patient_days_diff_ci": [
+      -75.64232942556923,
+      -67.2916122053863
+     ],
+     "alerts_per_case_caught_a": 15.716049382716049,
+     "alerts_per_case_caught_b": 33.34254143646409,
+     "alerts_per_case_caught_diff": -17.626492053748038,
+     "alerts_per_case_caught_diff_ci": [
+      -21.764355417064557,
+      -14.628186340822152
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 2",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.9117647058823529,
+     "sensitivity_b": 0.7605042016806722,
+     "sensitivity_diff": 0.1512605042016807,
+     "sensitivity_diff_ci": [
+      0.09713267543859641,
+      0.22688443905070121
+     ],
+     "ppv_a": 0.03468683215518659,
+     "ppv_b": 0.027837613918806958,
+     "ppv_diff": 0.006849218236379628,
+     "ppv_diff_ci": [
+      0.00437916868060304,
+      0.009649955828272359
+     ],
+     "alerts_per_100_patient_days_a": 124.75816099811999,
+     "alerts_per_100_patient_days_b": 123.77371389506068,
+     "alerts_per_100_patient_days_diff": 0.9844471030593098,
+     "alerts_per_100_patient_days_diff_ci": [
+      -2.8956198272120934,
+      5.057105841738219
+     ],
+     "alerts_per_case_caught_a": 28.032258064516128,
+     "alerts_per_case_caught_b": 33.34254143646409,
+     "alerts_per_case_caught_diff": -5.3102833719479605,
+     "alerts_per_case_caught_diff_ci": [
+      -8.800064409986142,
+      -2.9380773692382443
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 3",
+     "b": "SIRS >= 3",
+     "sensitivity_a": 0.6722689075630253,
+     "sensitivity_b": 0.42016806722689076,
+     "sensitivity_diff": 0.2521008403361345,
+     "sensitivity_diff_ci": [
+      0.18907433900280823,
+      0.330929750852039
+     ],
+     "ppv_a": 0.06292860024203308,
+     "ppv_b": 0.038148306900985855,
+     "ppv_diff": 0.02478029334104722,
+     "ppv_diff_ci": [
+      0.0165156929428536,
+      0.031811580443444266
+     ],
+     "alerts_per_100_patient_days_a": 50.84259101008375,
+     "alerts_per_100_patient_days_b": 47.84823107161169,
+     "alerts_per_100_patient_days_diff": 2.9943599384720585,
+     "alerts_per_100_patient_days_diff_ci": [
+      -0.7548897374230384,
+      7.102797790237339
+     ],
+     "alerts_per_case_caught_a": 15.49375,
+     "alerts_per_case_caught_b": 23.33,
+     "alerts_per_case_caught_diff": -7.836249999999998,
+     "alerts_per_case_caught_diff_ci": [
+      -11.954248434914206,
+      -4.946708530084765
+     ]
+    },
+    {
+     "a": "Septris from Hospital B, source validation utility",
+     "b": "Septris (home), validation utility",
+     "sensitivity_a": 0.7563025210084033,
+     "sensitivity_b": 0.7857142857142857,
+     "sensitivity_diff": -0.02941176470588236,
+     "sensitivity_diff_ci": [
+      -0.0776377021666159,
+      0.036310377809660455
+     ],
+     "ppv_a": 0.03800982276318599,
+     "ppv_b": 0.053176200057487785,
+     "ppv_diff": -0.015166377294301793,
+     "ppv_diff_ci": [
+      -0.019429709064911777,
+      -0.010837349412384447
+     ],
+     "alerts_per_100_patient_days_a": 96.04512049222356,
+     "alerts_per_100_patient_days_b": 71.35190565715263,
+     "alerts_per_100_patient_days_diff": 24.693214835070933,
+     "alerts_per_100_patient_days_diff_ci": [
+      20.832112411125276,
+      27.979187956989218
+     ],
+     "alerts_per_case_caught_a": 26.016666666666666,
+     "alerts_per_case_caught_b": 18.60427807486631,
+     "alerts_per_case_caught_diff": 7.4123885918003545,
+     "alerts_per_case_caught_diff_ci": [
+      5.187509659584837,
+      9.516123481667213
+     ]
+    }
+   ],
+   "decision_curve": {
+    "thresholds": [
+     0.005,
+     0.01,
+     0.015,
+     0.02,
+     0.025,
+     0.03,
+     0.035,
+     0.04,
+     0.045,
+     0.05,
+     0.055,
+     0.06,
+     0.065,
+     0.07,
+     0.075,
+     0.08,
+     0.085,
+     0.09,
+     0.095,
+     0.1,
+     0.105,
+     0.11,
+     0.115,
+     0.12,
+     0.125,
+     0.13,
+     0.135,
+     0.14,
+     0.145,
+     0.15,
+     0.155,
+     0.16,
+     0.165,
+     0.17,
+     0.175,
+     0.18,
+     0.185,
+     0.19,
+     0.195,
+     0.2,
+     0.205,
+     0.21,
+     0.215,
+     0.22,
+     0.225,
+     0.23,
+     0.235,
+     0.24,
+     0.245,
+     0.25,
+     0.255,
+     0.26,
+     0.265,
+     0.27,
+     0.275,
+     0.28,
+     0.285,
+     0.29,
+     0.295,
+     0.3,
+     0.305,
+     0.31,
+     0.315,
+     0.32,
+     0.325,
+     0.33,
+     0.335,
+     0.34,
+     0.345,
+     0.35,
+     0.355,
+     0.36,
+     0.365,
+     0.37,
+     0.375,
+     0.38,
+     0.385,
+     0.39,
+     0.395,
+     0.4,
+     0.405,
+     0.41,
+     0.415,
+     0.42,
+     0.425,
+     0.43,
+     0.435,
+     0.44,
+     0.445,
+     0.45,
+     0.455,
+     0.46,
+     0.465,
+     0.47,
+     0.475,
+     0.48,
+     0.485,
+     0.49,
+     0.495,
+     0.5
+    ],
+    "net_benefit": {
+     "septris": [
+      0.018998384504989484,
+      0.015807709637824147,
+      0.01325765824228927,
+      0.011163973365794787,
+      0.009554141523035728,
+      0.008479826340373572,
+      0.0076197505762710055,
+      0.00715974477297328,
+      0.006692864064942584,
+      0.0060268600059369066,
+      0.005606647984019374,
+      0.005220966046902329,
+      0.004759047541578432,
+      0.004288211003357573,
+      0.0038776000406490927,
+      0.0034717216677936876,
+      0.003126409665154618,
+      0.0028612559889264737,
+      0.0026372693528329202,
+      0.002403197933876451,
+      0.002190190475008331,
+      0.001958658752273212,
+      0.0017711975450620731,
+      0.001522272804959526,
+      0.0013526381326757339,
+      0.0011399957174036473,
+      0.0009559652369092583,
+      0.0008305080030048522,
+      0.0006666526739568688,
+      0.0005298239617159452,
+      0.0005374087674286194,
+      0.0005387764403317298,
+      0.0006122091827283731,
+      0.0005801706226718525,
+      0.0005010798464908871,
+      0.00044812018791867995,
+      0.00036101007326103324,
+      0.00016057189759690824,
+      -2.0700395218316205e-06,
+      -6.409160827209161e-06,
+      -7.868353418057853e-05,
+      -7.041964048123332e-05,
+      -3.755686599383627e-05,
+      1.5338162663406204e-05,
+      -2.453399198372485e-05,
+      1.4871472741922228e-05,
+      2.440787173412065e-05,
+      7.196250753357501e-06,
+      -5.546117095509796e-06,
+      -2.8485159232040106e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "septris_transfer": [
+      0.01883284135598519,
+      0.013330709245937412,
+      0.00970119212560307,
+      0.007637801317758345,
+      0.006287770225558637,
+      0.005344491293232103,
+      0.004771869296511025,
+      0.004338645815530107,
+      0.004074794571295371,
+      0.0039224064262519225,
+      0.00354025314715795,
+      0.0032880358694822127,
+      0.0031113562561178353,
+      0.002953267799089577,
+      0.0027514354210645443,
+      0.002644289716362123,
+      0.0025091689524839524,
+      0.0023477718658029725,
+      0.0021452629809703395,
+      0.002038587895706338,
+      0.0019478597460778806,
+      0.0018302835009476924,
+      0.0017062610379992025,
+      0.001544413542362611,
+      0.0014063530043704371,
+      0.0012281032616489563,
+      0.0010109432407680915,
+      0.0007969220129335859,
+      0.0005801477430258835,
+      0.00042677470920003593,
+      0.00018137798727572985,
+      5.859804184876749e-05,
+      -4.006684972219371e-05,
+      -0.0001574234040932149,
+      -9.089355354951036e-05,
+      -0.00012860007253294187,
+      -0.00013263948378600295,
+      -0.0002840075876024148,
+      -0.0003919274828000953,
+      -0.00038241326269013837,
+      -0.0005007476010658821,
+      -0.0005279850463731179,
+      -0.00047506713970174423,
+      -0.00045641989754107326,
+      -0.0003663559027682062,
+      -0.0003127448521398273,
+      -0.0003026129269003791,
+      -0.00026761057489048206,
+      -0.00019309542377427983,
+      -0.00021079017831709677,
+      -0.00022797686163897869,
+      -0.00022795826077316424,
+      -0.0002146850878447431,
+      -0.00014726437115304025,
+      -0.00010932407663882982,
+      -9.969805731214039e-05,
+      -4.768774209895385e-05,
+      -4.1885220053873055e-05,
+      -3.575796584447587e-05,
+      -2.929902092438411e-05,
+      -2.25012265012806e-05,
+      -1.1517912211216217e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lightgbm_calibrated": [
+      0.019196692744185808,
+      0.01569523641818976,
+      0.012601125930141665,
+      0.010500036623776157,
+      0.009046448338876982,
+      0.007937668598371587,
+      0.007106929155195116,
+      0.0061470973622742555,
+      0.005409600184691211,
+      0.004601102825427951,
+      0.004004470813563275,
+      0.003668767295643224,
+      0.0031633150144817334,
+      0.0029031890514074413,
+      0.0026853806464129486,
+      0.0024079867432545907,
+      0.00223216245319795,
+      0.002004541348243279,
+      0.0018086817099782727,
+      0.0016673313203820813,
+      0.0014966166314500985,
+      0.0013076608435319804,
+      0.0011011203840765064,
+      0.0010157548826152485,
+      0.0009265815367336477,
+      0.0007653667611588156,
+      0.000676036802167111,
+      0.0005820909166789215,
+      0.00045481304240490737,
+      0.0004167211235887279,
+      0.0003222025466743661,
+      0.0002767129753969606,
+      0.0001787401099356573,
+      0.00019119376154421125,
+      0.0001646960115597952,
+      0.00010838255707800652,
+      -1.1166881441272139e-05,
+      -0.00010761060154326264,
+      -0.00012335312432657365,
+      -0.00019868398564347966,
+      -0.0002519055496614563,
+      -0.00023137881872405228,
+      -0.00027617904065612385,
+      -0.00029515007296583096,
+      -0.0002831057277223084,
+      -0.0002458232248011773,
+      -0.00020246804356106938,
+      -0.0001758583777851739,
+      -0.00016666647802322798,
+      -0.00013103173246738447,
+      -0.00012846997989215405,
+      -0.0001348810783095521,
+      -9.638447756473985e-05,
+      -7.222743799795384e-05,
+      -4.1549042603975786e-05,
+      -5.0323781309937604e-05,
+      2.6891583890388104e-06,
+      1.8655773299857217e-05,
+      4.460654722293945e-05,
+      3.5402983616964135e-05,
+      4.6539422025872754e-05,
+      4.59478003264647e-05,
+      5.3705960800262486e-05,
+      5.378668302049925e-05,
+      6.298385207973312e-05,
+      5.2293650530461675e-05,
+      7.658866873216198e-05,
+      6.318526229652532e-05,
+      5.844893741658306e-05,
+      3.681159039217491e-05,
+      3.6302016881762744e-05,
+      4.059135190565715e-05,
+      4.508281106803198e-05,
+      4.4762393078920165e-05,
+      4.443684840198257e-05,
+      4.934364679872754e-05,
+      4.057398290612542e-05,
+      3.726419191339017e-05,
+      3.714841427120602e-05,
+      2.8485159232040106e-05,
+      1.1274378149824277e-05,
+      2.6071162686951973e-06,
+      -6.062226195536741e-06,
+      -6.188155281443194e-06,
+      -6.316274438408894e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gru_calibrated": [
+      0.018926412956939885,
+      0.015418498780317272,
+      0.013094078239044566,
+      0.010740358354929733,
+      0.00930456770484116,
+      0.008239405723226447,
+      0.007613463178430151,
+      0.006908719307240928,
+      0.006261694201823468,
+      0.005801527404222399,
+      0.005359912247623749,
+      0.005008600093819204,
+      0.004606598625217866,
+      0.00429188650777461,
+      0.003897231704444147,
+      0.003527081955518566,
+      0.00319818292702289,
+      0.0029024812138809747,
+      0.002626599221363681,
+      0.0023851573330294917,
+      0.0021521413042129072,
+      0.001920923917739981,
+      0.0016715960476117375,
+      0.0014581811966874357,
+      0.0012561955221329687,
+      0.0009905959684659476,
+      0.0007690005068053179,
+      0.0005697694291971556,
+      0.00035611446436406655,
+      0.00016789487970884746,
+      8.343286283941063e-06,
+      -7.568913738799279e-05,
+      -0.00020386504379721164,
+      -0.00017575000051479276,
+      -0.00026724258479514026,
+      -0.00027616709255453425,
+      -0.00011413286806408272,
+      -7.036889336211379e-05,
+      -0.00024049613008765352,
+      -0.00023713895060673397,
+      -0.0003203236774018095,
+      -0.00026426295191344545,
+      -0.00010880605090098381,
+      -0.0001001362905310948,
+      -9.758464227234384e-05,
+      -2.2085246833153176e-05,
+      -5.250205819238764e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sirs_ge_2": [
+      0.00965183119494241,
+      0.008015723807896086,
+      0.006363006193570105,
+      0.004693424113791817,
+      0.003006718115246571,
+      0.0013026233950668414,
+      -0.0004191303377572425,
+      -0.0021588190052982403,
+      -0.003916724308101449,
+      -0.005693133877249956,
+      -0.007488341431257175,
+      -0.009302646937966595,
+      -0.011136356781646175,
+      -0.01298978393547285,
+      -0.014863248139611152,
+      -0.016757076085098792,
+      -0.018671601603761162,
+      -0.020607165864386854,
+      -0.022564117575406193,
+      -0.024542813194325757,
+      -0.026543617144182966,
+      -0.028566902037296994,
+      -0.03061304890660441,
+      -0.03268244744488122,
+      -0.0347754962521669,
+      -0.03689260309172025,
+      -0.03903418515485224,
+      -0.0412006693349974,
+      -0.04339249251140155,
+      -0.04561010184282224,
+      -0.047853955071656185,
+      -0.05012452083892864,
+      -0.05242227901059955,
+      -0.054747721015664094,
+      -0.05710135019654759,
+      -0.05948368217231992,
+      -0.06189524521527966,
+      -0.06433658064148577,
+      -0.06680824321584355,
+      -0.06931080157238079,
+      -0.07184483865038388,
+      -0.07441095214709591,
+      -0.07700975498771508,
+      -0.0796418758134704,
+      -0.08230795948859031,
+      -0.08500866762702347,
+      -0.08774467913981521,
+      -0.09051669080409105,
+      -0.09332541785464872,
+      -0.0961715945992138,
+      -0.09905597505847104,
+      -0.10197933363204258,
+      -0.10494246579164908,
+      -0.10794618880275707,
+      -0.1109913424760872,
+      -0.11407878995043585,
+      -0.11720941850834174,
+      -0.1203841404262182,
+      -0.12360389386066029,
+      -0.12686964377273727,
+      -0.13018238289218223,
+      -0.13354313272350324,
+      -0.13695294459615737,
+      -0.14041290076105645,
+      -0.14392411553580584,
+      -0.14748773650122318,
+      -0.15110494575183472,
+      -0.15477696120321316,
+      -0.1585050379591927,
+      -0.1622904697421874,
+      -0.16613459039003467,
+      -0.1700387754230046,
+      -0.1740044436848402,
+      -0.17803305906194303,
+      -0.18212613228507948,
+      -0.1862852228182665,
+      -0.19051194083979808,
+      -0.194807949320699,
+      -0.19917496620624292,
+      -0.20361476670654594,
+      -0.20812918570265232,
+      -0.2127201202749638,
+      -0.21738953236133207,
+      -0.2221394515526376,
+      -0.22697197803422678,
+      -0.23188928568215955,
+      -0.23689362532386118,
+      -0.24198732817345017,
+      -0.24717280945276163,
+      -0.25245257220987866,
+      -0.25782921134786035,
+      -0.26330541787728595,
+      -0.2688839834072617,
+      -0.27456780489063315,
+      -0.2803598896403545,
+      -0.28626336063526286,
+      -0.29228146213492673,
+      -0.2984175656247801,
+      -0.3046751761144325,
+      -0.311057938813878
+     ],
+     "qsofa_without_mentation": [
+      0.0010035221398395154,
+      0.0008000876997629689,
+      0.0005945879354216859,
+      0.00038699123470957344,
+      0.00017726533706708043,
+      -3.462268323152083e-05,
+      -0.0002487064343104188,
+      -0.0004650202244630547,
+      -0.0006835990804811636,
+      -0.0009044787665626211,
+      -0.0011276958038195434,
+      -0.0013532874904089865,
+      -0.001581291922309546,
+      -0.0018117480147681775,
+      -0.002044695524442576,
+      -0.00228017507226561,
+      -0.002518228167059389,
+      -0.002758897229927823,
+      -0.003002225619457787,
+      -0.003248257657760307,
+      -0.0034970386573846424,
+      -0.003748614949139588,
+      -0.004003033910857867,
+      -0.0042603439971411255,
+      -0.004520594770124765,
+      -0.004783836931303618,
+      -0.005050122354461418,
+      -0.005319504119748961,
+      -0.005592036548957993,
+      -0.005867775242040073,
+      -0.006146777114921943,
+      -0.0064291004386714526,
+      -0.006714804880070657,
+      -0.0070039515436553955,
+      -0.007296603015283581,
+      -0.00759282340729748,
+      -0.00789267840534836,
+      -0.00819623531695542,
+      -0.008503563121874372,
+      -0.00881473252435481,
+      -0.009129816007369593,
+      -0.009448887888903551,
+      -0.009772024380393355,
+      -0.01009930364741508,
+      -0.010430805872720956,
+      -0.010766613321732104,
+      -0.011106810410599606,
+      -0.011451483776952206,
+      -0.011800722353455173,
+      -0.012154617444311512,
+      -0.012513262804843776,
+      -0.01287675472430215,
+      -0.013245192112052476,
+      -0.013618676587306231,
+      -0.01399731257256349,
+      -0.014381207390949316,
+      -0.014770471367634241,
+      -0.01516521793554009,
+      -0.015565563745543886,
+      -0.01597162878140489,
+      -0.016383536479652374,
+      -0.01680141385468606,
+      -0.017225391629355265,
+      -0.017655604371299025,
+      -0.018092190635345652,
+      -0.0185352931122885,
+      -0.01898505878437334,
+      -0.019441639087853416,
+      -0.01990519008298966,
+      -0.02037587263189724,
+      -0.020853852584663855,
+      -0.021339300974192444,
+      -0.021832394220249046,
+      -0.02233331434322718,
+      -0.022842249188172962,
+      -0.02335939265965013,
+      -0.023884944968061882,
+      -0.024419112888086947,
+      -0.024962110029930606,
+      -0.025514157124138324,
+      -0.026075482320769703,
+      -0.02664632150378466,
+      -0.027226918621552017,
+      -0.027817526034453286,
+      -0.028418404880622417,
+      -0.029029825460934848,
+      -0.029652067644438666,
+      -0.03028542129550504,
+      -0.030930186724068113,
+      -0.03158667516042323,
+      -0.03225520925616103,
+      -0.03293612361293099,
+      -0.033629765340855544,
+      -0.03433649464855225,
+      -0.035056685466871754,
+      -0.03579072610862048,
+      -0.03653901996671384,
+      -0.03730198625339727,
+      -0.03808006078338136,
+      -0.03887369680396513
+     ],
+     "treat_all": [
+      0.018704872851696527,
+      0.013748836855998025,
+      0.008742485774048778,
+      0.0036850494769775956,
+      -0.0014242579616020046,
+      -0.006586238672744282,
+      -0.011801711411981303,
+      -0.017071511992252042,
+      -0.022396493730431365,
+      -0.027777527907959954,
+      -0.03321550424609731,
+      -0.0387113313963425,
+      -0.04426593744659032,
+      -0.04988027044361502,
+      -0.05555529893249941,
+      -0.0612920125136543,
+      -0.06709142241810048,
+      -0.07295456210171641,
+      -0.07888248785918447,
+      -0.08487627945840218,
+      -0.09093704079615861,
+      -0.0970659005759123,
+      -0.1032640130085446,
+      -0.10953255853700222,
+      -0.11587274458578509,
+      -0.12228580633627811,
+      -0.1287730075289734,
+      -0.1353356412936767,
+      -0.14197503100884437,
+      -0.14869253119124937,
+      -0.1554895284172331,
+      -0.1623674422768595,
+      -0.16932772636234966,
+      -0.17637186929224333,
+      -0.1835013957728024,
+      -0.19071786769824625,
+      -0.19802288529148707,
+      -0.20541808828711353,
+      -0.2129051571584621,
+      -0.22048581439070244,
+      -0.22816182580196473,
+      -0.23593500191463537,
+      -0.24380719937905979,
+      -0.2517803224520025,
+      -0.259856324532338,
+      -0.26803720975657397,
+      -0.2763250346569437,
+      -0.2847219098849499,
+      -0.2932300020033933,
+      -0.3018515353500826,
+      -0.31058879397659317,
+      -0.31944412366562425,
+      -0.3284199340306966,
+      -0.3375187007021397,
+      -0.34674296760353374,
+      -0.35609534932300274,
+      -0.3655785335840026,
+      -0.3751952838205097,
+      -0.38494844186178995,
+      -0.39484093073223137,
+      -0.40487575757203154,
+      -0.4150560166848724,
+      -0.42538489271906843,
+      -0.43586566398906174,
+      -0.4465017059445362,
+      -0.45729649479486867,
+      -0.4682536112970856,
+      -0.479376744716003,
+      -0.49066969696574336,
+      -0.5021363869424029,
+      -0.5137808550582356,
+      -0.525607267988378,
+      -0.5376199236418298,
+      -0.5498232563691459,
+      -0.5622218424200991,
+      -0.5748204056654225,
+      -0.5876238235976617,
+      -0.6006371336271508,
+      -0.6138655396901851,
+      -0.6273144191876032,
+      -0.6409893302732135,
+      -0.6548960195128167,
+      -0.6690404299360033,
+      -0.683428709504417,
+      -0.6980672200218468,
+      -0.7129625465132664,
+      -0.7281215071018796,
+      -0.7435511634152892,
+      -0.7592588315541657,
+      -0.7752520936592034,
+      -0.7915388101147927,
+      -0.8081271324306702,
+      -0.8250255168459103,
+      -0.842242738702947,
+      -0.859787907642975,
+      -0.8776704836780036,
+      -0.8959002941991493,
+      -0.9144875519854155,
+      -0.9334428742823009,
+      -0.9527773030251239
+     ],
+     "treat_none": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "septris_minus_sirs_ci": [
+     [
+      0.007644212664558469,
+      0.011231409960472187
+     ],
+     [
+      0.006240998102254568,
+      0.009615917759678927
+     ],
+     [
+      0.0055999723197611975,
+      0.008648477440444023
+     ],
+     [
+      0.005337769357426869,
+      0.00811973356259787
+     ],
+     [
+      0.005127881043588279,
+      0.008029546704951497
+     ],
+     [
+      0.005725207002138646,
+      0.00866237987637768
+     ],
+     [
+      0.006489329317105298,
+      0.009425912837214957
+     ],
+     [
+      0.007816064987073096,
+      0.010545711412120396
+     ],
+     [
+      0.009232073181424012,
+      0.011936787583858107
+     ],
+     [
+      0.010215857768782017,
+      0.013142881336714377
+     ],
+     [
+      0.011572003811876444,
+      0.014600024581210427
+     ],
+     [
+      0.012970651055814195,
+      0.016121103101976578
+     ],
+     [
+      0.014293535376509854,
+      0.01760612204374656
+     ],
+     [
+      0.01558156224692949,
+      0.01907366612619679
+     ],
+     [
+      0.01700197484756878,
+      0.020646134534866002
+     ],
+     [
+      0.018457985918043835,
+      0.022328490293533253
+     ],
+     [
+      0.019920719378984895,
+      0.024023297066528705
+     ],
+     [
+      0.02151138492059559,
+      0.0258106611895742
+     ],
+     [
+      0.023244377349337625,
+      0.027667728787253154
+     ],
+     [
+      0.024944200293320052,
+      0.029418499795713385
+     ],
+     [
+      0.026630241853816638,
+      0.031158649816563903
+     ],
+     [
+      0.028338552387868504,
+      0.03295031686775641
+     ],
+     [
+      0.030139268324389915,
+      0.03481517676022372
+     ],
+     [
+      0.031942066762397144,
+      0.03662965872793204
+     ],
+     [
+      0.033797624049914717,
+      0.03862847547572907
+     ],
+     [
+      0.03559049187751173,
+      0.040627171823149566
+     ],
+     [
+      0.03752738403111059,
+      0.04264245713607266
+     ],
+     [
+      0.03950873301545185,
+      0.04471756947049316
+     ],
+     [
+      0.041577554933606695,
+      0.04675834048102564
+     ],
+     [
+      0.043559671194852226,
+      0.048756289477735866
+     ],
+     [
+      0.04566642435243753,
+      0.05102646215370593
+     ],
+     [
+      0.0477552301488886,
+      0.053352069213765806
+     ],
+     [
+      0.050170225163733914,
+      0.055886721417724064
+     ],
+     [
+      0.052497927815458825,
+      0.05827786104906445
+     ],
+     [
+      0.05491603790377854,
+      0.06070199634580916
+     ],
+     [
+      0.05711953112479741,
+      0.0631219364077473
+     ],
+     [
+      0.05931579631924035,
+      0.06552171241227146
+     ],
+     [
+      0.061451494358556236,
+      0.06768488775307888
+     ],
+     [
+      0.06383146015257905,
+      0.07003025910096684
+     ],
+     [
+      0.0664511524309387,
+      0.0724915520397278
+     ],
+     [
+      0.06884299816764035,
+      0.07511616424364202
+     ],
+     [
+      0.07145197920717611,
+      0.07779381607614824
+     ],
+     [
+      0.07394617554661008,
+      0.08048821227570276
+     ],
+     [
+      0.07646326517591505,
+      0.08334815024327129
+     ],
+     [
+      0.07900931480789924,
+      0.0860547241750889
+     ],
+     [
+      0.08173804853793971,
+      0.08889672012752971
+     ],
+     [
+      0.08443713756540625,
+      0.0917355049264143
+     ],
+     [
+      0.08707439776925417,
+      0.09452242085275685
+     ],
+     [
+      0.08974569137198733,
+      0.09736476819781206
+     ],
+     [
+      0.0925047901805637,
+      0.10029654603633771
+     ],
+     [
+      0.0953011505184584,
+      0.10326790162092625
+     ],
+     [
+      0.0981295950752309,
+      0.10627374706369877
+     ],
+     [
+      0.10099666838589642,
+      0.10932048836283555
+     ],
+     [
+      0.10390317885370379,
+      0.11240896584415229
+     ],
+     [
+      0.1068497791210671,
+      0.11554004301486648
+     ],
+     [
+      0.1098373043921438,
+      0.1187146073685073
+     ],
+     [
+      0.1128666132334453,
+      0.12193357122359756
+     ],
+     [
+      0.11593858839645535,
+      0.12519787259777365
+     ],
+     [
+      0.1190541376752527,
+      0.12850847611910118
+     ],
+     [
+      0.12221419480089007,
+      0.1318663739764477
+     ],
+     [
+      0.12541972037437832,
+      0.13527258691087826
+     ],
+     [
+      0.128671702840236,
+      0.13872816525015574
+     ],
+     [
+      0.1319711595026755,
+      0.1422341899885467
+     ],
+     [
+      0.13531913758662148,
+      0.14579177391426698
+     ],
+     [
+      0.13871671534588514,
+      0.1494020627870349
+     ],
+     [
+      0.1421650032209588,
+      0.15306623656835167
+     ],
+     [
+      0.145665145049041,
+      0.15678551070728217
+     ],
+     [
+      0.14921831932906388,
+      0.16056113748468137
+     ],
+     [
+      0.15282574054465956,
+      0.16439440741898734
+     ],
+     [
+      0.15648866054818752,
+      0.16828665073689805
+     ],
+     [
+      0.16020837000913452,
+      0.17223923891245083
+     ],
+     [
+      0.16398619993040883,
+      0.1762535862782466
+     ],
+     [
+      0.16782352323627012,
+      0.18033115171279504
+     ],
+     [
+      0.17172175643587528,
+      0.18447344040820934
+     ],
+     [
+      0.17568236136667406,
+      0.1886820057227503
+     ],
+     [
+      0.1797068470221632,
+      0.19295845112300963
+     ],
+     [
+      0.18377397630172781,
+      0.19730443222083416
+     ],
+     [
+      0.18789144136010308,
+      0.20172165891042632
+     ],
+     [
+      0.19207696369217053,
+      0.20621189761141667
+     ],
+     [
+      0.19633224472977243,
+      0.21077697362409023
+     ],
+     [
+      0.20065904309573734,
+      0.21541877360336328
+     ],
+     [
+      0.20505917702722706,
+      0.2201392481585562
+     ],
+     [
+      0.20953452692335778,
+      0.22494041458648759
+     ],
+     [
+      0.21408703802459403,
+      0.22982435974593488
+     ],
+     [
+      0.2187187232319389,
+      0.23479324308206836
+     ],
+     [
+      0.22343166607450018,
+      0.23984929981006373
+     ],
+     [
+      0.22822802383462906,
+      0.24502514200074238
+     ],
+     [
+      0.23311003084047444,
+      0.25029444402367984
+     ],
+     [
+      0.2380800019365153,
+      0.2556586884254091
+     ],
+     [
+      0.2431403361433932,
+      0.2611204645435333
+     ],
+     [
+      0.24829352051920467,
+      0.2666824567372196
+     ],
+     [
+      0.25354213423530897,
+      0.27234744878634437
+     ],
+     [
+      0.25888885288068625,
+      0.27811832853732205
+     ],
+     [
+      0.26435102077199735,
+      0.2839653409292813
+     ],
+     [
+      0.2699367546591945,
+      0.28992160267892103
+     ],
+     [
+      0.27562990650576086,
+      0.29599240792374626
+     ],
+     [
+      0.2814336049901246,
+      0.3021810928820632
+     ],
+     [
+      0.2873511014839856,
+      0.3084911246042687
+     ],
+     [
+      0.29338577612623995,
+      0.31492610744968624
+     ],
+     [
+      0.29954114426133943,
+      0.32148978995201216
+     ]
+    ],
+    "septris_minus_best_alternative_ci": [
+     [
+      0.00016449156093086974,
+      0.00039135313063869755
+     ],
+     [
+      0.0014393032910760555,
+      0.002660754277707941
+     ],
+     [
+      0.003527459856770295,
+      0.005447550450662684
+     ],
+     [
+      0.005337769357426869,
+      0.007791965209701255
+     ],
+     [
+      0.005127881043588279,
+      0.008029546704951497
+     ],
+     [
+      0.005725207002138646,
+      0.008636480449739149
+     ],
+     [
+      0.0058396349848963336,
+      0.009104057325074813
+     ],
+     [
+      0.005493143384408443,
+      0.008879249801801496
+     ],
+     [
+      0.005091722269987237,
+      0.00830185947505499
+     ],
+     [
+      0.004485326332774161,
+      0.007535205208197017
+     ],
+     [
+      0.004126146313209483,
+      0.007059648308698311
+     ],
+     [
+      0.003695180136026015,
+      0.0065654216068914235
+     ],
+     [
+      0.003245400163157325,
+      0.006214633685780808
+     ],
+     [
+      0.0027071942578861326,
+      0.005682037593110567
+     ],
+     [
+      0.0023000634505538657,
+      0.005160710811667597
+     ],
+     [
+      0.0019046625754025155,
+      0.004839083047519261
+     ],
+     [
+      0.0016654023443491127,
+      0.0045377618097854995
+     ],
+     [
+      0.0013947032888791647,
+      0.004227211371181135
+     ],
+     [
+      0.0011413847809069284,
+      0.004037846215930213
+     ],
+     [
+      0.0008511991839665953,
+      0.003786394793324598
+     ],
+     [
+      0.0006567365584872101,
+      0.003616598224091246
+     ],
+     [
+      0.00040312261465795686,
+      0.0033735440528694957
+     ],
+     [
+      0.00019004726204042597,
+      0.003194117395863243
+     ],
+     [
+      -9.485106105934541e-05,
+      0.002943554434838445
+     ],
+     [
+      -0.0002446480173109811,
+      0.0027554818720603117
+     ],
+     [
+      -0.0004506799807347257,
+      0.0025773875819336428
+     ],
+     [
+      -0.000629924210126234,
+      0.002400524139508139
+     ],
+     [
+      -0.0007443729515630345,
+      0.00226742602439683
+     ],
+     [
+      -0.0009365229502080808,
+      0.0020222767759816773
+     ],
+     [
+      -0.0010386771975327937,
+      0.0018988282921011451
+     ],
+     [
+      -0.0009871660825035813,
+      0.0019661939271871025
+     ],
+     [
+      -0.0009974927670727478,
+      0.0018714244396450448
+     ],
+     [
+      -0.0008732598466958172,
+      0.0018413693441092136
+     ],
+     [
+      -0.0007343647683717084,
+      0.0017358394971516383
+     ],
+     [
+      -0.0006610169483197488,
+      0.0016558212698772861
+     ],
+     [
+      -0.0006034701631787589,
+      0.0014776777944854353
+     ],
+     [
+      -0.000682130209983412,
+      0.001355153045547924
+     ],
+     [
+      -0.0007589885454597389,
+      0.0009806717919272569
+     ],
+     [
+      -0.0008012437021162256,
+      0.0007324113107396738
+     ],
+     [
+      -0.0006144216972169329,
+      0.0005965283255100742
+     ],
+     [
+      -0.000614529375302335,
+      0.00038149803657174056
+     ],
+     [
+      -0.0005398837146803494,
+      0.0003084828877584983
+     ],
+     [
+      -0.0003982884460700391,
+      0.0002676486658959914
+     ],
+     [
+      -0.0002318433676505609,
+      0.00022954617186218633
+     ],
+     [
+      -0.00016444217737165596,
+      8.888429625437639e-05
+     ],
+     [
+      -7.599925010340045e-05,
+      0.0001108432195492617
+     ],
+     [
+      -6.204557729264406e-05,
+      0.00013415346570803407
+     ],
+     [
+      -3.220256814028792e-05,
+      5.3783666191140274e-05
+     ],
+     [
+      -1.6779613396903183e-05,
+      0.0
+     ],
+     [
+      -8.618100758273405e-06,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "summary": {
+     "useful_range_ci": [
+      [
+       0.005,
+       0.115
+      ]
+     ],
+     "useful_range_definition": "95% bootstrap CI of NB(Septris) - max(NB(SIRS>=2), NB(alert everyone), 0) above 0",
+     "point_estimate_beats_sirs": [
+      [
+       0.005,
+       0.5
+      ]
+     ],
+     "ci_beats_sirs": [
+      [
+       0.005,
+       0.5
+      ]
+     ],
+     "septris_above_treat_none_and_treat_all": [
+      [
+       0.005,
+       0.19
+      ],
+      [
+       0.22,
+       0.22
+      ],
+      [
+       0.23,
+       0.24
+      ]
+     ],
+     "septris_net_benefit_not_positive": [
+      [
+       0.195,
+       0.215
+      ],
+      [
+       0.225,
+       0.225
+      ],
+      [
+       0.245,
+       0.5
+      ]
+     ],
+     "sirs_ge_2_above_treat_none": [
+      [
+       0.005,
+       0.03
+      ]
+     ]
+    }
+   }
+  },
+  "B": {
+   "patients": 3000,
+   "eligible_sepsis_patients": 134,
+   "evaluable_patient_hours": 112375,
+   "positive_hour_rate": 0.013873192436040044,
+   "calibration": [
+    {
+     "model": "Septris (home blend)",
+     "ece": 0.0022448965200990672,
+     "ece_ci": [
+      0.0017148940117062694,
+      0.004243453380477432
+     ],
+     "brier": 0.01306462586429968,
+     "brier_ci": [
+      0.010808311222680162,
+      0.015233993925996918
+     ],
+     "mean_predicted": 0.014859628411832455,
+     "observed_rate": 0.013873192436040044,
+     "observed_to_expected": 0.933616376637862,
+     "brier_of_constant_prevalence": 0.013680726967672644,
+     "curve": [
+      {
+       "mean_predicted": 0.00451433942952409,
+       "observed": 0.0018686599038974907,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.005210616639685161,
+       "observed": 0.0031144331731624846,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.005809775364818424,
+       "observed": 0.005072076882007475,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.0064526932139757145,
+       "observed": 0.004805125467164976,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.007235890038660872,
+       "observed": 0.004627157857269977,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.008207749380525627,
+       "observed": 0.006407404111417638,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.009533838537695957,
+       "observed": 0.006674379282726706,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.012022947936887454,
+       "observed": 0.015929518554774407,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.017281158868022197,
+       "observed": 0.019667170953101363,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.07233128599511555,
+       "observed": 0.07057043694936371,
+       "rows": 11237
+      }
+     ]
+    },
+    {
+     "model": "Septris from Hospital A (transfer)",
+     "ece": 0.0039434550037572335,
+     "ece_ci": [
+      0.0026704474367995165,
+      0.006310326091643789
+     ],
+     "brier": 0.013195382285029927,
+     "brier_ci": [
+      0.010800080936378884,
+      0.015296744073232869
+     ],
+     "mean_predicted": 0.017816647439797276,
+     "observed_rate": 0.013873192436040044,
+     "observed_to_expected": 0.778664587875905,
+     "brier_of_constant_prevalence": 0.013680726967672644,
+     "curve": [
+      {
+       "mean_predicted": 0.003950546625975077,
+       "observed": 0.0016906922940024916,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.004995384173382231,
+       "observed": 0.0034703683929524828,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.006108585292694539,
+       "observed": 0.005516995906744973,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.007471657130003047,
+       "observed": 0.006584801566114967,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.009227347582105291,
+       "observed": 0.00791955864032746,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.011481986572649212,
+       "observed": 0.01059001512859304,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.014365857166200917,
+       "observed": 0.012547833051526208,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.018415298470871734,
+       "observed": 0.014861617869538133,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.02457815277292135,
+       "observed": 0.018243303372786332,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.07757676048145458,
+       "observed": 0.057310670107679984,
+       "rows": 11237
+      }
+     ]
+    },
+    {
+     "model": "LightGBM, raw",
+     "ece": 0.2679993225650425,
+     "ece_ci": [
+      0.2606352370448261,
+      0.2750252023947329
+     ],
+     "brier": 0.11838959188188643,
+     "brier_ci": [
+      0.11189488175663369,
+      0.12461193202757133
+     ],
+     "mean_predicted": 0.2818725150010825,
+     "observed_rate": 0.013873192436040044,
+     "observed_to_expected": 0.049217968044833194,
+     "brier_of_constant_prevalence": 0.013680726967672644,
+     "curve": [
+      {
+       "mean_predicted": 0.05494481356980912,
+       "observed": 0.002580530343477487,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.09109368357720547,
+       "observed": 0.0024915465385299874,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.12432449040654334,
+       "observed": 0.00400427122263748,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.16030794224173261,
+       "observed": 0.005605979711692472,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.20101331870238495,
+       "observed": 0.004894109272112476,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.24969989542192206,
+       "observed": 0.008187238586811427,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.31273380759465286,
+       "observed": 0.011479932366289936,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.39989840490512285,
+       "observed": 0.013882708908071549,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.517967482460047,
+       "observed": 0.024027765417816142,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.7068105180662192,
+       "observed": 0.06158227284862508,
+       "rows": 11237
+      }
+     ]
+    },
+    {
+     "model": "LightGBM, Platt-calibrated",
+     "ece": 0.0019266378721717232,
+     "ece_ci": [
+      0.0012376874887482805,
+      0.003990868506532303
+     ],
+     "brier": 0.013278141076083395,
+     "brier_ci": [
+      0.010962974007673185,
+      0.015365951425295309
+     ],
+     "mean_predicted": 0.014937535675478616,
+     "observed_rate": 0.013873192436040044,
+     "observed_to_expected": 0.9287470662790923,
+     "brier_of_constant_prevalence": 0.013680726967672644,
+     "curve": [
+      {
+       "mean_predicted": 0.0012465514206065375,
+       "observed": 0.002580530343477487,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.002215748679091334,
+       "observed": 0.0024915465385299874,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.003208149973305125,
+       "observed": 0.00400427122263748,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.004394658044396498,
+       "observed": 0.005605979711692472,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.005890562701739132,
+       "observed": 0.004894109272112476,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.007926952391782243,
+       "observed": 0.008187238586811427,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.011046095156493149,
+       "observed": 0.011479932366289936,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.01655632316095603,
+       "observed": 0.013882708908071549,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.027459318922156965,
+       "observed": 0.024027765417816142,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.06943613397512845,
+       "observed": 0.06158227284862508,
+       "rows": 11237
+      }
+     ]
+    },
+    {
+     "model": "GRU, raw",
+     "ece": 0.1288953179272847,
+     "ece_ci": [
+      0.1218854685967858,
+      0.13657466531398285
+     ],
+     "brier": 0.04767490968951838,
+     "brier_ci": [
+      0.041569574489946644,
+      0.05386893823841099
+     ],
+     "mean_predicted": 0.14276851036332472,
+     "observed_rate": 0.013873192436040044,
+     "observed_to_expected": 0.09717263562346364,
+     "brier_of_constant_prevalence": 0.013680726967672644,
+     "curve": [
+      {
+       "mean_predicted": 0.05019444385903133,
+       "observed": 0.001601708489054992,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.05873693427205892,
+       "observed": 0.004449190247374978,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.06607943624728758,
+       "observed": 0.00605089873642997,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.07383503747298786,
+       "observed": 0.004538174052322477,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.08306790048577731,
+       "observed": 0.005605979711692472,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.09596597219493197,
+       "observed": 0.004894544807332918,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.11127256002329185,
+       "observed": 0.009522114443356768,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.1423704862969885,
+       "observed": 0.014149684079380618,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.20865873554571462,
+       "observed": 0.019133220610483226,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.5375375857374003,
+       "observed": 0.06879060247396993,
+       "rows": 11237
+      }
+     ]
+    },
+    {
+     "model": "GRU, Platt-calibrated",
+     "ece": 0.0022490887827992527,
+     "ece_ci": [
+      0.0015208670755922336,
+      0.00440291849453169
+     ],
+     "brier": 0.01309812024753791,
+     "brier_ci": [
+      0.01084084256500482,
+      0.01528140334563279
+     ],
+     "mean_predicted": 0.014850972051222398,
+     "observed_rate": 0.013873192436040044,
+     "observed_to_expected": 0.9341605645872944,
+     "brier_of_constant_prevalence": 0.013680726967672644,
+     "curve": [
+      {
+       "mean_predicted": 0.004764193809652916,
+       "observed": 0.001601708489054992,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.005405351192225465,
+       "observed": 0.004449190247374978,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.005945316263408511,
+       "observed": 0.00605089873642997,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.00650764514080994,
+       "observed": 0.004538174052322477,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.007168808937736952,
+       "observed": 0.005605979711692472,
+       "rows": 11238
+      },
+      {
+       "mean_predicted": 0.008081832603594062,
+       "observed": 0.004894544807332918,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.00915533098391454,
+       "observed": 0.009522114443356768,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.011327968340756188,
+       "observed": 0.014149684079380618,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.01607048299946745,
+       "observed": 0.019133220610483226,
+       "rows": 11237
+      },
+      {
+       "mean_predicted": 0.07408674712816463,
+       "observed": 0.06879060247396993,
+       "rows": 11237
+      }
+     ]
+    }
+   ],
+   "threshold_tables": {
+    "septris": [
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.05",
+      "threshold": 0.05,
+      "sensitivity": 0.417910447761194,
+      "ppv": 0.11458333333333333,
+      "alerts_per_100_patient_days": 10.25139043381535,
+      "alerts_per_case_caught": 8.571428571428571,
+      "cases_caught": 56,
+      "eligible_cases": 134,
+      "alerts": 480,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.34762402452619845,
+       0.5186324786324786
+      ],
+      "ppv_ci": [
+       0.09606473881209575,
+       0.13801889952153112
+      ],
+      "alerts_per_100_patient_days_ci": [
+       8.193191777618805,
+       12.36027009078521
+      ],
+      "alerts_per_case_caught_ci": [
+       7.166287878787879,
+       10.225877192982455
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.10",
+      "threshold": 0.1,
+      "sensitivity": 0.27611940298507465,
+      "ppv": 0.13636363636363635,
+      "alerts_per_100_patient_days": 5.638264738598442,
+      "alerts_per_case_caught": 7.135135135135135,
+      "cases_caught": 37,
+      "eligible_cases": 134,
+      "alerts": 264,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.2079851851851852,
+       0.35385826771653545
+      ],
+      "ppv_ci": [
+       0.11152777777777778,
+       0.17259654158166896
+      ],
+      "alerts_per_100_patient_days_ci": [
+       4.163029036500518,
+       7.2344990944376795
+      ],
+      "alerts_per_case_caught_ci": [
+       5.738944856839873,
+       8.659189303904924
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.15",
+      "threshold": 0.15,
+      "sensitivity": 0.23134328358208955,
+      "ppv": 0.1485148514851485,
+      "alerts_per_100_patient_days": 4.31412680756396,
+      "alerts_per_case_caught": 6.516129032258065,
+      "cases_caught": 31,
+      "eligible_cases": 134,
+      "alerts": 202,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.16932096774193547,
+       0.30227975514325384
+      ],
+      "ppv_ci": [
+       0.12086750305997553,
+       0.18486001317523057
+      ],
+      "alerts_per_100_patient_days_ci": [
+       3.00242844964659,
+       5.833704590228566
+      ],
+      "alerts_per_case_caught_ci": [
+       5.2171875,
+       8.182828282828282
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.20",
+      "threshold": 0.2,
+      "sensitivity": 0.1791044776119403,
+      "ppv": 0.2696629213483146,
+      "alerts_per_100_patient_days": 1.900778642936596,
+      "alerts_per_case_caught": 3.7083333333333335,
+      "cases_caught": 24,
+      "eligible_cases": 134,
+      "alerts": 89,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.12094354838709678,
+       0.25004496402877696
+      ],
+      "ppv_ci": [
+       0.1999107142857143,
+       0.3863157894736843
+      ],
+      "alerts_per_100_patient_days_ci": [
+       1.0558107436463042,
+       2.8138177865781575
+      ],
+      "alerts_per_case_caught_ci": [
+       2.5886363636363634,
+       5.002272727272728
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.25",
+      "threshold": 0.25,
+      "sensitivity": 0.07462686567164178,
+      "ppv": 0.5,
+      "alerts_per_100_patient_days": 0.42714126807563957,
+      "alerts_per_case_caught": 2.0,
+      "cases_caught": 10,
+      "eligible_cases": 134,
+      "alerts": 20,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.03543653705062363,
+       0.12239275246469493
+      ],
+      "ppv_ci": [
+       0.3333333333333333,
+       1.0
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.15032323606754303,
+       0.719058339990412
+      ],
+      "alerts_per_case_caught_ci": [
+       1.0,
+       3.0
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.30",
+      "threshold": 0.3,
+      "sensitivity": 0.007462686567164179,
+      "ppv": 1.0,
+      "alerts_per_100_patient_days": 0.02135706340378198,
+      "alerts_per_case_caught": 1.0,
+      "cases_caught": 1,
+      "eligible_cases": 134,
+      "alerts": 1,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.0,
+       0.023819124423963136
+      ],
+      "ppv_ci": [
+       1.0,
+       1.0
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.06428055869893988
+      ],
+      "alerts_per_case_caught_ci": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.35",
+      "threshold": 0.35,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 134,
+      "alerts": 0,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.40",
+      "threshold": 0.4,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 134,
+      "alerts": 0,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.45",
+      "threshold": 0.45,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 134,
+      "alerts": 0,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "0.50",
+      "threshold": 0.5,
+      "sensitivity": 0.0,
+      "ppv": null,
+      "alerts_per_100_patient_days": 0.0,
+      "alerts_per_case_caught": null,
+      "cases_caught": 0,
+      "eligible_cases": 134,
+      "alerts": 0,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.0,
+       0.0
+      ],
+      "ppv_ci": [
+       null,
+       null
+      ],
+      "alerts_per_100_patient_days_ci": [
+       0.0,
+       0.0
+      ],
+      "alerts_per_case_caught_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "operating point: validation utility",
+      "threshold": 0.0183884534953256,
+      "sensitivity": 0.6940298507462687,
+      "ppv": 0.0466294982260517,
+      "alerts_per_100_patient_days": 42.13748609566184,
+      "alerts_per_case_caught": 21.21505376344086,
+      "cases_caught": 93,
+      "eligible_cases": 134,
+      "alerts": 1973,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.62922976011994,
+       0.7652598888525662
+      ],
+      "ppv_ci": [
+       0.038564472267709954,
+       0.05397007001437382
+      ],
+      "alerts_per_100_patient_days_ci": [
+       38.94267678815843,
+       45.3826513103065
+      ],
+      "alerts_per_case_caught_ci": [
+       18.512946859903384,
+       25.87643581081081
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "operating point: k = 5 budget",
+      "threshold": 0.01653339248150587,
+      "sensitivity": 0.7686567164179104,
+      "ppv": 0.04400345125107852,
+      "alerts_per_100_patient_days": 49.505672969966625,
+      "alerts_per_case_caught": 22.50485436893204,
+      "cases_caught": 103,
+      "eligible_cases": 134,
+      "alerts": 2318,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.6980851525676011,
+       0.8308333333333334
+      ],
+      "ppv_ci": [
+       0.0371460850893838,
+       0.050536972705979503
+      ],
+      "alerts_per_100_patient_days_ci": [
+       46.32645925550142,
+       52.78991629344787
+      ],
+      "alerts_per_case_caught_ci": [
+       19.47035660282258,
+       26.728135089758496
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 2",
+      "threshold": 0.009959104470908642,
+      "sensitivity": 0.8955223880597015,
+      "ppv": 0.025948539031836023,
+      "alerts_per_100_patient_days": 97.94349276974415,
+      "alerts_per_case_caught": 38.21666666666667,
+      "cases_caught": 120,
+      "eligible_cases": 134,
+      "alerts": 4586,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.8333333333333334,
+       0.9391943079443079
+      ],
+      "ppv_ci": [
+       0.021541717718457223,
+       0.02987358511693809
+      ],
+      "alerts_per_100_patient_days_ci": [
+       95.0151659072905,
+       101.51397624253185
+      ],
+      "alerts_per_case_caught_ci": [
+       33.233813023065935,
+       46.398687287414965
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 3",
+      "threshold": 0.023097245953977108,
+      "sensitivity": 0.6492537313432836,
+      "ppv": 0.060113154172560114,
+      "alerts_per_100_patient_days": 30.198887652947718,
+      "alerts_per_case_caught": 16.25287356321839,
+      "cases_caught": 87,
+      "eligible_cases": 134,
+      "alerts": 1414,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.5714034205231387,
+       0.7242344827586207
+      ],
+      "ppv_ci": [
+       0.04988254970496486,
+       0.06923476005188067
+      ],
+      "alerts_per_100_patient_days_ci": [
+       27.095268810171266,
+       33.02977317492809
+      ],
+      "alerts_per_case_caught_ci": [
+       13.999462365591398,
+       19.70432805164319
+      ]
+     }
+    ],
+    "septris_transfer": [
+     {
+      "score": "Septris from Hospital A",
+      "threshold_name": "source operating point: validation utility",
+      "threshold": 0.0273697271968348,
+      "sensitivity": 0.6044776119402985,
+      "ppv": 0.04140461215932914,
+      "alerts_per_100_patient_days": 40.74927697441601,
+      "alerts_per_case_caught": 23.555555555555557,
+      "cases_caught": 81,
+      "eligible_cases": 134,
+      "alerts": 1908,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.5175734935845379,
+       0.6843466424682396
+      ],
+      "ppv_ci": [
+       0.03495832362079174,
+       0.049444554430463285
+      ],
+      "alerts_per_100_patient_days_ci": [
+       38.26372178408896,
+       43.33110201871471
+      ],
+      "alerts_per_case_caught_ci": [
+       19.58570918367347,
+       28.15892818516115
+      ]
+     },
+     {
+      "score": "Septris from Hospital A",
+      "threshold_name": "source operating point: k = 5 budget",
+      "threshold": 0.033372124657034874,
+      "sensitivity": 0.48507462686567165,
+      "ppv": 0.0490272373540856,
+      "alerts_per_100_patient_days": 27.443826473859843,
+      "alerts_per_case_caught": 19.76923076923077,
+      "cases_caught": 65,
+      "eligible_cases": 134,
+      "alerts": 1285,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.4040848336061102,
+       0.5692605633802816
+      ],
+      "ppv_ci": [
+       0.03956083882981637,
+       0.058960913058183566
+      ],
+      "alerts_per_100_patient_days_ci": [
+       25.11395924916468,
+       29.77099902380589
+      ],
+      "alerts_per_case_caught_ci": [
+       16.47285929714136,
+       23.910212418300656
+      ]
+     }
+    ],
+    "sirs": [
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 1",
+      "threshold": 1.0,
+      "sensitivity": 0.9477611940298507,
+      "ppv": 0.014726672950047126,
+      "alerts_per_100_patient_days": 181.27875417130144,
+      "alerts_per_case_caught": 66.83464566929133,
+      "cases_caught": 127,
+      "eligible_cases": 134,
+      "alerts": 8488,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.907798690671031,
+       0.9758431085043988
+      ],
+      "ppv_ci": [
+       0.012087009102230378,
+       0.0171997338172939
+      ],
+      "alerts_per_100_patient_days_ci": [
+       179.20220226587847,
+       182.87432166983925
+      ],
+      "alerts_per_case_caught_ci": [
+       56.40263157894737,
+       81.33033980582525
+      ]
+     },
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 2",
+      "threshold": 2.0,
+      "sensitivity": 0.7611940298507462,
+      "ppv": 0.020434502043450205,
+      "alerts_per_100_patient_days": 99.28898776418242,
+      "alerts_per_case_caught": 45.57843137254902,
+      "cases_caught": 102,
+      "eligible_cases": 134,
+      "alerts": 4649,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.6795331239291833,
+       0.8262040133779265
+      ],
+      "ppv_ci": [
+       0.016306961940688973,
+       0.02415322654849841
+      ],
+      "alerts_per_100_patient_days_ci": [
+       96.4331888612529,
+       101.82434491192119
+      ],
+      "alerts_per_case_caught_ci": [
+       37.913581349206346,
+       56.052243975903615
+      ]
+     },
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 3",
+      "threshold": 3.0,
+      "sensitivity": 0.44029850746268656,
+      "ppv": 0.03638814016172507,
+      "alerts_per_100_patient_days": 31.693882091212455,
+      "alerts_per_case_caught": 25.152542372881356,
+      "cases_caught": 59,
+      "eligible_cases": 134,
+      "alerts": 1484,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.35039149888143173,
+       0.5124110772357724
+      ],
+      "ppv_ci": [
+       0.026404017277176714,
+       0.046177085703915176
+      ],
+      "alerts_per_100_patient_days_ci": [
+       29.615967561175644,
+       33.98610218507138
+      ],
+      "alerts_per_case_caught_ci": [
+       20.21245205479452,
+       33.594221175166304
+      ]
+     },
+     {
+      "score": "SIRS count",
+      "threshold_name": "SIRS >= 4",
+      "threshold": 4.0,
+      "sensitivity": 0.1044776119402985,
+      "ppv": 0.07608695652173914,
+      "alerts_per_100_patient_days": 3.929699666295884,
+      "alerts_per_case_caught": 13.142857142857142,
+      "cases_caught": 14,
+      "eligible_cases": 134,
+      "alerts": 184,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.055891994478951004,
+       0.15719400113992596
+      ],
+      "ppv_ci": [
+       0.04239913932221625,
+       0.10984552845528457
+      ],
+      "alerts_per_100_patient_days_ci": [
+       3.264295239547624,
+       4.695140295635808
+      ],
+      "alerts_per_case_caught_ci": [
+       9.10392156862745,
+       23.58571428571429
+      ]
+     }
+    ],
+    "qsofa_without_mentation": [
+     {
+      "score": "qSOFA without mentation",
+      "threshold_name": "RR >= 22 and SBP <= 100",
+      "threshold": 2.0,
+      "sensitivity": 0.23134328358208955,
+      "ppv": 0.0272975432211101,
+      "alerts_per_100_patient_days": 23.471412680756394,
+      "alerts_per_case_caught": 35.45161290322581,
+      "cases_caught": 31,
+      "eligible_cases": 134,
+      "alerts": 1099,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.16152097902097903,
+       0.3077338129496403
+      ],
+      "ppv_ci": [
+       0.017989840827776875,
+       0.03661373261796344
+      ],
+      "alerts_per_100_patient_days_ci": [
+       21.82919509647486,
+       25.027978359801633
+      ],
+      "alerts_per_case_caught_ci": [
+       26.386060354374308,
+       53.619090909090914
+      ]
+     }
+    ]
+   },
+   "paired_differences": [
+    {
+     "a": "Septris, validation utility",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.6940298507462687,
+     "sensitivity_b": 0.7611940298507462,
+     "sensitivity_diff": -0.06716417910447758,
+     "sensitivity_diff_ci": [
+      -0.15960144927536235,
+      0.023224637681159482
+     ],
+     "ppv_a": 0.0466294982260517,
+     "ppv_b": 0.020434502043450205,
+     "ppv_diff": 0.02619499618260149,
+     "ppv_diff_ci": [
+      0.02144224348188183,
+      0.03121988097569714
+     ],
+     "alerts_per_100_patient_days_a": 42.13748609566184,
+     "alerts_per_100_patient_days_b": 99.28898776418242,
+     "alerts_per_100_patient_days_diff": -57.15150166852058,
+     "alerts_per_100_patient_days_diff_ci": [
+      -60.550600478953996,
+      -54.06862916793323
+     ],
+     "alerts_per_case_caught_a": 21.21505376344086,
+     "alerts_per_case_caught_b": 45.57843137254902,
+     "alerts_per_case_caught_diff": -24.36337760910816,
+     "alerts_per_case_caught_diff_ci": [
+      -32.36296713053562,
+      -18.439378338268664
+     ]
+    },
+    {
+     "a": "Septris, k = 5 budget",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.7686567164179104,
+     "sensitivity_b": 0.7611940298507462,
+     "sensitivity_diff": 0.007462686567164201,
+     "sensitivity_diff_ci": [
+      -0.08189089417555383,
+      0.08462765957446812
+     ],
+     "ppv_a": 0.04400345125107852,
+     "ppv_b": 0.020434502043450205,
+     "ppv_diff": 0.023568949207628313,
+     "ppv_diff_ci": [
+      0.018797833473478326,
+      0.028205144780715598
+     ],
+     "alerts_per_100_patient_days_a": 49.505672969966625,
+     "alerts_per_100_patient_days_b": 99.28898776418242,
+     "alerts_per_100_patient_days_diff": -49.7833147942158,
+     "alerts_per_100_patient_days_diff_ci": [
+      -53.00091736277321,
+      -46.47011942967467
+     ],
+     "alerts_per_case_caught_a": 22.50485436893204,
+     "alerts_per_case_caught_b": 45.57843137254902,
+     "alerts_per_case_caught_diff": -23.07357700361698,
+     "alerts_per_case_caught_diff_ci": [
+      -31.540494623300365,
+      -17.576888487426665
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 2",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.8955223880597015,
+     "sensitivity_b": 0.7611940298507462,
+     "sensitivity_diff": 0.13432835820895528,
+     "sensitivity_diff_ci": [
+      0.050281821786665175,
+      0.21791432912575967
+     ],
+     "ppv_a": 0.025948539031836023,
+     "ppv_b": 0.020434502043450205,
+     "ppv_diff": 0.005514036988385818,
+     "ppv_diff_ci": [
+      0.0030070440860814895,
+      0.008134658364689455
+     ],
+     "alerts_per_100_patient_days_a": 97.94349276974415,
+     "alerts_per_100_patient_days_b": 99.28898776418242,
+     "alerts_per_100_patient_days_diff": -1.345494994438269,
+     "alerts_per_100_patient_days_diff_ci": [
+      -4.463913895608903,
+      1.8822182970766326
+     ],
+     "alerts_per_case_caught_a": 38.21666666666667,
+     "alerts_per_case_caught_b": 45.57843137254902,
+     "alerts_per_case_caught_diff": -7.361764705882351,
+     "alerts_per_case_caught_diff_ci": [
+      -13.884106647019824,
+      -3.1685804440069654
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 3",
+     "b": "SIRS >= 3",
+     "sensitivity_a": 0.6492537313432836,
+     "sensitivity_b": 0.44029850746268656,
+     "sensitivity_diff": 0.208955223880597,
+     "sensitivity_diff_ci": [
+      0.10946921612186605,
+      0.30443143812709034
+     ],
+     "ppv_a": 0.060113154172560114,
+     "ppv_b": 0.03638814016172507,
+     "ppv_diff": 0.023725014010835044,
+     "ppv_diff_ci": [
+      0.014090861376035659,
+      0.03251723882771537
+     ],
+     "alerts_per_100_patient_days_a": 30.198887652947718,
+     "alerts_per_100_patient_days_b": 31.693882091212455,
+     "alerts_per_100_patient_days_diff": -1.4949944382647367,
+     "alerts_per_100_patient_days_diff_ci": [
+      -4.139788517835261,
+      1.3293266358887978
+     ],
+     "alerts_per_case_caught_a": 16.25287356321839,
+     "alerts_per_case_caught_b": 25.152542372881356,
+     "alerts_per_case_caught_diff": -8.899668809662966,
+     "alerts_per_case_caught_diff_ci": [
+      -15.629213733064192,
+      -4.515800529967196
+     ]
+    },
+    {
+     "a": "Septris from Hospital A, source validation utility",
+     "b": "Septris (home), validation utility",
+     "sensitivity_a": 0.6044776119402985,
+     "sensitivity_b": 0.6940298507462687,
+     "sensitivity_diff": -0.08955223880597019,
+     "sensitivity_diff_ci": [
+      -0.15443417331476086,
+      -0.02153985420934772
+     ],
+     "ppv_a": 0.04140461215932914,
+     "ppv_b": 0.0466294982260517,
+     "ppv_diff": -0.005224886066722556,
+     "ppv_diff_ci": [
+      -0.01018894731661398,
+      -0.00042033859106260855
+     ],
+     "alerts_per_100_patient_days_a": 40.74927697441601,
+     "alerts_per_100_patient_days_b": 42.13748609566184,
+     "alerts_per_100_patient_days_diff": -1.3882091212458292,
+     "alerts_per_100_patient_days_diff_ci": [
+      -3.6462240069267056,
+      0.6907323884510385
+     ],
+     "alerts_per_case_caught_a": 23.555555555555557,
+     "alerts_per_case_caught_b": 21.21505376344086,
+     "alerts_per_case_caught_diff": 2.340501792114697,
+     "alerts_per_case_caught_diff_ci": [
+      -0.04987366677021564,
+      5.40644290517535
+     ]
+    }
+   ],
+   "decision_curve": {
+    "thresholds": [
+     0.005,
+     0.01,
+     0.015,
+     0.02,
+     0.025,
+     0.03,
+     0.035,
+     0.04,
+     0.045,
+     0.05,
+     0.055,
+     0.06,
+     0.065,
+     0.07,
+     0.075,
+     0.08,
+     0.085,
+     0.09,
+     0.095,
+     0.1,
+     0.105,
+     0.11,
+     0.115,
+     0.12,
+     0.125,
+     0.13,
+     0.135,
+     0.14,
+     0.145,
+     0.15,
+     0.155,
+     0.16,
+     0.165,
+     0.17,
+     0.175,
+     0.18,
+     0.185,
+     0.19,
+     0.195,
+     0.2,
+     0.205,
+     0.21,
+     0.215,
+     0.22,
+     0.225,
+     0.23,
+     0.235,
+     0.24,
+     0.245,
+     0.25,
+     0.255,
+     0.26,
+     0.265,
+     0.27,
+     0.275,
+     0.28,
+     0.285,
+     0.29,
+     0.295,
+     0.3,
+     0.305,
+     0.31,
+     0.315,
+     0.32,
+     0.325,
+     0.33,
+     0.335,
+     0.34,
+     0.345,
+     0.35,
+     0.355,
+     0.36,
+     0.365,
+     0.37,
+     0.375,
+     0.38,
+     0.385,
+     0.39,
+     0.395,
+     0.4,
+     0.405,
+     0.41,
+     0.415,
+     0.42,
+     0.425,
+     0.43,
+     0.435,
+     0.44,
+     0.445,
+     0.45,
+     0.455,
+     0.46,
+     0.465,
+     0.47,
+     0.475,
+     0.48,
+     0.485,
+     0.49,
+     0.495,
+     0.5
+    ],
+    "net_benefit": {
+     "septris": [
+      0.009236169725155252,
+      0.007676228356984753,
+      0.0060399654438377665,
+      0.005205965812353863,
+      0.004630558170046491,
+      0.0041615082049929475,
+      0.0037283567809944266,
+      0.003311086392287727,
+      0.0030331316354995953,
+      0.0027366079269363617,
+      0.002391369599378498,
+      0.002188720327550707,
+      0.0019670102847489483,
+      0.0017906634611934403,
+      0.001568589724318312,
+      0.0014853218552014318,
+      0.0014169964198228755,
+      0.001317312276155435,
+      0.0011855038440501727,
+      0.0010955382523791866,
+      0.0010283803854065042,
+      0.0009616677706815314,
+      0.0008590084400118148,
+      0.0007697441601779752,
+      0.0006585094549499443,
+      0.0005503944357076189,
+      0.0004372231188153825,
+      0.00036319424683757106,
+      0.00028632203422906564,
+      0.00014970882680102058,
+      0.00011420973994773946,
+      8.008898776418237e-05,
+      9.506237802481754e-05,
+      0.0001879464465202301,
+      0.00016557117335760279,
+      0.000143682682655525,
+      0.00016361737991087578,
+      0.00023158790974882955,
+      0.0003394800295704681,
+      0.000335928809788654,
+      0.0003667527161556167,
+      0.0003740865377845989,
+      0.00038740851476870986,
+      0.0004198397079375947,
+      0.0004618752018371667,
+      0.00048272972855842723,
+      0.00048594298676088904,
+      0.00040934371523915463,
+      0.00036160855696911213,
+      0.0002550982573229514,
+      0.0001594015722167061,
+      0.00010269669001593363,
+      0.00010200298139277957,
+      0.00011446508296889999,
+      0.00013194737447738868,
+      0.00010530218761586948,
+      9.788654060066741e-05,
+      8.008898776418243e-05,
+      4.449388209121246e-05,
+      1.7797552836484984e-05,
+      1.7797552836484984e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "septris_transfer": [
+      0.00936236242391043,
+      0.006376917113290862,
+      0.00454772646426091,
+      0.0036225284329527143,
+      0.003060950914121103,
+      0.0028065089503801484,
+      0.002750275205034955,
+      0.00274860956618465,
+      0.0026466638324141424,
+      0.0025605058251858786,
+      0.0024569097939509503,
+      0.0022951269732326696,
+      0.0020974463604837225,
+      0.001959548841604171,
+      0.0018333884496287167,
+      0.0016884460995308798,
+      0.001535306381711312,
+      0.0013662066520798446,
+      0.0012366349350721182,
+      0.0010994932641206281,
+      0.0009704637679358199,
+      0.0008102885853195187,
+      0.0006867643269671889,
+      0.0005379714834664777,
+      0.00037883362466232303,
+      0.00025888279442036477,
+      0.00022457836902917225,
+      9.767959231187125e-05,
+      0.00016132284734825557,
+      0.00016122489040109938,
+      8.73554442477175e-05,
+      0.0001724667620106998,
+      0.00029648378437785125,
+      0.0003231435195732873,
+      0.0003246705093201199,
+      0.0003316422040749885,
+      0.0002883094372069854,
+      0.00018720388909487904,
+      0.00011269941066333186,
+      2.892102335928803e-05,
+      -6.648897097403806e-05,
+      -7.74982047563396e-05,
+      -8.802420240465334e-05,
+      -7.643820769515986e-05,
+      -9.47289102587104e-06,
+      2.2882567932623566e-05,
+      7.066675390957273e-05,
+      6.369650488847258e-05,
+      7.885140958681095e-05,
+      4.1527623285131634e-05,
+      4.306052213122709e-05,
+      5.411418092174488e-05,
+      2.3790606342648292e-05,
+      -1.8407058070611188e-05,
+      -3.375397951747153e-05,
+      -2.422444691632679e-05,
+      -1.0641194178457803e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lightgbm_calibrated": [
+      0.009487437185929648,
+      0.007192368625071628,
+      0.005623439467428558,
+      0.004707271117568274,
+      0.003945580559596132,
+      0.0033313532791303052,
+      0.0027432207346101307,
+      0.002421208750463478,
+      0.0021871887903371395,
+      0.001836894795386687,
+      0.001516134917692204,
+      0.0012515087686081464,
+      0.0010491514635988883,
+      0.0009638427404403934,
+      0.0006984336950966539,
+      0.0005610098176718091,
+      0.0004917668082933678,
+      0.0005419452627461528,
+      0.0004187341367633778,
+      0.00038857990359658884,
+      0.00036872751225756743,
+      0.00034235292647261,
+      0.00036942491028952446,
+      0.0003155020730104157,
+      0.0002834895916097251,
+      0.00021796887985373276,
+      0.00020297440315829405,
+      0.00025744367126264323,
+      0.0002951687710191311,
+      0.0002481188248380554,
+      0.00020667276592663774,
+      0.0002296731818422586,
+      0.0001331619297556167,
+      0.00010775024458233379,
+      8.817878450803924e-05,
+      5.4477875145826006e-05,
+      3.122760804438469e-05,
+      8.019884920144471e-06,
+      -5.085015096138569e-06,
+      -2.0022246941045607e-05,
+      -3.441979557999454e-05,
+      -2.3654975288999027e-05,
+      -1.949795597372877e-05,
+      -1.7569379082171074e-05,
+      -2.5835157343284654e-06,
+      -2.6580760729815236e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gru_calibrated": [
+      0.009182151022073662,
+      0.007288906866214986,
+      0.005775441409801076,
+      0.005065583074164036,
+      0.004498217392544423,
+      0.003980872217698932,
+      0.0035571129695055525,
+      0.003305895439377085,
+      0.0030361134244564934,
+      0.002735671213629179,
+      0.0024043175544844067,
+      0.002210683265093603,
+      0.0019806201780944955,
+      0.001757938928558613,
+      0.0015534377536602232,
+      0.0014586255259467044,
+      0.0013897165642456403,
+      0.0013103692747741692,
+      0.0011832914410732612,
+      0.0010945494994438264,
+      0.001006506298121438,
+      0.0009388709052505278,
+      0.0008394512421208747,
+      0.0007365759935281631,
+      0.0006203718417289051,
+      0.0005467121833966221,
+      0.00044596758119169006,
+      0.00034581059057867906,
+      0.00025244423628593146,
+      0.00012196558267355863,
+      4.9864741231216755e-05,
+      -5.085015096138561e-05,
+      -0.00014392571919564666,
+      -0.00015074312824155415,
+      -9.653824114335807e-05,
+      -2.5611112618356083e-05,
+      2.48401427625786e-05,
+      4.295582196954051e-05,
+      7.356690318435213e-05,
+      0.00015795328142380414,
+      0.00018609076472110922,
+      0.00013719885667619444,
+      0.00018517390164584854,
+      0.00015880893300248135,
+      0.00025232337005274684,
+      0.00029019256605463523,
+      0.00029284535467876446,
+      0.0003231660909782801,
+      0.00041075809029900775,
+      0.00045383759733036704,
+      0.00040522280535419675,
+      0.0003427231458377175,
+      0.00023608998660643347,
+      0.0001544486263275786,
+      9.42042882896705e-05,
+      0.00010975157582499072,
+      0.0001283788514044354,
+      0.00013636434849363142,
+      0.00010596486245552585,
+      0.0001067853170189099,
+      8.008898776418243e-05,
+      4.449388209121246e-05,
+      2.6696329254727476e-05,
+      1.7797552836484984e-05,
+      1.7797552836484984e-05,
+      8.898776418242492e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sirs_ge_2": [
+      0.0052934304447711305,
+      0.004024673880068764,
+      0.0027430365380597737,
+      0.0014483212639894672,
+      0.00014032685890305423,
+      -0.001181152024586309,
+      -0.0025163249897698654,
+      -0.0038654060066740815,
+      -0.005228613526373107,
+      -0.0066061705989110715,
+      -0.007998304994967953,
+      -0.00940524933140842,
+      -0.010827241200858944,
+      -0.012264523305464852,
+      -0.013717343594985417,
+      -0.015185955409392075,
+      -0.016670617626141977,
+      -0.018171594812306714,
+      -0.01968915738174399,
+      -0.021223581757508346,
+      -0.022775150539705816,
+      -0.02434415267900663,
+      -0.025930883656039662,
+      -0.027535645666902614,
+      -0.029158747815032575,
+      -0.030800506309692756,
+      -0.03246124467134324,
+      -0.0341412939441757,
+      -0.03584099291610561,
+      -0.037560688346528814,
+      -0.03930073520216414,
+      -0.041061496901318925,
+      -0.04284334556693066,
+      -0.04464666228875457,
+      -0.04647183739508544,
+      -0.04831927073442035,
+      -0.05018937196748943,
+      -0.05208256087010258,
+      -0.05399926764728235,
+      -0.055939933259176865,
+      -0.05790500975927129,
+      -0.05989496064544288,
+      -0.06191026122443195,
+      -0.06395139899033113,
+      -0.06601887401772578,
+      -0.06811319937015153,
+      -0.07023490152456978,
+      -0.07238452081259879,
+      -0.0745626118792772,
+      -0.07676974416017797,
+      -0.07900650237773514,
+      -0.08127348705769172,
+      -0.08357131506662731,
+      -0.08590062017157572,
+      -0.08826205362279929,
+      -0.09065628476084538,
+      -0.09308400164907392,
+      -0.09554591173291137,
+      -0.0980427425271578,
+      -0.10057524233275067,
+      -0.10314418098446713,
+      -0.10575035063113605,
+      -0.10839456655001906,
+      -0.11107766799712099,
+      -0.11380051909529106,
+      -0.11656400976209057,
+      -0.1193690566795186,
+      -0.12221660430781679,
+      -0.12510762594570726,
+      -0.12804312483956531,
+      -0.13102413534418086,
+      -0.13405172413793104,
+      -0.1371269914953623,
+      -0.14025107262037184,
+      -0.14342513904338153,
+      -0.1466504000861172,
+      -0.1499281043978404,
+      -0.1532595415671329,
+      -0.15664604381360375,
+      -0.16008898776418246,
+      -0.16358979631897255,
+      -0.16714994061197938,
+      -0.17077094207238813,
+      -0.17445437459245902,
+      -0.17820186680853123,
+      -0.1820151045020783,
+      -0.18589583312825464,
+      -0.18984586047989827,
+      -0.1938670594955356,
+      -0.19796137122054808,
+      -0.20213080793134067,
+      -0.20637745643307379,
+      -0.21070348154231602,
+      -0.21511112976682686,
+      -0.21960273319561413,
+      -0.2241807136134166,
+      -0.2288475868548657,
+      -0.2336059674147746,
+      -0.2384585733323054,
+      -0.24340823136818687
+     ],
+     "qsofa_without_mentation": [
+      0.0007967311529840527,
+      0.0006666891383242885,
+      0.0005353269001654405,
+      0.0004026242310049715,
+      0.00026856050882747206,
+      0.00013311468642133865,
+      -3.7347196366718967e-06,
+      -0.00014200964034111977,
+      -0.00028173246597441035,
+      -0.0004229260581933142,
+      -0.0005656137624991909,
+      -0.0007098194211061937,
+      -0.0008555673862223623,
+      -0.0010028825337591355,
+      -0.0011517902774854944,
+      -0.001302316583643662,
+      -0.0014544879860439956,
+      -0.0016083316016575191,
+      -0.0017638751467253361,
+      -0.001921146953405018,
+      -0.0020801759869749754,
+      -0.0022409918636187524,
+      -0.0024036248688121768,
+      -0.0025681059763373445,
+      -0.0027344668679485143,
+      -0.0029027399537161344,
+      -0.003072958393076444,
+      -0.003245156116615362,
+      -0.003419367848616721,
+      -0.003595629130406334,
+      -0.003773976344524817,
+      -0.003954446739763759,
+      -0.004137078457101371,
+      -0.004321910556575579,
+      -0.0045089830451343245,
+      -0.004698336905504761,
+      -0.004890014126125143,
+      -0.005084057732185281,
+      -0.0052805118178238086,
+      -0.005479421579532814,
+      -0.0056808333508230665,
+      -0.005884794638205602,
+      -0.006091354158548421,
+      -0.006300561877869999,
+      -0.006512469051634433,
+      -0.006727128266616587,
+      -0.006944593484408965,
+      -0.007164920086645982,
+      -0.007388164922025209,
+      -0.007614386355209493,
+      -0.007843644317698264,
+      -0.008076000360761207,
+      -0.00831151771053249,
+      -0.008550261325369134,
+      -0.008792297955582833,
+      -0.009037696205660613,
+      -0.00928652659909612,
+      -0.0095388616459603,
+      -0.009794775913347376,
+      -0.010054346098839982,
+      -0.010317651107145429,
+      -0.010584772130064,
+      -0.010855792729959485,
+      -0.011130798926912258,
+      -0.011409879289745807,
+      -0.011693125031129119,
+      -0.011980630106969314,
+      -0.012272491320322246,
+      -0.01256880843006224,
+      -0.012869684264567468,
+      -0.013175224840692931,
+      -0.013485539488320356,
+      -0.013800740980792307,
+      -0.014120945671557462,
+      -0.014446273637374862,
+      -0.01477684882844738,
+      -0.0151127992258788,
+      -0.015454257006874672,
+      -0.015801358718134935,
+      -0.016154245457916203,
+      -0.01651306306727363,
+      -0.01687796233102694,
+      -0.017249099189032446,
+      -0.017626634958382875,
+      -0.018010736567200272,
+      -0.018401576800733753,
+      -0.01879933456052448,
+      -0.019204195137454312,
+      -0.01961635049955406,
+      -0.02003599959551016,
+      -0.02046334867487831,
+      -0.020898611626086597,
+      -0.02134201033339225,
+      -0.021793775054043275,
+      -0.02225414481699242,
+      -0.022723367844613672,
+      -0.023201701998984848,
+      -0.023689415254422124,
+      -0.024186786198085883,
+      -0.024694104560622914
+     ],
+     "treat_all": [
+      0.008917781342753813,
+      0.003912315591959641,
+      -0.001143967070010108,
+      -0.006251844453020364,
+      -0.011412110322010217,
+      -0.01662557480820614,
+      -0.021893064833119126,
+      -0.027215424545791622,
+      -0.032593515773780064,
+      -0.03802821848837891,
+      -0.04352043128461371,
+      -0.04907107187655314,
+      -0.05468107760851332,
+      -0.060351405982752654,
+      -0.06608303520428102,
+      -0.07187696474343473,
+      -0.07773421591689614,
+      -0.08365583248786808,
+      -0.0896428812861436,
+      -0.09569645284884441,
+      -0.10181766208263682,
+      -0.10800764894826961,
+      -0.11426757916831634,
+      -0.1205986449590454,
+      -0.12700206578738282,
+      -0.13347908915397697,
+      -0.14003099140342193,
+      -0.14665907856274416,
+      -0.1533646872093099,
+      -0.16014918536936465,
+      -0.16701397344847335,
+      -0.17396048519519045,
+      -0.1809901886993533,
+      -0.1881045874264578,
+      -0.19530522128964842,
+      -0.20259366776092677,
+      -0.20997154302326376,
+      -0.21744050316538266,
+      -0.2250022454210683,
+      -0.23265850945494998,
+      -0.24041107869680498,
+      -0.24826178172653154,
+      -0.2562124937120509,
+      -0.2642651379025127,
+      -0.27242168717930315,
+      -0.28068416566748045,
+      -0.2890546504104051,
+      -0.29753527311047356,
+      -0.3061282219390198,
+      -0.3148357434186133,
+      -0.3236601443811543,
+      -0.33260379400535134,
+      -0.34166912593736054,
+      -0.3508586404985753,
+      -0.3601749069847724,
+      -0.36962056606105553,
+      -0.3791983322572866,
+      -0.38891099656895767,
+      -0.39876142916873747,
+      -0.4087525822342285,
+      -0.41888749289778404,
+      -0.42916928632457974,
+      -0.439601178925489,
+      -0.45018648171170583,
+      -0.4609286037984591,
+      -0.47183105606561204,
+      -0.4828974549833984,
+      -0.4941315266120607,
+      -0.5055371107846717,
+      -0.5171181654830153,
+      -0.5288787714169922,
+      -0.5408231368186874,
+      -0.5529556024629291,
+      -0.5652806469269206,
+      -0.5778028921023359,
+      -0.5905271089741291,
+      -0.6034582236812358,
+      -0.6166013238753443,
+      -0.6299616653949752,
+      -0.6435446792732668,
+      -0.6573559790990925,
+      -0.6714013687524744,
+      -0.6856868505366838,
+      -0.7002186337309654,
+      -0.7150031435894957,
+      -0.7300470308139648,
+      -0.7453571815291328,
+      -0.7609407277927855,
+      -0.7768050586738019,
+      -0.7929578319344727,
+      -0.80940698635589,
+      -0.826160754748074,
+      -0.8432276776896449,
+      -0.8606166180452075,
+      -0.8783367763123047,
+      -0.8963977068537691,
+      -0.9148093350756503,
+      -0.9335819756156079,
+      -0.952726351611802,
+      -0.97225361512792
+     ],
+     "treat_none": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "septris_minus_sirs_ci": [
+     [
+      0.0026530949681847675,
+      0.0053678690971287885
+     ],
+     [
+      0.002668789767108341,
+      0.004874199462296298
+     ],
+     [
+      0.0022520517267988387,
+      0.004600250988387698
+     ],
+     [
+      0.002683708301083719,
+      0.005019407890318409
+     ],
+     [
+      0.003351448161285121,
+      0.005772087030695921
+     ],
+     [
+      0.004210527786327047,
+      0.006663126369032588
+     ],
+     [
+      0.00492267111772677,
+      0.007535148198042684
+     ],
+     [
+      0.005806189596271708,
+      0.008613863331964261
+     ],
+     [
+      0.0068738710796311464,
+      0.009673030789605118
+     ],
+     [
+      0.008106442068971608,
+      0.010688787883703895
+     ],
+     [
+      0.009122122265704136,
+      0.01172974264124361
+     ],
+     [
+      0.010320685598194487,
+      0.012944618104379553
+     ],
+     [
+      0.0115721223458351,
+      0.014256162429213765
+     ],
+     [
+      0.012818442023775554,
+      0.015535643375937666
+     ],
+     [
+      0.013947166261534201,
+      0.016809275801554984
+     ],
+     [
+      0.015325781519088411,
+      0.018266324807521706
+     ],
+     [
+      0.01671502626447274,
+      0.019749772681804275
+     ],
+     [
+      0.018090469351218826,
+      0.02118157699699215
+     ],
+     [
+      0.019427610034687865,
+      0.022593700138932388
+     ],
+     [
+      0.020842643191973168,
+      0.02411188921705853
+     ],
+     [
+      0.022312807535072587,
+      0.025667420415166193
+     ],
+     [
+      0.023816134187212665,
+      0.027215862499006822
+     ],
+     [
+      0.025291955987761332,
+      0.028762409636696108
+     ],
+     [
+      0.026791572468022103,
+      0.030328760067868
+     ],
+     [
+      0.02828783594711571,
+      0.03190073082588386
+     ],
+     [
+      0.029801382235570224,
+      0.03343357512214286
+     ],
+     [
+      0.031228649755708972,
+      0.035001896997166125
+     ],
+     [
+      0.03272903347532454,
+      0.03667425254521357
+     ],
+     [
+      0.03428546475029203,
+      0.03837319677888031
+     ],
+     [
+      0.035717324958989605,
+      0.0400542064476344
+     ],
+     [
+      0.03728456081818361,
+      0.041835313975322294
+     ],
+     [
+      0.0388567516423134,
+      0.04362677239126347
+     ],
+     [
+      0.04064695657635649,
+      0.0454948106584316
+     ],
+     [
+      0.042507251626430764,
+      0.04739138403455401
+     ],
+     [
+      0.04400644128926419,
+      0.04926087356833452
+     ],
+     [
+      0.04563820585883465,
+      0.05099932948571956
+     ],
+     [
+      0.04742374860452521,
+      0.05289687843854786
+     ],
+     [
+      0.04926146960944342,
+      0.05492147601319758
+     ],
+     [
+      0.05125117250848378,
+      0.05703324382650577
+     ],
+     [
+      0.05313642791400519,
+      0.05904581428882552
+     ],
+     [
+      0.05496679158721835,
+      0.061285401373668696
+     ],
+     [
+      0.05687450945981016,
+      0.06337712659616629
+     ],
+     [
+      0.0588437791472578,
+      0.06545714032821115
+     ],
+     [
+      0.0608239893149572,
+      0.06763946818232022
+     ],
+     [
+      0.0628914704654169,
+      0.06981906425636034
+     ],
+     [
+      0.06499831640942036,
+      0.07198168094591867
+     ],
+     [
+      0.06705131383521123,
+      0.07420008023667418
+     ],
+     [
+      0.06903639773842539,
+      0.0763879923176935
+     ],
+     [
+      0.07108755504781719,
+      0.0785955055226301
+     ],
+     [
+      0.07315113365744565,
+      0.08075557097999769
+     ],
+     [
+      0.07522518701295103,
+      0.08299913303372683
+     ],
+     [
+      0.07736320857397469,
+      0.08525416850352494
+     ],
+     [
+      0.07954490482163136,
+      0.08764462204780302
+     ],
+     [
+      0.0817773868626247,
+      0.09006755216062833
+     ],
+     [
+      0.08408707653906473,
+      0.09254457354161591
+     ],
+     [
+      0.0863305784347792,
+      0.09499256787923695
+     ],
+     [
+      0.08863535577255963,
+      0.09750176888253424
+     ],
+     [
+      0.09091650115909365,
+      0.10007437241246271
+     ],
+     [
+      0.09321269364770443,
+      0.10268390621676686
+     ],
+     [
+      0.09556055094365185,
+      0.10533071907541824
+     ],
+     [
+      0.09799648799872371,
+      0.10801561557232357
+     ],
+     [
+      0.10043653643497549,
+      0.11073942361266234
+     ],
+     [
+      0.1030004557766913,
+      0.11350299527402793
+     ],
+     [
+      0.10560207981460883,
+      0.1163072076951195
+     ],
+     [
+      0.10824224643086584,
+      0.11915296400393094
+     ],
+     [
+      0.11092181851900734,
+      0.12204119428750076
+     ],
+     [
+      0.1136416849242637,
+      0.12497285660540998
+     ],
+     [
+      0.1163549823718248,
+      0.12794893804934815
+     ],
+     [
+      0.11908640079658789,
+      0.13097045585120898
+     ],
+     [
+      0.12185984104327044,
+      0.13403845854232924
+     ],
+     [
+      0.12467628036354497,
+      0.13715402716664513
+     ],
+     [
+      0.12753672654819878,
+      0.140318276550716
+     ],
+     [
+      0.13044221912946133,
+      0.14353235663374858
+     ],
+     [
+      0.13339383064058516,
+      0.14679745386095633
+     ],
+     [
+      0.136392667935887,
+      0.15011479264379937
+     ],
+     [
+      0.13943987357466145,
+      0.15348563689088182
+     ],
+     [
+      0.14253662727260294,
+      0.1569112916135266
+     ],
+     [
+      0.14568414742460906,
+      0.1603931046103131
+     ],
+     [
+      0.14888369270309462,
+      0.16393246823514562
+     ],
+     [
+      0.15213656373622161,
+      0.16753082125372543
+     ],
+     [
+      0.1554441048707457,
+      0.17118965079362583
+     ],
+     [
+      0.15880779874967638,
+      0.1749104943935245
+     ],
+     [
+      0.1622296824441999,
+      0.1786949421575241
+     ],
+     [
+      0.16571056413345653,
+      0.18254463902090293
+     ],
+     [
+      0.16925198289556986,
+      0.18646128713407975
+     ],
+     [
+      0.1728555318114044,
+      0.19044664837204905
+     ],
+     [
+      0.17654849973208078,
+      0.19450254697706215
+     ],
+     [
+      0.18032490707486612,
+      0.19863087234287893
+     ],
+     [
+      0.18416935779319718,
+      0.20283358194952134
+     ],
+     [
+      0.1880843218238947,
+      0.20711780273999378
+     ],
+     [
+      0.19207143627701564,
+      0.21148127624528548
+     ],
+     [
+      0.19613238618297207,
+      0.2159255548154899
+     ],
+     [
+      0.2002692416946474,
+      0.22045290401317483
+     ],
+     [
+      0.2044841510839014,
+      0.22506567489383486
+     ],
+     [
+      0.2087793444615222,
+      0.2297663080769837
+     ],
+     [
+      0.21315713771178957,
+      0.2345573380521162
+     ],
+     [
+      0.21761993665623683,
+      0.23944139773550366
+     ],
+     [
+      0.22217024146233996,
+      0.244421223295036
+     ],
+     [
+      0.22681065131410855,
+      0.24949965926168782
+     ],
+     [
+      0.23154386936291244,
+      0.2546852052197686
+     ]
+    ],
+    "septris_minus_best_alternative_ci": [
+     [
+      9.182048383867638e-05,
+      0.0004862309253690757
+     ],
+     [
+      0.0025437973759992994,
+      0.004323216036587014
+     ],
+     [
+      0.0022520517267988387,
+      0.004600250988387698
+     ],
+     [
+      0.002683708301083719,
+      0.005019407890318409
+     ],
+     [
+      0.003310810940839742,
+      0.005629227584788182
+     ],
+     [
+      0.0031750969729712874,
+      0.005516216875808298
+     ],
+     [
+      0.0028770891598356306,
+      0.005055857625295744
+     ],
+     [
+      0.0024839673660900364,
+      0.0046001310790411394
+     ],
+     [
+      0.0022888205196714214,
+      0.004262826523628673
+     ],
+     [
+      0.0020331808057804782,
+      0.0038656102977186763
+     ],
+     [
+      0.001728095308987845,
+      0.0034319499959142054
+     ],
+     [
+      0.0015363204762882776,
+      0.003176199837261947
+     ],
+     [
+      0.0013140446268182337,
+      0.0029584806107289716
+     ],
+     [
+      0.0010889002137704808,
+      0.0026796273432286924
+     ],
+     [
+      0.0008899828657571628,
+      0.0022780509954150843
+     ],
+     [
+      0.0008114391762968587,
+      0.0021967919014740404
+     ],
+     [
+      0.0007488335368478766,
+      0.002185291400583115
+     ],
+     [
+      0.000661634275464997,
+      0.002132992648716907
+     ],
+     [
+      0.0005475300848637833,
+      0.0019577024094833153
+     ],
+     [
+      0.0004765104459348499,
+      0.001897936388630301
+     ],
+     [
+      0.0003776653851204385,
+      0.001874949559103886
+     ],
+     [
+      0.0002915327902863383,
+      0.001841110493125962
+     ],
+     [
+      0.00017708192659068476,
+      0.001739396760092726
+     ],
+     [
+      0.00010138924674526963,
+      0.001645667404469891
+     ],
+     [
+      -4.1750155039182574e-05,
+      0.0015192018695339737
+     ],
+     [
+      -0.00020325381456232067,
+      0.0013604024642952794
+     ],
+     [
+      -0.00028799503566104024,
+      0.001214406197262183
+     ],
+     [
+      -0.00041095868373975953,
+      0.0011664695597336638
+     ],
+     [
+      -0.0004949210936578422,
+      0.0011025257545144533
+     ],
+     [
+      -0.0007188623305820117,
+      0.000949288076525625
+     ],
+     [
+      -0.0007706003859321744,
+      0.0009284459850377981
+     ],
+     [
+      -0.000793468395885241,
+      0.0008874456687946178
+     ],
+     [
+      -0.0007759135958972099,
+      0.000855946831653526
+     ],
+     [
+      -0.0005804016909542434,
+      0.0008914362943304457
+     ],
+     [
+      -0.0005038373459079654,
+      0.0008396912773677377
+     ],
+     [
+      -0.0005121360167084904,
+      0.0008047227692834616
+     ],
+     [
+      -0.00045920897167234064,
+      0.0008425742925420307
+     ],
+     [
+      -0.0003950617840997623,
+      0.0008949624034459284
+     ],
+     [
+      -0.0002909623313245563,
+      0.0010719381195603214
+     ],
+     [
+      -0.00024300664620675646,
+      0.0009746047674814011
+     ],
+     [
+      -0.00016033867980235787,
+      0.0009446115427494811
+     ],
+     [
+      -0.00013081430083836644,
+      0.0009586166523154652
+     ],
+     [
+      -0.00012131781291276159,
+      0.0010024592104897168
+     ],
+     [
+      -4.393987851795054e-05,
+      0.0010262597080397215
+     ],
+     [
+      7.243533362432189e-05,
+      0.0009672719470728192
+     ],
+     [
+      0.00020148799110291857,
+      0.0008650979517334682
+     ],
+     [
+      0.00024722036614513893,
+      0.0008593080308651363
+     ],
+     [
+      0.00019426861806860415,
+      0.0007482859158970244
+     ],
+     [
+      0.00016622579468684767,
+      0.000612677512760941
+     ],
+     [
+      9.376947871197437e-05,
+      0.00045349437858797556
+     ],
+     [
+      4.734616650087984e-05,
+      0.0002964646916749652
+     ],
+     [
+      2.4555717314616388e-05,
+      0.00020054192043266462
+     ],
+     [
+      0.0,
+      0.00021866568301120594
+     ],
+     [
+      -5.194755033075818e-08,
+      0.00025100704051869775
+     ],
+     [
+      1.777846192916554e-05,
+      0.0002835387718393301
+     ],
+     [
+      5.206603867013873e-06,
+      0.0002781610172560921
+     ],
+     [
+      0.0,
+      0.00027454657198261543
+     ],
+     [
+      0.0,
+      0.00024105209512102448
+     ],
+     [
+      0.0,
+      0.00013391783062279139
+     ],
+     [
+      0.0,
+      5.3567132249116556e-05
+     ],
+     [
+      0.0,
+      5.3567132249116556e-05
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "summary": {
+     "useful_range_ci": [
+      [
+       0.005,
+       0.12
+      ],
+      [
+       0.225,
+       0.26
+      ],
+      [
+       0.275,
+       0.28
+      ]
+     ],
+     "useful_range_definition": "95% bootstrap CI of NB(Septris) - max(NB(SIRS>=2), NB(alert everyone), 0) above 0",
+     "point_estimate_beats_sirs": [
+      [
+       0.005,
+       0.5
+      ]
+     ],
+     "ci_beats_sirs": [
+      [
+       0.005,
+       0.5
+      ]
+     ],
+     "septris_above_treat_none_and_treat_all": [
+      [
+       0.005,
+       0.305
+      ]
+     ],
+     "septris_net_benefit_not_positive": [
+      [
+       0.31,
+       0.5
+      ]
+     ],
+     "sirs_ge_2_above_treat_none": [
+      [
+       0.005,
+       0.025
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

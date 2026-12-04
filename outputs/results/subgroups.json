@@ -1,0 +1,1222 @@
+{
+ "config": {
+  "script": "scripts/25_subgroups.py",
+  "split": "test",
+  "n_boot": 200,
+  "bootstrap_seed": "numpy default_rng([2026, ord(hospital), b]); same as 03_evaluate.py",
+  "age_bands": [
+   "<45",
+   "45-64",
+   ">=65"
+  ],
+  "sex": {
+   "0": "female",
+   "1": "male"
+  },
+  "too_small_rule": "< 30 eligible sepsis patients or AUROC CI wider than 0.15"
+ },
+ "results": [
+  {
+   "test_hospital": "A",
+   "subgroup": "all",
+   "model": "Septris (home)",
+   "patients": 3020,
+   "eligible_sepsis_patients": 238,
+   "patient_hours": 117020,
+   "auroc": 0.7923334861119471,
+   "auprc": 0.10829834896328627,
+   "auroc_ci": [
+    0.7653516072928436,
+    0.8185889067998715
+   ],
+   "auprc_ci": [
+    0.08884764245268624,
+    0.1360226950464366
+   ],
+   "positive_rate": 0.023611348487438046,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "all",
+   "model": "Septris trained at B",
+   "patients": 3020,
+   "eligible_sepsis_patients": 238,
+   "patient_hours": 117020,
+   "auroc": 0.7012460869664295,
+   "auprc": 0.07917265281863108,
+   "auroc_ci": [
+    0.6681829162297869,
+    0.733349047408812
+   ],
+   "auprc_ci": [
+    0.06164675756847566,
+    0.09802709523859289
+   ],
+   "positive_rate": 0.023611348487438046,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "all",
+   "model": "SIRS count",
+   "patients": 3020,
+   "eligible_sepsis_patients": 238,
+   "patient_hours": 117020,
+   "auroc": 0.5984163426507888,
+   "auprc": 0.03321402768501251,
+   "auroc_ci": [
+    0.5723762561707907,
+    0.6269682721654642
+   ],
+   "auprc_ci": [
+    0.027449617839281005,
+    0.038555173561573716
+   ],
+   "positive_rate": 0.023611348487438046,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age <45",
+   "model": "Septris (home)",
+   "patients": 429,
+   "eligible_sepsis_patients": 34,
+   "patient_hours": 15622,
+   "auroc": 0.8096245554012831,
+   "auprc": 0.1974139582145567,
+   "auroc_ci": [
+    0.7472998268145895,
+    0.8703499704903399
+   ],
+   "auprc_ci": [
+    0.12856483253202217,
+    0.32683150871166095
+   ],
+   "positive_rate": 0.024644731788503394,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age <45",
+   "model": "Septris trained at B",
+   "patients": 429,
+   "eligible_sepsis_patients": 34,
+   "patient_hours": 15622,
+   "auroc": 0.7619689426541169,
+   "auprc": 0.11732009288431128,
+   "auroc_ci": [
+    0.6930778178337517,
+    0.8364683780900122
+   ],
+   "auprc_ci": [
+    0.07285484835375862,
+    0.2500111838466908
+   ],
+   "positive_rate": 0.024644731788503394,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age <45",
+   "model": "SIRS count",
+   "patients": 429,
+   "eligible_sepsis_patients": 34,
+   "patient_hours": 15622,
+   "auroc": 0.6157901690093066,
+   "auprc": 0.03540479388352922,
+   "auroc_ci": [
+    0.5389516491232058,
+    0.681796878353352
+   ],
+   "auprc_ci": [
+    0.02321546794318319,
+    0.05963165526113537
+   ],
+   "positive_rate": 0.024644731788503394,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age 45-64",
+   "model": "Septris (home)",
+   "patients": 1104,
+   "eligible_sepsis_patients": 78,
+   "patient_hours": 42313,
+   "auroc": 0.7863633405905298,
+   "auprc": 0.09153169508736406,
+   "auroc_ci": [
+    0.7405037428195623,
+    0.834962386677469
+   ],
+   "auprc_ci": [
+    0.0646709793358397,
+    0.1507629659837385
+   ],
+   "positive_rate": 0.02122279204972467,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age 45-64",
+   "model": "Septris trained at B",
+   "patients": 1104,
+   "eligible_sepsis_patients": 78,
+   "patient_hours": 42313,
+   "auroc": 0.6734853391993206,
+   "auprc": 0.0740198963172898,
+   "auroc_ci": [
+    0.614870324186111,
+    0.7387231719207222
+   ],
+   "auprc_ci": [
+    0.04774202733588295,
+    0.11443115559072436
+   ],
+   "positive_rate": 0.02122279204972467,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age 45-64",
+   "model": "SIRS count",
+   "patients": 1104,
+   "eligible_sepsis_patients": 78,
+   "patient_hours": 42313,
+   "auroc": 0.5867490152772188,
+   "auprc": 0.0270199991912296,
+   "auroc_ci": [
+    0.5426636602735887,
+    0.6286036153117698
+   ],
+   "auprc_ci": [
+    0.020136606199794772,
+    0.03418431301773591
+   ],
+   "positive_rate": 0.02122279204972467,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age >=65",
+   "model": "Septris (home)",
+   "patients": 1487,
+   "eligible_sepsis_patients": 126,
+   "patient_hours": 59085,
+   "auroc": 0.7913317220961957,
+   "auprc": 0.10871006444509111,
+   "auroc_ci": [
+    0.7574922843651108,
+    0.8183908917659584
+   ],
+   "auprc_ci": [
+    0.08720309736721171,
+    0.13960448394095887
+   ],
+   "positive_rate": 0.025048658712025048,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age >=65",
+   "model": "Septris trained at B",
+   "patients": 1487,
+   "eligible_sepsis_patients": 126,
+   "patient_hours": 59085,
+   "auroc": 0.7028956406280423,
+   "auprc": 0.08039508986035014,
+   "auroc_ci": [
+    0.6598434467241975,
+    0.7386763784117235
+   ],
+   "auprc_ci": [
+    0.0625913848783643,
+    0.10337041335258824
+   ],
+   "positive_rate": 0.025048658712025048,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "age >=65",
+   "model": "SIRS count",
+   "patients": 1487,
+   "eligible_sepsis_patients": 126,
+   "patient_hours": 59085,
+   "auroc": 0.6000220865775071,
+   "auprc": 0.037992011800310255,
+   "auroc_ci": [
+    0.563889116580863,
+    0.6398685005556105
+   ],
+   "auprc_ci": [
+    0.03053363136094694,
+    0.04724908791852867
+   ],
+   "positive_rate": 0.025048658712025048,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "female",
+   "model": "Septris (home)",
+   "patients": 1268,
+   "eligible_sepsis_patients": 103,
+   "patient_hours": 49788,
+   "auroc": 0.813845861145565,
+   "auprc": 0.12884488499281435,
+   "auroc_ci": [
+    0.7851317636252877,
+    0.8424979255553431
+   ],
+   "auprc_ci": [
+    0.10040901476308824,
+    0.18637448680722335
+   ],
+   "positive_rate": 0.024162448782839237,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "female",
+   "model": "Septris trained at B",
+   "patients": 1268,
+   "eligible_sepsis_patients": 103,
+   "patient_hours": 49788,
+   "auroc": 0.7589025190103538,
+   "auprc": 0.1070127946085478,
+   "auroc_ci": [
+    0.7163568055687919,
+    0.7979922196313783
+   ],
+   "auprc_ci": [
+    0.08189300523332003,
+    0.14317141678799156
+   ],
+   "positive_rate": 0.024162448782839237,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "female",
+   "model": "SIRS count",
+   "patients": 1268,
+   "eligible_sepsis_patients": 103,
+   "patient_hours": 49788,
+   "auroc": 0.6315023134763688,
+   "auprc": 0.03778683319746587,
+   "auroc_ci": [
+    0.5852871745303907,
+    0.664994929719924
+   ],
+   "auprc_ci": [
+    0.028212072528337184,
+    0.048328271074635554
+   ],
+   "positive_rate": 0.024162448782839237,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "male",
+   "model": "Septris (home)",
+   "patients": 1752,
+   "eligible_sepsis_patients": 135,
+   "patient_hours": 67232,
+   "auroc": 0.7768475022333212,
+   "auprc": 0.10029647702752865,
+   "auroc_ci": [
+    0.7388203645427277,
+    0.8140320977208523
+   ],
+   "auprc_ci": [
+    0.08015199348470377,
+    0.12995453254371556
+   ],
+   "positive_rate": 0.023203236554021893,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "male",
+   "model": "Septris trained at B",
+   "patients": 1752,
+   "eligible_sepsis_patients": 135,
+   "patient_hours": 67232,
+   "auroc": 0.6580531432823886,
+   "auprc": 0.06882978242282488,
+   "auroc_ci": [
+    0.6106485906822904,
+    0.7108680826506224
+   ],
+   "auprc_ci": [
+    0.05096635146426491,
+    0.0943115348988562
+   ],
+   "positive_rate": 0.023203236554021893,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "A",
+   "subgroup": "male",
+   "model": "SIRS count",
+   "patients": 1752,
+   "eligible_sepsis_patients": 135,
+   "patient_hours": 67232,
+   "auroc": 0.5727840046571774,
+   "auprc": 0.03008650194359536,
+   "auroc_ci": [
+    0.5359936644455849,
+    0.6120425594483163
+   ],
+   "auprc_ci": [
+    0.024522676370845518,
+    0.03766594553200651
+   ],
+   "positive_rate": 0.023203236554021893,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "all",
+   "model": "Septris (home)",
+   "patients": 2962,
+   "eligible_sepsis_patients": 134,
+   "patient_hours": 112375,
+   "auroc": 0.8010469614222894,
+   "auprc": 0.11773587663200072,
+   "auroc_ci": [
+    0.7665118671232951,
+    0.8350350457852008
+   ],
+   "auprc_ci": [
+    0.10091410109083106,
+    0.15788113847837967
+   ],
+   "positive_rate": 0.013873192436040044,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "all",
+   "model": "Septris trained at A",
+   "patients": 2962,
+   "eligible_sepsis_patients": 134,
+   "patient_hours": 112375,
+   "auroc": 0.7567866951222832,
+   "auprc": 0.08311219533907599,
+   "auroc_ci": [
+    0.7228923236354834,
+    0.7956004700490249
+   ],
+   "auprc_ci": [
+    0.06479982182470255,
+    0.11650657509128658
+   ],
+   "positive_rate": 0.013873192436040044,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "all",
+   "model": "SIRS count",
+   "patients": 2962,
+   "eligible_sepsis_patients": 134,
+   "patient_hours": 112375,
+   "auroc": 0.6537638216622271,
+   "auprc": 0.025331781392188037,
+   "auroc_ci": [
+    0.6175641560986368,
+    0.6828265919553971
+   ],
+   "auprc_ci": [
+    0.01903993109880994,
+    0.03247653713831684
+   ],
+   "positive_rate": 0.013873192436040044,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age <45",
+   "model": "Septris (home)",
+   "patients": 509,
+   "eligible_sepsis_patients": 18,
+   "patient_hours": 18971,
+   "auroc": 0.8592118119101113,
+   "auprc": 0.19657740454227626,
+   "auroc_ci": [
+    0.7663534882555003,
+    0.9443323815747766
+   ],
+   "auprc_ci": [
+    0.06714294152671924,
+    0.3455989497762523
+   ],
+   "positive_rate": 0.011333087343840599,
+   "too_small_to_trust": true
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age <45",
+   "model": "Septris trained at A",
+   "patients": 509,
+   "eligible_sepsis_patients": 18,
+   "patient_hours": 18971,
+   "auroc": 0.8151569482261801,
+   "auprc": 0.09555965658928947,
+   "auroc_ci": [
+    0.7375396628497354,
+    0.9091338986461664
+   ],
+   "auprc_ci": [
+    0.043112932031870686,
+    0.2866990761976068
+   ],
+   "positive_rate": 0.011333087343840599,
+   "too_small_to_trust": true
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age <45",
+   "model": "SIRS count",
+   "patients": 509,
+   "eligible_sepsis_patients": 18,
+   "patient_hours": 18971,
+   "auroc": 0.6898092765353847,
+   "auprc": 0.0221871488727042,
+   "auroc_ci": [
+    0.610288300166724,
+    0.7704562267357802
+   ],
+   "auprc_ci": [
+    0.011690745058224873,
+    0.04248302543560369
+   ],
+   "positive_rate": 0.011333087343840599,
+   "too_small_to_trust": true
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age 45-64",
+   "model": "Septris (home)",
+   "patients": 1123,
+   "eligible_sepsis_patients": 49,
+   "patient_hours": 41917,
+   "auroc": 0.7936717404982409,
+   "auprc": 0.12472378693086733,
+   "auroc_ci": [
+    0.7290630202677061,
+    0.8516676987205274
+   ],
+   "auprc_ci": [
+    0.08382568673454506,
+    0.20225551264945962
+   ],
+   "positive_rate": 0.013502874728630388,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age 45-64",
+   "model": "Septris trained at A",
+   "patients": 1123,
+   "eligible_sepsis_patients": 49,
+   "patient_hours": 41917,
+   "auroc": 0.7355121837671172,
+   "auprc": 0.11546632041890208,
+   "auroc_ci": [
+    0.6727974678232005,
+    0.806022910798287
+   ],
+   "auprc_ci": [
+    0.07054217509521268,
+    0.18632002688949287
+   ],
+   "positive_rate": 0.013502874728630388,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age 45-64",
+   "model": "SIRS count",
+   "patients": 1123,
+   "eligible_sepsis_patients": 49,
+   "patient_hours": 41917,
+   "auroc": 0.6671345149723564,
+   "auprc": 0.027845455403227148,
+   "auroc_ci": [
+    0.5917428016986304,
+    0.7196132966200275
+   ],
+   "auprc_ci": [
+    0.01679249883540038,
+    0.04188514686205307
+   ],
+   "positive_rate": 0.013502874728630388,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age >=65",
+   "model": "Septris (home)",
+   "patients": 1330,
+   "eligible_sepsis_patients": 67,
+   "patient_hours": 51487,
+   "auroc": 0.7900035466240383,
+   "auprc": 0.10894372749832042,
+   "auroc_ci": [
+    0.7424881969179616,
+    0.8393468151483475
+   ],
+   "auprc_ci": [
+    0.0862658802721649,
+    0.1611736487892615
+   ],
+   "positive_rate": 0.015110610445355138,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age >=65",
+   "model": "Septris trained at A",
+   "patients": 1330,
+   "eligible_sepsis_patients": 67,
+   "patient_hours": 51487,
+   "auroc": 0.755885984046985,
+   "auprc": 0.07170989199356208,
+   "auroc_ci": [
+    0.7099680007580847,
+    0.8127139449257004
+   ],
+   "auprc_ci": [
+    0.05311994174939815,
+    0.11327634757853264
+   ],
+   "positive_rate": 0.015110610445355138,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "age >=65",
+   "model": "SIRS count",
+   "patients": 1330,
+   "eligible_sepsis_patients": 67,
+   "patient_hours": 51487,
+   "auroc": 0.6365845042236815,
+   "auprc": 0.02545001012307795,
+   "auroc_ci": [
+    0.5944098454199893,
+    0.6762215156847707
+   ],
+   "auprc_ci": [
+    0.01806854479587163,
+    0.03606348437333141
+   ],
+   "positive_rate": 0.015110610445355138,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "female",
+   "model": "Septris (home)",
+   "patients": 1396,
+   "eligible_sepsis_patients": 54,
+   "patient_hours": 53736,
+   "auroc": 0.8376233635423752,
+   "auprc": 0.14342072575965206,
+   "auroc_ci": [
+    0.7860802801000826,
+    0.8915641680919894
+   ],
+   "auprc_ci": [
+    0.11124380492742841,
+    0.21943296430326226
+   ],
+   "positive_rate": 0.01157510793509007,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "female",
+   "model": "Septris trained at A",
+   "patients": 1396,
+   "eligible_sepsis_patients": 54,
+   "patient_hours": 53736,
+   "auroc": 0.81218653997523,
+   "auprc": 0.11636776569675328,
+   "auroc_ci": [
+    0.7589454216801702,
+    0.8695113437445872
+   ],
+   "auprc_ci": [
+    0.08014240729568876,
+    0.18676754973676984
+   ],
+   "positive_rate": 0.01157510793509007,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "female",
+   "model": "SIRS count",
+   "patients": 1396,
+   "eligible_sepsis_patients": 54,
+   "patient_hours": 53736,
+   "auroc": 0.7070896586327026,
+   "auprc": 0.028951453446927046,
+   "auroc_ci": [
+    0.6476342053624621,
+    0.7547780790650901
+   ],
+   "auprc_ci": [
+    0.01741814446262216,
+    0.04587721447916767
+   ],
+   "positive_rate": 0.01157510793509007,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "male",
+   "model": "Septris (home)",
+   "patients": 1566,
+   "eligible_sepsis_patients": 80,
+   "patient_hours": 58639,
+   "auroc": 0.7769283404998419,
+   "auprc": 0.1042311272989601,
+   "auroc_ci": [
+    0.7277500954438599,
+    0.816943628532562
+   ],
+   "auprc_ci": [
+    0.08568042132647004,
+    0.15532402274261253
+   ],
+   "positive_rate": 0.015979126519892903,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "male",
+   "model": "Septris trained at A",
+   "patients": 1566,
+   "eligible_sepsis_patients": 80,
+   "patient_hours": 58639,
+   "auroc": 0.7165671286398557,
+   "auprc": 0.06802010093944938,
+   "auroc_ci": [
+    0.66656408134864,
+    0.77232052063294
+   ],
+   "auprc_ci": [
+    0.04503084431288989,
+    0.10794118777003685
+   ],
+   "positive_rate": 0.015979126519892903,
+   "too_small_to_trust": false
+  },
+  {
+   "test_hospital": "B",
+   "subgroup": "male",
+   "model": "SIRS count",
+   "patients": 1566,
+   "eligible_sepsis_patients": 80,
+   "patient_hours": 58639,
+   "auroc": 0.6202571841996714,
+   "auprc": 0.024299560579224225,
+   "auroc_ci": [
+    0.5741995254616132,
+    0.6630270839157113
+   ],
+   "auprc_ci": [
+    0.01760291641312275,
+    0.033747961981261544
+   ],
+   "positive_rate": 0.015979126519892903,
+   "too_small_to_trust": false
+  }
+ ],
+ "paired_differences": [
+  {
+   "test_hospital": "A",
+   "comparison": "men minus women, home model",
+   "a": "Septris (home), male",
+   "b": "Septris (home), female",
+   "auroc_diff": -0.03699835891224379,
+   "auroc_diff_ci": [
+    -0.08039350986225396,
+    0.007881985608021407
+   ],
+   "auprc_diff": -0.028548407965285696,
+   "auprc_diff_ci": [
+    -0.08816518145015008,
+    0.013327804388744816
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "men minus women, other hospital's model",
+   "a": "Septris trained at B, male",
+   "b": "Septris trained at B, female",
+   "auroc_diff": -0.10084937572796515,
+   "auroc_diff_ci": [
+    -0.17104618810033023,
+    -0.037003746502426535
+   ],
+   "auprc_diff": -0.038183012185722925,
+   "auprc_diff_ci": [
+    -0.08432836326636785,
+    -0.0013308094680366445
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "home minus other hospital's model, all",
+   "a": "Septris (home), all",
+   "b": "Septris trained at B, all",
+   "auroc_diff": 0.09108739914551756,
+   "auroc_diff_ci": [
+    0.06716050792372778,
+    0.11375523499224362
+   ],
+   "auprc_diff": 0.029125696144655197,
+   "auprc_diff_ci": [
+    0.0164838679392472,
+    0.04757609594827927
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "Septris (home) minus SIRS, all",
+   "a": "Septris (home), all",
+   "b": "SIRS count, all",
+   "auroc_diff": 0.1939171434611583,
+   "auroc_diff_ci": [
+    0.1609770300045523,
+    0.22521757503683543
+   ],
+   "auprc_diff": 0.07508432127827376,
+   "auprc_diff_ci": [
+    0.05787944659621118,
+    0.10380178515925065
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "home minus other hospital's model, age <45",
+   "a": "Septris (home), age <45",
+   "b": "Septris trained at B, age <45",
+   "auroc_diff": 0.04765561274716623,
+   "auroc_diff_ci": [
+    -0.03041938198675595,
+    0.11252249606568006
+   ],
+   "auprc_diff": 0.08009386533024543,
+   "auprc_diff_ci": [
+    -0.0005184172387803994,
+    0.16905993578238368
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "Septris (home) minus SIRS, age <45",
+   "a": "Septris (home), age <45",
+   "b": "SIRS count, age <45",
+   "auroc_diff": 0.19383438639197648,
+   "auroc_diff_ci": [
+    0.10014319408805307,
+    0.2843076190504549
+   ],
+   "auprc_diff": 0.1620091643310275,
+   "auprc_diff_ci": [
+    0.08947860247654943,
+    0.2897355622661978
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "home minus other hospital's model, age 45-64",
+   "a": "Septris (home), age 45-64",
+   "b": "Septris trained at B, age 45-64",
+   "auroc_diff": 0.11287800139120918,
+   "auroc_diff_ci": [
+    0.057246621465492836,
+    0.1592946004743519
+   ],
+   "auprc_diff": 0.017511798770074263,
+   "auprc_diff_ci": [
+    -0.00320136359172163,
+    0.05454047012259275
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "Septris (home) minus SIRS, age 45-64",
+   "a": "Septris (home), age 45-64",
+   "b": "SIRS count, age 45-64",
+   "auroc_diff": 0.19961432531331103,
+   "auroc_diff_ci": [
+    0.14959275219431442,
+    0.25808075603955166
+   ],
+   "auprc_diff": 0.06451169589613445,
+   "auprc_diff_ci": [
+    0.041786330878234745,
+    0.12476912238414914
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "home minus other hospital's model, age >=65",
+   "a": "Septris (home), age >=65",
+   "b": "Septris trained at B, age >=65",
+   "auroc_diff": 0.0884360814681534,
+   "auroc_diff_ci": [
+    0.059598896195959664,
+    0.12675606268151904
+   ],
+   "auprc_diff": 0.02831497458474097,
+   "auprc_diff_ci": [
+    0.011615573693186165,
+    0.0492167024297077
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "Septris (home) minus SIRS, age >=65",
+   "a": "Septris (home), age >=65",
+   "b": "SIRS count, age >=65",
+   "auroc_diff": 0.19130963551868863,
+   "auroc_diff_ci": [
+    0.15331128182502327,
+    0.22902626119911892
+   ],
+   "auprc_diff": 0.07071805264478086,
+   "auprc_diff_ci": [
+    0.04996696961274211,
+    0.10020904192969712
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "home minus other hospital's model, female",
+   "a": "Septris (home), female",
+   "b": "Septris trained at B, female",
+   "auroc_diff": 0.05494334213521124,
+   "auroc_diff_ci": [
+    0.02096736657032663,
+    0.09222535264618792
+   ],
+   "auprc_diff": 0.021832090384266548,
+   "auprc_diff_ci": [
+    -0.0008298866687915247,
+    0.05575542591781584
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "Septris (home) minus SIRS, female",
+   "a": "Septris (home), female",
+   "b": "SIRS count, female",
+   "auroc_diff": 0.18234354766919625,
+   "auroc_diff_ci": [
+    0.14089763981407244,
+    0.22650450666077596
+   ],
+   "auprc_diff": 0.09105805179534848,
+   "auprc_diff_ci": [
+    0.06307658167588266,
+    0.14887982023548668
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "home minus other hospital's model, male",
+   "a": "Septris (home), male",
+   "b": "Septris trained at B, male",
+   "auroc_diff": 0.1187943589509326,
+   "auroc_diff_ci": [
+    0.08563124400990518,
+    0.15224164447755373
+   ],
+   "auprc_diff": 0.03146669460470378,
+   "auprc_diff_ci": [
+    0.01815751958479693,
+    0.05285967315679169
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "Septris (home) minus SIRS, male",
+   "a": "Septris (home), male",
+   "b": "SIRS count, male",
+   "auroc_diff": 0.20406349757614384,
+   "auroc_diff_ci": [
+    0.15578018773108895,
+    0.2522163412017195
+   ],
+   "auprc_diff": 0.0702099750839333,
+   "auprc_diff_ci": [
+    0.050743077327270916,
+    0.10045595468014763
+   ]
+  },
+  {
+   "test_hospital": "A",
+   "comparison": "under 45 minus 65 and over, home model",
+   "a": "Septris (home), age <45",
+   "b": "Septris (home), age >=65",
+   "auroc_diff": 0.018292833305087353,
+   "auroc_diff_ci": [
+    -0.05135113442173398,
+    0.08797784899078892
+   ],
+   "auprc_diff": 0.0887038937694656,
+   "auprc_diff_ci": [
+    0.007282593030830471,
+    0.22165142677232297
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "men minus women, home model",
+   "a": "Septris (home), male",
+   "b": "Septris (home), female",
+   "auroc_diff": -0.06069502304253327,
+   "auroc_diff_ci": [
+    -0.1324916044293164,
+    0.006227029391885876
+   ],
+   "auprc_diff": -0.03918959846069196,
+   "auprc_diff_ci": [
+    -0.10917451320404295,
+    0.022900144207292254
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "men minus women, other hospital's model",
+   "a": "Septris trained at A, male",
+   "b": "Septris trained at A, female",
+   "auroc_diff": -0.09561941133537433,
+   "auroc_diff_ci": [
+    -0.16905232507333576,
+    -0.023808099787637284
+   ],
+   "auprc_diff": -0.0483476647573039,
+   "auprc_diff_ci": [
+    -0.11929373833988217,
+    0.011945921245007844
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "home minus other hospital's model, all",
+   "a": "Septris (home), all",
+   "b": "Septris trained at A, all",
+   "auroc_diff": 0.044260266300006124,
+   "auroc_diff_ci": [
+    0.014489501675272487,
+    0.07292475631856148
+   ],
+   "auprc_diff": 0.03462368129292473,
+   "auprc_diff_ci": [
+    0.0061700611090333675,
+    0.06117950503102533
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "Septris (home) minus SIRS, all",
+   "a": "Septris (home), all",
+   "b": "SIRS count, all",
+   "auroc_diff": 0.14728313976006224,
+   "auroc_diff_ci": [
+    0.11491160023539863,
+    0.1850240056279719
+   ],
+   "auprc_diff": 0.09240409523981269,
+   "auprc_diff_ci": [
+    0.07739721404206752,
+    0.1328332603383851
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "home minus other hospital's model, age <45",
+   "a": "Septris (home), age <45",
+   "b": "Septris trained at A, age <45",
+   "auroc_diff": 0.04405486368393119,
+   "auroc_diff_ci": [
+    -0.002496555864723184,
+    0.09774909130893124
+   ],
+   "auprc_diff": 0.10101774795298679,
+   "auprc_diff_ci": [
+    -0.05132768778942969,
+    0.22639832250421646
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "Septris (home) minus SIRS, age <45",
+   "a": "Septris (home), age <45",
+   "b": "SIRS count, age <45",
+   "auroc_diff": 0.1694025353747266,
+   "auroc_diff_ci": [
+    0.09762074752063504,
+    0.24940148161562337
+   ],
+   "auprc_diff": 0.17439025566957206,
+   "auprc_diff_ci": [
+    0.047247797075552773,
+    0.33043165129117785
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "home minus other hospital's model, age 45-64",
+   "a": "Septris (home), age 45-64",
+   "b": "Septris trained at A, age 45-64",
+   "auroc_diff": 0.05815955673112361,
+   "auroc_diff_ci": [
+    2.407502466529146e-05,
+    0.11388458847792216
+   ],
+   "auprc_diff": 0.009257466511965254,
+   "auprc_diff_ci": [
+    -0.04122754156998313,
+    0.09452805709393339
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "Septris (home) minus SIRS, age 45-64",
+   "a": "Septris (home), age 45-64",
+   "b": "SIRS count, age 45-64",
+   "auroc_diff": 0.12653722552588442,
+   "auroc_diff_ci": [
+    0.07408094857553281,
+    0.19430607491112512
+   ],
+   "auprc_diff": 0.09687833152764018,
+   "auprc_diff_ci": [
+    0.06247096945693673,
+    0.17396427701203845
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "home minus other hospital's model, age >=65",
+   "a": "Septris (home), age >=65",
+   "b": "Septris trained at A, age >=65",
+   "auroc_diff": 0.03411756257705323,
+   "auroc_diff_ci": [
+    -0.003432467526579291,
+    0.08494959967151595
+   ],
+   "auprc_diff": 0.03723383550475834,
+   "auprc_diff_ci": [
+    0.009432988290481887,
+    0.0778445558928027
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "Septris (home) minus SIRS, age >=65",
+   "a": "Septris (home), age >=65",
+   "b": "SIRS count, age >=65",
+   "auroc_diff": 0.15341904240035675,
+   "auroc_diff_ci": [
+    0.10483105750469689,
+    0.21232738663719383
+   ],
+   "auprc_diff": 0.08349371737524247,
+   "auprc_diff_ci": [
+    0.061638577102865716,
+    0.13310421318519103
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "home minus other hospital's model, female",
+   "a": "Septris (home), female",
+   "b": "Septris trained at A, female",
+   "auroc_diff": 0.02543682356714516,
+   "auroc_diff_ci": [
+    -0.011671752650935787,
+    0.06310517283303732
+   ],
+   "auprc_diff": 0.027052960062898784,
+   "auprc_diff_ci": [
+    -0.0342534482862092,
+    0.10091413586307692
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "Septris (home) minus SIRS, female",
+   "a": "Septris (home), female",
+   "b": "SIRS count, female",
+   "auroc_diff": 0.13053370490967264,
+   "auroc_diff_ci": [
+    0.09643775790736368,
+    0.17981328178806905
+   ],
+   "auprc_diff": 0.11446927231272502,
+   "auprc_diff_ci": [
+    0.07946675494347213,
+    0.19493610600612704
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "home minus other hospital's model, male",
+   "a": "Septris (home), male",
+   "b": "Septris trained at A, male",
+   "auroc_diff": 0.06036121185998622,
+   "auroc_diff_ci": [
+    0.015576922987159228,
+    0.10691958721886874
+   ],
+   "auprc_diff": 0.03621102635951072,
+   "auprc_diff_ci": [
+    0.018446500581060205,
+    0.06355143827460882
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "Septris (home) minus SIRS, male",
+   "a": "Septris (home), male",
+   "b": "SIRS count, male",
+   "auroc_diff": 0.1566711563001706,
+   "auroc_diff_ci": [
+    0.1077818587936182,
+    0.2169867894104483
+   ],
+   "auprc_diff": 0.07993156671973588,
+   "auprc_diff_ci": [
+    0.0633921966866448,
+    0.13060135757010335
+   ]
+  },
+  {
+   "test_hospital": "B",
+   "comparison": "under 45 minus 65 and over, home model",
+   "a": "Septris (home), age <45",
+   "b": "Septris (home), age >=65",
+   "auroc_diff": 0.06920826528607305,
+   "auroc_diff_ci": [
+    -0.04432531300677263,
+    0.17308187641837414
+   ],
+   "auprc_diff": 0.08763367704395585,
+   "auprc_diff_ci": [
+    -0.04100692862599946,
+    0.23736246205735426
+   ]
+  }
+ ]
+}

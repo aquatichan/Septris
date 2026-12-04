@@ -1,0 +1,16 @@
+{
+ "script": "scripts/25_subgroups.py",
+ "split": "test",
+ "n_boot": 200,
+ "bootstrap_seed": "numpy default_rng([2026, ord(hospital), b]); same as 03_evaluate.py",
+ "age_bands": [
+  "<45",
+  "45-64",
+  ">=65"
+ ],
+ "sex": {
+  "0": "female",
+  "1": "male"
+ },
+ "too_small_rule": "< 30 eligible sepsis patients or AUROC CI wider than 0.15"
+}
