@@ -43,6 +43,26 @@ Share of eligible sepsis patients reviewed **6–12 hours before recorded onset*
 
 The public data name the sources only as Hospital A and Hospital B. The web demo and its data (`scripts/05_app_artifacts.py`, `13_web_export.py`) use this blend at 5 reviews per shift. An earlier "higher of the two scores" mix is described in [docs/model_mix.md](docs/model_mix.md) as exploratory history.
 
+### Septris as an alarm: burden, calibration, lead time and where it fails
+
+**Try it with no install: [septris.vercel.app/demo.html](https://septris.vercel.app/demo.html)** (replay four synthetic patients hour by hour, or edit a case and watch the frozen LightGBM re-score in your browser; research prototype, synthetic data, not for clinical use).
+
+Read as an hourly alarm on the same held-out test patients, the calibrated blend is well calibrated (ECE 0.0018 at A, 0.0022 at B) while its raw parts are not. At its validation-chosen threshold it catches 78.6% of sepsis patients 0–12 h before onset at A (69.4% at B) with 71.4 alerts per 100 patient-days (42.1 at B), against 76.1% with 123.8 for SIRS ≥ 2 (76.1% with 99.3 at B): about half as many alerts per case caught (18.6 vs 33.3 at A; 21.2 vs 45.6 at B), but still about 19 false alerts in 20 (PPV 5.3% and 4.7%). Decision curves favour it over SIRS, alerting everyone and alerting no one only for decision thresholds up to 0.115 (A) and 0.120 (B); above that it barely alerts. Its first-alert lead time (median 38 h at A, 41 h at B) is no better than SIRS's and is mostly early non-specific alerting, so its real gain is fewer false alerts (46.1% vs 78.6% of non-sepsis patients ever alerted at A), not earlier warning. It is weaker in men and at the hospital it was not trained on. Its ranking survives losing half the lab results (AUROC −0.008 at A, −0.009 at B), but its alert rate does not (42.1 → 27.0 per 100 patient-days at B). Full tables and the plain-words failure list: [docs/results.md](docs/results.md#alert-burden-calibration-and-decision-curves). qSOFA could not be computed (no GCS in the data); a two-criterion version is reported instead.
+
+Rebuild every new number (needs `data/processed/` from `make data` and the committed models; nothing is retrained):
+
+```bash
+python scripts/23_alert_burden.py     # calibration, decision curves, alert table  → outputs/results/alert_burden.json
+python scripts/24_lead_time.py        # first-alert lead time                      → outputs/results/lead_time.json
+python scripts/25_subgroups.py        # AUROC/AUPRC by hospital, age, sex           → outputs/results/subgroups.json
+python scripts/26_robustness.py       # dropped/noisy inputs, frozen models (~6 min) → outputs/results/robustness.json
+python scripts/27_demo_export.py      # synthetic patients + browser model         → web/data/demo*.json, eval_summary.json
+python scripts/28_results_tables.py   # markdown tables used in docs/results.md    → outputs/results/new_results_tables.md
+node web/tests/demo.test.mjs          # browser model = Python model (features, probability, TreeSHAP)
+```
+
+or `make alarm`. Seeds and settings are written next to the results in `outputs/configs/`.
+
 ### Pre-registered version 1 (LightGBM, 3 reviews per shift)
 
 The original pre-registered model and budget, kept for the record:
@@ -262,6 +282,14 @@ vendor/     official PhysioNet 2019 scoring code (BSD-2)
 - Several labs (HCO3, chloride, base excess, PTT) are recorded at very
   different rates by the two hospitals but were kept under the frozen rule.
 - Race is not in the data; subgroup intervals are wide.
+
+## What we would do with another month
+
+- **A clinician agreement study, which we did not build.** Show ICU nurses and physicians Septris's picks and "why now" lines on past and live (shadow-mode) patients, record whether they agree a review was worth it and why, and measure agreement and changed decisions prospectively. Nothing in this repository measures whether clinicians find the alerts useful.
+- Re-set and re-check the alert threshold per hospital and per lab-ordering pattern, since the robustness test shows the alert rate moves when labs are missing.
+- Test a values-only or measurement-robust model against the frozen one on the same alarm metrics, given that lactate's value barely moves the LightGBM part.
+- Run the same alarm analysis on a third hospital system with real onset labels (the eICU demo had too few usable cases), and report results by race and ethnicity where the data record them.
+- Port the GRU to the browser so "try a case" scores the full blend, not just its LightGBM part.
 
 ## Sources
 

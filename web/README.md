@@ -36,6 +36,7 @@ jsDelivr, so the demo browser needs network access.
 | `data/budget.json` | `scripts/20_budget_sweep.py` |
 | `data/replay.json` | `scripts/21_replay_export.py` |
 | `data/familiarity.json` | `scripts/22_web_familiarity.py` |
+| `data/demo.json`, `data/demo_model.json`, `data/eval_summary.json`, `assets/eval/*.png` | `scripts/27_demo_export.py` (demo.html) |
 
 ## Where things live
 
@@ -58,6 +59,7 @@ jsDelivr, so the demo browser needs network access.
 | `src/ui/pages.js` | Results / Model / FAQ pages |
 | `src/ui/replay.js` | Side-by-side shift replay (`data/replay.json`) |
 | `src/ui/budget.js` | Review budget slider on Results (`data/budget.json`) |
+| `demo.html`, `demo.css`, `src/demo/` | Replay + try-a-case page; `src/demo/model.js` runs the frozen Hospital A LightGBM and TreeSHAP in the browser (checked by `tests/demo.test.mjs`) |
 | `src/ui/whatif.js` | What-if panel: change one reading, see score and rank move |
 | `src/scene/galaxy.js` | Night-sky shader |
 

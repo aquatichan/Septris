@@ -8,3 +8,5 @@
 - **Bad input.** Try a heart rate of 900, then try saving a second reading at the same hour. Both attempts leave the queue intact.
 - **Same patient twice.** Click Re-score twice at the same hour. Entered patients use the browser model. Historical beds replay the exported score and queue.
 - **Other hospital.** Keep the test group and budget fixed. Switch which hospital trained Septris and compare its interval with SIRS.
+- **Replay and try a case (demo.html).** Open *Developing sepsis* and press Play: "Septris alerts at hour 37, three hours before onset; the bars show what pushed the LightGBM part up." Then show *Quiet sepsis*: "It misses this one." In Try a case, move heart rate, then lactate: "Lactate barely moves it. That is a real weakness, and the page says so."
+- **How good is it?** "About half the alerts of SIRS per case caught, but still roughly 19 false alerts in 20, and useful only for decisions at about a 12% risk or lower."

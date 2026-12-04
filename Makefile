@@ -4,7 +4,7 @@
 
 PY ?= python3
 
-.PHONY: reproduce data audit train deep robust-candidates robust-gate robust-evaluate evaluate-candidate familiarity blend ensemble gru-ensemble final-mix web evaluate compare secondary artifacts bundle external-audit test app api
+.PHONY: alarm reproduce data audit train deep robust-candidates robust-gate robust-evaluate evaluate-candidate familiarity blend ensemble gru-ensemble final-mix web evaluate compare secondary artifacts bundle external-audit test app api
 
 reproduce: audit train deep familiarity blend ensemble gru-ensemble final-mix evaluate compare secondary artifacts bundle web test
 
@@ -65,6 +65,15 @@ budget:  # docs/tasks/02_budget_slider.md
 
 replay:  # docs/tasks/01_shift_replay.md
 	$(PY) scripts/21_replay_export.py
+
+alarm:  # alert burden, lead time, subgroups, robustness, demo data (reads frozen scores; no training)
+	$(PY) scripts/23_alert_burden.py
+	$(PY) scripts/24_lead_time.py
+	$(PY) scripts/25_subgroups.py
+	$(PY) scripts/26_robustness.py
+	$(PY) scripts/27_demo_export.py
+	$(PY) scripts/28_results_tables.py
+	node web/tests/demo.test.mjs
 
 compare:
 	$(PY) scripts/11_compare_models.py
