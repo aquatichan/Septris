@@ -69,6 +69,8 @@ button { font: inherit; color: inherit; }
 .pg { background: none; border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer; color: var(--muted); font-weight: 500; }
 .pg:hover { color: var(--fg); }
 .pg.on { background: var(--fg); color: #06141d; font-weight: 600; }
+.pg-link { border-radius: 999px; padding: 6px 16px; color: var(--accent); text-decoration: none; font-weight: 500; white-space: nowrap; align-self: center; }
+.pg-link:hover { color: var(--fg); }
 .hud-top .add { margin-left: auto; }
 .timebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .clock { display: grid; line-height: 1.15; padding: 6px 14px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); margin-right: 6px; }
