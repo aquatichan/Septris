@@ -15,13 +15,18 @@ threshold at some hour 0-12 h before onset. PPV: share of alerts fired 0-12 h
 before onset. Alerts per 100 patient-days counts alerts over all evaluable
 patient-hours.
 
-Operating points, both chosen on validation patients before this script:
+Operating points, all chosen on validation patients (no test outcome used):
   utility  threshold maximising the official PhysioNet utility on home
            validation rows (outputs/results/utility_scores.csv, 03_evaluate.py)
   budget   threshold giving 50 alerts per 100 patient-days on home
            validation patients = the k = 5 review budget (5 reviews x 2
            shifts / 20 beds = 0.5 per patient-day). Computed here on
            validation rows only.
+  matched  thresholds giving the same alerts per 100 patient-days as
+           SIRS >= 2 and SIRS >= 3 on home validation patients, so Septris
+           and SIRS are compared at (nearly) equal alarm burden.
+Paired differences (Septris minus comparator) use the same patient resamples
+for both arms, so their CIs account for the shared patients.
 
 qSOFA: the dataset has no mental-status/GCS field, so full qSOFA cannot be
 computed. We report "qSOFA without mentation": positive when RR >= 22 and
@@ -78,17 +83,41 @@ def qsofa_partial(ids) -> np.ndarray:
     return rr.astype(int) + sbp.astype(int), F.sirs_count(base)
 
 
-def budget_threshold(rows, patients, H, blend) -> float:
-    """Threshold on home validation rows giving the k = 5 alert rate."""
-    vs = AL.test_set(rows.assign(split=np.where(rows.split == "val", "test", "x")), patients, H)
-    s = blend[vs.row_idx]
+def val_set(rows, patients, H):
+    """Home validation patients, in the same TestSet form."""
+    return AL.test_set(rows.assign(split=np.where(rows.split == "val", "test", "x")), patients, H)
+
+
+def rate_of(ts, score, thr):
+    st = AL.alert_stats(ts, score, thr)
+    return 100 * st["alerts"].sum() / (st["rows"].sum() / 24)
+
+
+def threshold_for_rate(vs, s, rate) -> float:
+    """Septris threshold giving `rate` alerts per 100 patient-days on validation rows (bisection)."""
     lo, hi = 0.0, 1.0
     for _ in range(30):
         mid = (lo + hi) / 2
-        st = AL.alert_stats(vs, s, mid)
-        rate = 100 * st["alerts"].sum() / (st["rows"].sum() / 24)
-        lo, hi = (mid, hi) if rate > BUDGET_ALERTS_PER_100_DAYS else (lo, mid)
+        lo, hi = (mid, hi) if rate_of(vs, s, mid) > rate else (lo, mid)
     return hi
+
+
+def paired(ts, st_a, st_b, name_a, name_b):
+    """Paired bootstrap differences (a - b) of the alert-table metrics on the same patient resamples."""
+    metrics = ("sensitivity", "ppv", "alerts_per_100_patient_days", "alerts_per_case_caught")
+    pa, pb = AL.table_row(ts, st_a), AL.table_row(ts, st_b)
+    diffs = {m: [] for m in metrics}
+    for b in range(C.N_BOOT):
+        idx = AL.boot_indices(ts.hospital, ts.n, b)
+        ra, rb = AL.table_row(ts, st_a, idx), AL.table_row(ts, st_b, idx)
+        for m in metrics:
+            diffs[m].append(ra[m] - rb[m])
+    out = {"a": name_a, "b": name_b}
+    for m in metrics:
+        out[m + "_a"], out[m + "_b"] = pa[m], pb[m]
+        out[m + "_diff"] = pa[m] - pb[m]
+        out[m + "_diff_ci"] = AL.ci(diffs[m])
+    return out
 
 
 def table_for(ts, score, thresholds, label):
@@ -184,7 +213,14 @@ def main():
     op = {}
     for H in C.HOSPITALS:
         u = utility[(utility.train == H) & (utility.test == H) & (utility.model == "lgbm_gru_blend")]
-        op[H] = {"utility": float(u.threshold.iloc[0]), "budget": budget_threshold(rows, patients, H, blend[H])}
+        vs = val_set(rows, patients, H)
+        sv = blend[H][vs.row_idx]
+        sirs_v = sirs_all[vs.row_idx].astype(float)
+        op[H] = {"utility": float(u.threshold.iloc[0]),
+                 "budget": threshold_for_rate(vs, sv, BUDGET_ALERTS_PER_100_DAYS)}
+        # alert-matched to SIRS: same alerts per 100 patient-days as SIRS >= c, on validation patients
+        for c in (2, 3):
+            op[H][f"matched_sirs_ge_{c}"] = threshold_for_rate(vs, sv, rate_of(vs, sirs_v, c))
         log(f"{H} operating points {op[H]}")
 
     result = {"config": CONFIG, "operating_points": op, "hospitals": {}}
@@ -220,7 +256,9 @@ def main():
         tables = {
             "septris": table_for(ts, sep, [(f"{t:.2f}", t) for t in TABLE_THRESHOLDS]
                                  + [("operating point: validation utility", op[T]["utility"]),
-                                    ("operating point: k = 5 budget", op[T]["budget"])], "Septris (home blend)"),
+                                    ("operating point: k = 5 budget", op[T]["budget"]),
+                                    ("alert-matched to SIRS >= 2", op[T]["matched_sirs_ge_2"]),
+                                    ("alert-matched to SIRS >= 3", op[T]["matched_sirs_ge_3"])], "Septris (home blend)"),
             "septris_transfer": table_for(ts, tr, [("source operating point: validation utility", op[O]["utility"]),
                                                    ("source operating point: k = 5 budget", op[O]["budget"])],
                                           f"Septris from Hospital {O}"),
@@ -228,6 +266,19 @@ def main():
             "qsofa_without_mentation": table_for(ts, q.astype(float), [("RR >= 22 and SBP <= 100", 2)],
                                                  "qSOFA without mentation"),
         }
+
+        log(f"[{T}] paired differences")
+        st = lambda score, thr: AL.alert_stats(ts, score, thr)  # noqa: E731
+        sirs_f = sirs.astype(float)
+        comparisons = [
+            ("Septris, validation utility", st(sep, op[T]["utility"]), "SIRS >= 2", st(sirs_f, 2)),
+            ("Septris, k = 5 budget", st(sep, op[T]["budget"]), "SIRS >= 2", st(sirs_f, 2)),
+            ("Septris, alert-matched to SIRS >= 2", st(sep, op[T]["matched_sirs_ge_2"]), "SIRS >= 2", st(sirs_f, 2)),
+            ("Septris, alert-matched to SIRS >= 3", st(sep, op[T]["matched_sirs_ge_3"]), "SIRS >= 3", st(sirs_f, 3)),
+            (f"Septris from Hospital {O}, source validation utility", st(tr, op[O]["utility"]),
+             "Septris (home), validation utility", st(sep, op[T]["utility"])),
+        ]
+        paired_diffs = [paired(ts, sa, sb, a, b) for a, sa, b, sb in comparisons]
 
         log(f"[{T}] decision curves")
         flags = {
@@ -255,7 +306,7 @@ def main():
         result["hospitals"][T] = {
             "patients": int(ts.n), "eligible_sepsis_patients": int((ts.group == ELIGIBLE).sum()),
             "evaluable_patient_hours": int(len(y)), "positive_hour_rate": float(y.mean()),
-            "calibration": calib, "threshold_tables": tables,
+            "calibration": calib, "threshold_tables": tables, "paired_differences": paired_diffs,
             "decision_curve": {"thresholds": DCA_GRID, "net_benefit": curves,
                                "septris_minus_sirs_ci": [[float(a), float(b)] for a, b in zip(lo, hi)],
                                "septris_minus_best_alternative_ci": [[float(a), float(b)] for a, b in zip(ulo, uhi)],

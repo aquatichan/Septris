@@ -11,11 +11,15 @@
  "operating_points": {
   "A": {
    "utility": 0.0273697271968348,
-   "budget": 0.033372124657034874
+   "budget": 0.033372124657034874,
+   "matched_sirs_ge_2": 0.018033014610409737,
+   "matched_sirs_ge_3": 0.033945051953196526
   },
   "B": {
    "utility": 0.0183884534953256,
-   "budget": 0.01653339248150587
+   "budget": 0.01653339248150587,
+   "matched_sirs_ge_2": 0.009959104470908642,
+   "matched_sirs_ge_3": 0.023097245953977108
   }
  },
  "hospitals": {
@@ -688,6 +692,86 @@
      ]
     }
    }
+  }
+ },
+ "paired_differences": {
+  "A": {
+   "a": "Septris, validation utility threshold",
+   "b": "SIRS >= 2",
+   "alerted_before_onset_diff": -0.012605042016806678,
+   "median_lead_h_diff": -1.0,
+   "share_ge_3h_diff": -0.037815126050420145,
+   "share_ge_6h_diff": -0.008403361344537896,
+   "share_ge_12h_diff": 0.008403361344537785,
+   "non_septic_share_alerted_diff": -0.3249460819554277,
+   "non_septic_alerts_per_100_patient_days_diff": -62.34860452869931,
+   "alerted_before_onset_diff_ci": [
+    -0.06614348218626294,
+    0.04552432216905899
+   ],
+   "median_lead_h_diff_ci": [
+    -7.0249999999999995,
+    7.0
+   ],
+   "share_ge_3h_diff_ci": [
+    -0.09583749999999999,
+    0.022001413658112194
+   ],
+   "share_ge_6h_diff_ci": [
+    -0.06787647058823527,
+    0.05072728066918559
+   ],
+   "share_ge_12h_diff_ci": [
+    -0.04828381757561328,
+    0.055293101394018884
+   ],
+   "non_septic_share_alerted_diff_ci": [
+    -0.3459844182391454,
+    -0.303064638822858
+   ],
+   "non_septic_alerts_per_100_patient_days_diff_ci": [
+    -66.35085189939245,
+    -58.61464685749995
+   ]
+  },
+  "B": {
+   "a": "Septris, validation utility threshold",
+   "b": "SIRS >= 2",
+   "alerted_before_onset_diff": -0.17910447761194026,
+   "median_lead_h_diff": 6.0,
+   "share_ge_3h_diff": -0.17164179104477606,
+   "share_ge_6h_diff": -0.20149253731343275,
+   "share_ge_12h_diff": -0.17910447761194026,
+   "non_septic_share_alerted_diff": -0.41831683168316824,
+   "non_septic_alerts_per_100_patient_days_diff": -62.90327258664861,
+   "alerted_before_onset_diff_ci": [
+    -0.2550406968442097,
+    -0.10313430059523805
+   ],
+   "median_lead_h_diff_ci": [
+    -1.0,
+    15.5
+   ],
+   "share_ge_3h_diff_ci": [
+    -0.2446948823919588,
+    -0.09746570121951226
+   ],
+   "share_ge_6h_diff_ci": [
+    -0.2728239845261122,
+    -0.11290322580645162
+   ],
+   "share_ge_12h_diff_ci": [
+    -0.24326719576719572,
+    -0.09989130434782614
+   ],
+   "non_septic_share_alerted_diff_ci": [
+    -0.43547009572967615,
+    -0.3941206467811786
+   ],
+   "non_septic_alerts_per_100_patient_days_diff_ci": [
+    -65.95013481882089,
+    -60.15149047057564
+   ]
   }
  }
 }

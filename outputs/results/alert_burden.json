@@ -130,11 +130,15 @@
  "operating_points": {
   "A": {
    "utility": 0.0273697271968348,
-   "budget": 0.033372124657034874
+   "budget": 0.033372124657034874,
+   "matched_sirs_ge_2": 0.018033014610409737,
+   "matched_sirs_ge_3": 0.033945051953196526
   },
   "B": {
    "utility": 0.0183884534953256,
-   "budget": 0.01653339248150587
+   "budget": 0.01653339248150587,
+   "matched_sirs_ge_2": 0.009959104470908642,
+   "matched_sirs_ge_3": 0.023097245953977108
   }
  },
  "hospitals": {
@@ -908,6 +912,64 @@
        13.878799343538502,
        18.011478674203495
       ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 2",
+      "threshold": 0.018033014610409737,
+      "sensitivity": 0.9117647058823529,
+      "ppv": 0.03468683215518659,
+      "alerts_per_100_patient_days": 124.75816099811999,
+      "alerts_per_case_caught": 28.032258064516128,
+      "cases_caught": 217,
+      "eligible_cases": 238,
+      "alerts": 6083,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.8832187338983352,
+       0.946920044827453
+      ],
+      "ppv_ci": [
+       0.03040684500782844,
+       0.038676797619516305
+      ],
+      "alerts_per_100_patient_days_ci": [
+       122.0312997950802,
+       127.77693717140444
+      ],
+      "alerts_per_case_caught_ci": [
+       25.30046567870742,
+       31.642960706932055
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 3",
+      "threshold": 0.033945051953196526,
+      "sensitivity": 0.6722689075630253,
+      "ppv": 0.06292860024203308,
+      "alerts_per_100_patient_days": 50.84259101008375,
+      "alerts_per_case_caught": 15.49375,
+      "cases_caught": 160,
+      "eligible_cases": 238,
+      "alerts": 2479,
+      "patient_days": 4875.833333333333,
+      "sensitivity_ci": [
+       0.6212870901080048,
+       0.7373384536610343
+      ],
+      "ppv_ci": [
+       0.05448574381945043,
+       0.07095528797956296
+      ],
+      "alerts_per_100_patient_days_ci": [
+       48.09621880413802,
+       54.56051615057027
+      ],
+      "alerts_per_case_caught_ci": [
+       13.810899936061382,
+       17.8957432775241
+      ]
      }
     ],
     "septris_transfer": [
@@ -1120,6 +1182,168 @@
      }
     ]
    },
+   "paired_differences": [
+    {
+     "a": "Septris, validation utility",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.7857142857142857,
+     "sensitivity_b": 0.7605042016806722,
+     "sensitivity_diff": 0.025210084033613467,
+     "sensitivity_diff_ci": [
+      -0.045947189922480675,
+      0.09532749858836817
+     ],
+     "ppv_a": 0.053176200057487785,
+     "ppv_b": 0.027837613918806958,
+     "ppv_diff": 0.025338586138680827,
+     "ppv_diff_ci": [
+      0.021271117479888944,
+      0.030461331555114466
+     ],
+     "alerts_per_100_patient_days_a": 71.35190565715263,
+     "alerts_per_100_patient_days_b": 123.77371389506068,
+     "alerts_per_100_patient_days_diff": -52.42180823790805,
+     "alerts_per_100_patient_days_diff_ci": [
+      -56.70981751587672,
+      -48.01261286166954
+     ],
+     "alerts_per_case_caught_a": 18.60427807486631,
+     "alerts_per_case_caught_b": 33.34254143646409,
+     "alerts_per_case_caught_diff": -14.738263361597777,
+     "alerts_per_case_caught_diff_ci": [
+      -19.03887121383523,
+      -11.58515695864795
+     ]
+    },
+    {
+     "a": "Septris, k = 5 budget",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.680672268907563,
+     "sensitivity_b": 0.7605042016806722,
+     "sensitivity_diff": -0.07983193277310918,
+     "sensitivity_diff_ci": [
+      -0.16206140350877202,
+      -0.007669250645994828
+     ],
+     "ppv_a": 0.0624509033778476,
+     "ppv_b": 0.027837613918806958,
+     "ppv_diff": 0.034613289459040644,
+     "ppv_diff_ci": [
+      0.02854346412628602,
+      0.04086322773666191
+     ],
+     "alerts_per_100_patient_days_a": 52.216715091437365,
+     "alerts_per_100_patient_days_b": 123.77371389506068,
+     "alerts_per_100_patient_days_diff": -71.55699880362332,
+     "alerts_per_100_patient_days_diff_ci": [
+      -75.64232942556923,
+      -67.2916122053863
+     ],
+     "alerts_per_case_caught_a": 15.716049382716049,
+     "alerts_per_case_caught_b": 33.34254143646409,
+     "alerts_per_case_caught_diff": -17.626492053748038,
+     "alerts_per_case_caught_diff_ci": [
+      -21.764355417064557,
+      -14.628186340822152
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 2",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.9117647058823529,
+     "sensitivity_b": 0.7605042016806722,
+     "sensitivity_diff": 0.1512605042016807,
+     "sensitivity_diff_ci": [
+      0.09713267543859641,
+      0.22688443905070121
+     ],
+     "ppv_a": 0.03468683215518659,
+     "ppv_b": 0.027837613918806958,
+     "ppv_diff": 0.006849218236379628,
+     "ppv_diff_ci": [
+      0.00437916868060304,
+      0.009649955828272359
+     ],
+     "alerts_per_100_patient_days_a": 124.75816099811999,
+     "alerts_per_100_patient_days_b": 123.77371389506068,
+     "alerts_per_100_patient_days_diff": 0.9844471030593098,
+     "alerts_per_100_patient_days_diff_ci": [
+      -2.8956198272120934,
+      5.057105841738219
+     ],
+     "alerts_per_case_caught_a": 28.032258064516128,
+     "alerts_per_case_caught_b": 33.34254143646409,
+     "alerts_per_case_caught_diff": -5.3102833719479605,
+     "alerts_per_case_caught_diff_ci": [
+      -8.800064409986142,
+      -2.9380773692382443
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 3",
+     "b": "SIRS >= 3",
+     "sensitivity_a": 0.6722689075630253,
+     "sensitivity_b": 0.42016806722689076,
+     "sensitivity_diff": 0.2521008403361345,
+     "sensitivity_diff_ci": [
+      0.18907433900280823,
+      0.330929750852039
+     ],
+     "ppv_a": 0.06292860024203308,
+     "ppv_b": 0.038148306900985855,
+     "ppv_diff": 0.02478029334104722,
+     "ppv_diff_ci": [
+      0.0165156929428536,
+      0.031811580443444266
+     ],
+     "alerts_per_100_patient_days_a": 50.84259101008375,
+     "alerts_per_100_patient_days_b": 47.84823107161169,
+     "alerts_per_100_patient_days_diff": 2.9943599384720585,
+     "alerts_per_100_patient_days_diff_ci": [
+      -0.7548897374230384,
+      7.102797790237339
+     ],
+     "alerts_per_case_caught_a": 15.49375,
+     "alerts_per_case_caught_b": 23.33,
+     "alerts_per_case_caught_diff": -7.836249999999998,
+     "alerts_per_case_caught_diff_ci": [
+      -11.954248434914206,
+      -4.946708530084765
+     ]
+    },
+    {
+     "a": "Septris from Hospital B, source validation utility",
+     "b": "Septris (home), validation utility",
+     "sensitivity_a": 0.7563025210084033,
+     "sensitivity_b": 0.7857142857142857,
+     "sensitivity_diff": -0.02941176470588236,
+     "sensitivity_diff_ci": [
+      -0.0776377021666159,
+      0.036310377809660455
+     ],
+     "ppv_a": 0.03800982276318599,
+     "ppv_b": 0.053176200057487785,
+     "ppv_diff": -0.015166377294301793,
+     "ppv_diff_ci": [
+      -0.019429709064911777,
+      -0.010837349412384447
+     ],
+     "alerts_per_100_patient_days_a": 96.04512049222356,
+     "alerts_per_100_patient_days_b": 71.35190565715263,
+     "alerts_per_100_patient_days_diff": 24.693214835070933,
+     "alerts_per_100_patient_days_diff_ci": [
+      20.832112411125276,
+      27.979187956989218
+     ],
+     "alerts_per_case_caught_a": 26.016666666666666,
+     "alerts_per_case_caught_b": 18.60427807486631,
+     "alerts_per_case_caught_diff": 7.4123885918003545,
+     "alerts_per_case_caught_diff_ci": [
+      5.187509659584837,
+      9.516123481667213
+     ]
+    }
+   ],
    "decision_curve": {
     "thresholds": [
      0.005,
@@ -3672,6 +3896,64 @@
        19.47035660282258,
        26.728135089758496
       ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 2",
+      "threshold": 0.009959104470908642,
+      "sensitivity": 0.8955223880597015,
+      "ppv": 0.025948539031836023,
+      "alerts_per_100_patient_days": 97.94349276974415,
+      "alerts_per_case_caught": 38.21666666666667,
+      "cases_caught": 120,
+      "eligible_cases": 134,
+      "alerts": 4586,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.8333333333333334,
+       0.9391943079443079
+      ],
+      "ppv_ci": [
+       0.021541717718457223,
+       0.02987358511693809
+      ],
+      "alerts_per_100_patient_days_ci": [
+       95.0151659072905,
+       101.51397624253185
+      ],
+      "alerts_per_case_caught_ci": [
+       33.233813023065935,
+       46.398687287414965
+      ]
+     },
+     {
+      "score": "Septris (home blend)",
+      "threshold_name": "alert-matched to SIRS >= 3",
+      "threshold": 0.023097245953977108,
+      "sensitivity": 0.6492537313432836,
+      "ppv": 0.060113154172560114,
+      "alerts_per_100_patient_days": 30.198887652947718,
+      "alerts_per_case_caught": 16.25287356321839,
+      "cases_caught": 87,
+      "eligible_cases": 134,
+      "alerts": 1414,
+      "patient_days": 4682.291666666667,
+      "sensitivity_ci": [
+       0.5714034205231387,
+       0.7242344827586207
+      ],
+      "ppv_ci": [
+       0.04988254970496486,
+       0.06923476005188067
+      ],
+      "alerts_per_100_patient_days_ci": [
+       27.095268810171266,
+       33.02977317492809
+      ],
+      "alerts_per_case_caught_ci": [
+       13.999462365591398,
+       19.70432805164319
+      ]
      }
     ],
     "septris_transfer": [
@@ -3884,6 +4166,168 @@
      }
     ]
    },
+   "paired_differences": [
+    {
+     "a": "Septris, validation utility",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.6940298507462687,
+     "sensitivity_b": 0.7611940298507462,
+     "sensitivity_diff": -0.06716417910447758,
+     "sensitivity_diff_ci": [
+      -0.15960144927536235,
+      0.023224637681159482
+     ],
+     "ppv_a": 0.0466294982260517,
+     "ppv_b": 0.020434502043450205,
+     "ppv_diff": 0.02619499618260149,
+     "ppv_diff_ci": [
+      0.02144224348188183,
+      0.03121988097569714
+     ],
+     "alerts_per_100_patient_days_a": 42.13748609566184,
+     "alerts_per_100_patient_days_b": 99.28898776418242,
+     "alerts_per_100_patient_days_diff": -57.15150166852058,
+     "alerts_per_100_patient_days_diff_ci": [
+      -60.550600478953996,
+      -54.06862916793323
+     ],
+     "alerts_per_case_caught_a": 21.21505376344086,
+     "alerts_per_case_caught_b": 45.57843137254902,
+     "alerts_per_case_caught_diff": -24.36337760910816,
+     "alerts_per_case_caught_diff_ci": [
+      -32.36296713053562,
+      -18.439378338268664
+     ]
+    },
+    {
+     "a": "Septris, k = 5 budget",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.7686567164179104,
+     "sensitivity_b": 0.7611940298507462,
+     "sensitivity_diff": 0.007462686567164201,
+     "sensitivity_diff_ci": [
+      -0.08189089417555383,
+      0.08462765957446812
+     ],
+     "ppv_a": 0.04400345125107852,
+     "ppv_b": 0.020434502043450205,
+     "ppv_diff": 0.023568949207628313,
+     "ppv_diff_ci": [
+      0.018797833473478326,
+      0.028205144780715598
+     ],
+     "alerts_per_100_patient_days_a": 49.505672969966625,
+     "alerts_per_100_patient_days_b": 99.28898776418242,
+     "alerts_per_100_patient_days_diff": -49.7833147942158,
+     "alerts_per_100_patient_days_diff_ci": [
+      -53.00091736277321,
+      -46.47011942967467
+     ],
+     "alerts_per_case_caught_a": 22.50485436893204,
+     "alerts_per_case_caught_b": 45.57843137254902,
+     "alerts_per_case_caught_diff": -23.07357700361698,
+     "alerts_per_case_caught_diff_ci": [
+      -31.540494623300365,
+      -17.576888487426665
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 2",
+     "b": "SIRS >= 2",
+     "sensitivity_a": 0.8955223880597015,
+     "sensitivity_b": 0.7611940298507462,
+     "sensitivity_diff": 0.13432835820895528,
+     "sensitivity_diff_ci": [
+      0.050281821786665175,
+      0.21791432912575967
+     ],
+     "ppv_a": 0.025948539031836023,
+     "ppv_b": 0.020434502043450205,
+     "ppv_diff": 0.005514036988385818,
+     "ppv_diff_ci": [
+      0.0030070440860814895,
+      0.008134658364689455
+     ],
+     "alerts_per_100_patient_days_a": 97.94349276974415,
+     "alerts_per_100_patient_days_b": 99.28898776418242,
+     "alerts_per_100_patient_days_diff": -1.345494994438269,
+     "alerts_per_100_patient_days_diff_ci": [
+      -4.463913895608903,
+      1.8822182970766326
+     ],
+     "alerts_per_case_caught_a": 38.21666666666667,
+     "alerts_per_case_caught_b": 45.57843137254902,
+     "alerts_per_case_caught_diff": -7.361764705882351,
+     "alerts_per_case_caught_diff_ci": [
+      -13.884106647019824,
+      -3.1685804440069654
+     ]
+    },
+    {
+     "a": "Septris, alert-matched to SIRS >= 3",
+     "b": "SIRS >= 3",
+     "sensitivity_a": 0.6492537313432836,
+     "sensitivity_b": 0.44029850746268656,
+     "sensitivity_diff": 0.208955223880597,
+     "sensitivity_diff_ci": [
+      0.10946921612186605,
+      0.30443143812709034
+     ],
+     "ppv_a": 0.060113154172560114,
+     "ppv_b": 0.03638814016172507,
+     "ppv_diff": 0.023725014010835044,
+     "ppv_diff_ci": [
+      0.014090861376035659,
+      0.03251723882771537
+     ],
+     "alerts_per_100_patient_days_a": 30.198887652947718,
+     "alerts_per_100_patient_days_b": 31.693882091212455,
+     "alerts_per_100_patient_days_diff": -1.4949944382647367,
+     "alerts_per_100_patient_days_diff_ci": [
+      -4.139788517835261,
+      1.3293266358887978
+     ],
+     "alerts_per_case_caught_a": 16.25287356321839,
+     "alerts_per_case_caught_b": 25.152542372881356,
+     "alerts_per_case_caught_diff": -8.899668809662966,
+     "alerts_per_case_caught_diff_ci": [
+      -15.629213733064192,
+      -4.515800529967196
+     ]
+    },
+    {
+     "a": "Septris from Hospital A, source validation utility",
+     "b": "Septris (home), validation utility",
+     "sensitivity_a": 0.6044776119402985,
+     "sensitivity_b": 0.6940298507462687,
+     "sensitivity_diff": -0.08955223880597019,
+     "sensitivity_diff_ci": [
+      -0.15443417331476086,
+      -0.02153985420934772
+     ],
+     "ppv_a": 0.04140461215932914,
+     "ppv_b": 0.0466294982260517,
+     "ppv_diff": -0.005224886066722556,
+     "ppv_diff_ci": [
+      -0.01018894731661398,
+      -0.00042033859106260855
+     ],
+     "alerts_per_100_patient_days_a": 40.74927697441601,
+     "alerts_per_100_patient_days_b": 42.13748609566184,
+     "alerts_per_100_patient_days_diff": -1.3882091212458292,
+     "alerts_per_100_patient_days_diff_ci": [
+      -3.6462240069267056,
+      0.6907323884510385
+     ],
+     "alerts_per_case_caught_a": 23.555555555555557,
+     "alerts_per_case_caught_b": 21.21505376344086,
+     "alerts_per_case_caught_diff": 2.340501792114697,
+     "alerts_per_case_caught_diff_ci": [
+      -0.04987366677021564,
+      5.40644290517535
+     ]
+    }
+   ],
    "decision_curve": {
     "thresholds": [
      0.005,

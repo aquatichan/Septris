@@ -323,6 +323,9 @@ def write_eval_summary():
             "subgroups": [{k: r[k] for k in ("subgroup", "model", "eligible_sepsis_patients", "auroc", "auroc_ci",
                                              "too_small_to_trust")} for r in sub if r["model"] == "Septris (home)"],
         }
+        entry["paired_alerts"] = h["paired_differences"]
+        entry["paired_lead"] = lt["paired_differences"][T]
+        entry["paired_subgroups"] = [r for r in sg["paired_differences"] if r["test_hospital"] == T]
         if rb:
             entry["robustness"] = [{k: r[k] for k in ("condition", "auroc_mean", "auroc_change",
                                                       "alerts_per_100_patient_days_mean", "sensitivity_mean")}

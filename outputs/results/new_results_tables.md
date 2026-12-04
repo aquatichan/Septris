@@ -2,10 +2,10 @@
 
 ### Operating points (chosen on validation patients)
 
-| Hospital model | Validation-utility threshold | k = 5 budget threshold |
-| --- | --- | --- |
-| A | 0.0274 | 0.0334 |
-| B | 0.0184 | 0.0165 |
+| Hospital model | Validation-utility threshold | k = 5 budget threshold | Alert-matched to SIRS ≥ 2 | Alert-matched to SIRS ≥ 3 |
+| --- | --- | --- | --- | --- |
+| A | 0.0274 | 0.0334 | 0.0180 | 0.0339 |
+| B | 0.0184 | 0.0165 | 0.0100 | 0.0231 |
 
 ### Hospital A test patients (3051 patients, 238 eligible sepsis, 117020 patient-hours, 2.36% of hours positive)
 
@@ -38,6 +38,8 @@ Brier score of always predicting the hourly prevalence: 0.0231.
 | Septris (home blend) | 0.50 (0.500) | 0.0% (0.0%–0.0%) | – | 0.0 (0.0–0.0) | – | 0/238 |
 | Septris (home blend) | operating point: validation utility (0.027) | 78.6% (72.7%–83.8%) | 5.3% | 71.4 (68.0–75.2) | 18.6 | 187/238 |
 | Septris (home blend) | operating point: k = 5 budget (0.033) | 68.1% (63.0%–74.2%) | 6.2% | 52.2 (49.3–55.9) | 15.7 | 162/238 |
+| Septris (home blend) | alert-matched to SIRS >= 2 (0.018) | 91.2% (88.3%–94.7%) | 3.5% | 124.8 (122.0–127.8) | 28.0 | 217/238 |
+| Septris (home blend) | alert-matched to SIRS >= 3 (0.034) | 67.2% (62.1%–73.7%) | 6.3% | 50.8 (48.1–54.6) | 15.5 | 160/238 |
 | Septris from Hospital B | source operating point: validation utility (0.018) | 75.6% (71.0%–80.8%) | 3.8% | 96.0 (92.9–100.4) | 26.0 | 180/238 |
 | Septris from Hospital B | source operating point: k = 5 budget (0.017) | 79.4% (74.8%–85.1%) | 3.7% | 105.6 (102.4–109.6) | 27.2 | 189/238 |
 | SIRS count | SIRS >= 1 (1.000) | 95.8% (93.2%–97.9%) | 2.3% | 193.8 (191.8–195.8) | 41.4 | 228/238 |
@@ -94,6 +96,8 @@ Brier score of always predicting the hourly prevalence: 0.0137.
 | Septris (home blend) | 0.50 (0.500) | 0.0% (0.0%–0.0%) | – | 0.0 (0.0–0.0) | – | 0/134 |
 | Septris (home blend) | operating point: validation utility (0.018) | 69.4% (62.9%–76.5%) | 4.7% | 42.1 (38.9–45.4) | 21.2 | 93/134 |
 | Septris (home blend) | operating point: k = 5 budget (0.017) | 76.9% (69.8%–83.1%) | 4.4% | 49.5 (46.3–52.8) | 22.5 | 103/134 |
+| Septris (home blend) | alert-matched to SIRS >= 2 (0.010) | 89.6% (83.3%–93.9%) | 2.6% | 97.9 (95.0–101.5) | 38.2 | 120/134 |
+| Septris (home blend) | alert-matched to SIRS >= 3 (0.023) | 64.9% (57.1%–72.4%) | 6.0% | 30.2 (27.1–33.0) | 16.3 | 87/134 |
 | Septris from Hospital A | source operating point: validation utility (0.027) | 60.4% (51.8%–68.4%) | 4.1% | 40.7 (38.3–43.3) | 23.6 | 81/134 |
 | Septris from Hospital A | source operating point: k = 5 budget (0.033) | 48.5% (40.4%–56.9%) | 4.9% | 27.4 (25.1–29.8) | 19.8 | 65/134 |
 | SIRS count | SIRS >= 1 (1.000) | 94.8% (90.8%–97.6%) | 1.5% | 181.3 (179.2–182.9) | 66.8 | 127/134 |
@@ -119,6 +123,23 @@ Brier score of always predicting the hourly prevalence: 0.0137.
 
 Net benefit per 1,000 patient-hours (true-positive alert hours minus weighted false-positive hours).
 
+### Paired differences in the alert table (Septris minus comparator; 95% CI from the same patient resamples)
+
+Alert-matched thresholds give Septris the same alerts per 100 patient-days as the SIRS cut-off on validation patients.
+
+| Test | Septris setting | Comparator | Sensitivity (Septris vs comparator) | Difference | Alerts / 100 pt-days (Septris vs comparator) | Difference | Alerts per case caught, difference | PPV, difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | Septris, validation utility | SIRS >= 2 | 78.6% vs 76.1% | **+2.5 pts** (-4.6 to +9.5) | 71.4 vs 123.8 | -52.4 (-56.7 to -48.0) | -14.7 (-19.0 to -11.6) | +2.5 pts (+2.1 to +3.0) |
+| A | Septris, k = 5 budget | SIRS >= 2 | 68.1% vs 76.1% | **-8.0 pts** (-16.2 to -0.8) | 52.2 vs 123.8 | -71.6 (-75.6 to -67.3) | -17.6 (-21.8 to -14.6) | +3.5 pts (+2.9 to +4.1) |
+| A | Septris, alert-matched to SIRS >= 2 | SIRS >= 2 | 91.2% vs 76.1% | **+15.1 pts** (+9.7 to +22.7) | 124.8 vs 123.8 | +1.0 (-2.9 to +5.1) | -5.3 (-8.8 to -2.9) | +0.7 pts (+0.4 to +1.0) |
+| A | Septris, alert-matched to SIRS >= 3 | SIRS >= 3 | 67.2% vs 42.0% | **+25.2 pts** (+18.9 to +33.1) | 50.8 vs 47.8 | +3.0 (-0.8 to +7.1) | -7.8 (-12.0 to -4.9) | +2.5 pts (+1.7 to +3.2) |
+| A | Septris from Hospital B, source validation utility | Septris (home), validation utility | 75.6% vs 78.6% | **-2.9 pts** (-7.8 to +3.6) | 96.0 vs 71.4 | +24.7 (+20.8 to +28.0) | +7.4 (+5.2 to +9.5) | -1.5 pts (-1.9 to -1.1) |
+| B | Septris, validation utility | SIRS >= 2 | 69.4% vs 76.1% | **-6.7 pts** (-16.0 to +2.3) | 42.1 vs 99.3 | -57.2 (-60.6 to -54.1) | -24.4 (-32.4 to -18.4) | +2.6 pts (+2.1 to +3.1) |
+| B | Septris, k = 5 budget | SIRS >= 2 | 76.9% vs 76.1% | **+0.7 pts** (-8.2 to +8.5) | 49.5 vs 99.3 | -49.8 (-53.0 to -46.5) | -23.1 (-31.5 to -17.6) | +2.4 pts (+1.9 to +2.8) |
+| B | Septris, alert-matched to SIRS >= 2 | SIRS >= 2 | 89.6% vs 76.1% | **+13.4 pts** (+5.0 to +21.8) | 97.9 vs 99.3 | -1.3 (-4.5 to +1.9) | -7.4 (-13.9 to -3.2) | +0.6 pts (+0.3 to +0.8) |
+| B | Septris, alert-matched to SIRS >= 3 | SIRS >= 3 | 64.9% vs 44.0% | **+20.9 pts** (+10.9 to +30.4) | 30.2 vs 31.7 | -1.5 (-4.1 to +1.3) | -8.9 (-15.6 to -4.5) | +2.4 pts (+1.4 to +3.3) |
+| B | Septris from Hospital A, source validation utility | Septris (home), validation utility | 60.4% vs 69.4% | **-9.0 pts** (-15.4 to -2.2) | 40.7 vs 42.1 | -1.4 (-3.6 to +0.7) | +2.3 (-0.0 to +5.4) | -0.5 pts (-1.0 to -0.0) |
+
 ### Lead time (first alert before recorded onset)
 
 | Test | Policy | Alerted before onset | Median lead (IQR; 95% CI of median) | ≥ 3 h | ≥ 6 h | ≥ 12 h | First alert in hour 0 | Non-sepsis ever alerted | Non-sepsis alerts / 100 pt-days |
@@ -135,6 +156,13 @@ Net benefit per 1,000 patient-hours (true-positive alert hours minus weighted fa
 | B (onset ≥ 12 h, n=117) | Septris, k = 5 budget threshold | 83.8% | 39 h, IQR 15–101, CI 32–52 | 77.8% (70.5%–85.1%) | 74.4% (66.4%–81.9%) | 65.0% (57.0%–74.4%) | 6.1% | 29.4% (27.9%–31.0%) | 40.9 |
 | B (all, n=134) | SIRS >= 2 | 88.1% | 35 h, IQR 16–98, CI 24–44 | 86.6% (80.2%–91.0%) | 82.8% (76.9%–88.2%) | 72.4% (64.0%–80.1%) | 0.8% | 67.3% (65.6%–68.8%) | 96.5 |
 | B (onset ≥ 12 h, n=117) | SIRS >= 2 | 91.5% | 39 h, IQR 20–104, CI 31–50 | 89.7% (83.3%–93.9%) | 88.9% (83.2%–93.0%) | 82.9% (75.2%–88.0%) | 0.9% | 67.3% (65.6%–68.8%) | 96.5 |
+
+**Paired lead-time differences, Septris (validation utility threshold) minus SIRS >= 2:**
+
+| Test | Alerted before onset | ≥ 3 h | ≥ 6 h | ≥ 12 h | Median lead (h) | Non-sepsis ever alerted | Non-sepsis alerts / 100 pt-days |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A | -1.3 pts (-6.6 to +4.6) | -3.8 pts (-9.6 to +2.2) | -0.8 pts (-6.8 to +5.1) | +0.8 pts (-4.8 to +5.5) | -1.0 (-7.0 to +7.0) | -32.5 pts (-34.6 to -30.3) | -62.3 (-66.4 to -58.6) |
+| B | -17.9 pts (-25.5 to -10.3) | -17.2 pts (-24.5 to -9.7) | -20.1 pts (-27.3 to -11.3) | -17.9 pts (-24.3 to -10.0) | +6.0 (-1.0 to +15.5) | -41.8 pts (-43.5 to -39.4) | -62.9 (-66.0 to -60.2) |
 
 ### Subgroups (hourly AUROC / AUPRC, 95% bootstrap CI)
 
@@ -176,6 +204,41 @@ Net benefit per 1,000 patient-hours (true-positive alert hours minus weighted fa
 | B | male | Septris (home) | 80 | 1566 | 0.777 (0.728–0.817) | 0.104 (0.086–0.155) |  |
 | B | male | Septris trained at A | 80 | 1566 | 0.717 (0.667–0.772) | 0.068 (0.045–0.108) |  |
 | B | male | SIRS count | 80 | 1566 | 0.620 (0.574–0.663) | 0.024 (0.018–0.034) |  |
+
+**Paired AUROC differences** (inside each bootstrap replicate):
+
+| Test | Comparison | AUROC difference | AUPRC difference |
+| --- | --- | --- | --- |
+| A | men minus women, home model | -0.037 (-0.080 to +0.008) | -0.029 (-0.088 to +0.013) |
+| A | men minus women, other hospital's model | -0.101 (-0.171 to -0.037) | -0.038 (-0.084 to -0.001) |
+| A | home minus other hospital's model, all | +0.091 (+0.067 to +0.114) | +0.029 (+0.016 to +0.048) |
+| A | Septris (home) minus SIRS, all | +0.194 (+0.161 to +0.225) | +0.075 (+0.058 to +0.104) |
+| A | home minus other hospital's model, age <45 | +0.048 (-0.030 to +0.113) | +0.080 (-0.001 to +0.169) |
+| A | Septris (home) minus SIRS, age <45 | +0.194 (+0.100 to +0.284) | +0.162 (+0.089 to +0.290) |
+| A | home minus other hospital's model, age 45-64 | +0.113 (+0.057 to +0.159) | +0.018 (-0.003 to +0.055) |
+| A | Septris (home) minus SIRS, age 45-64 | +0.200 (+0.150 to +0.258) | +0.065 (+0.042 to +0.125) |
+| A | home minus other hospital's model, age >=65 | +0.088 (+0.060 to +0.127) | +0.028 (+0.012 to +0.049) |
+| A | Septris (home) minus SIRS, age >=65 | +0.191 (+0.153 to +0.229) | +0.071 (+0.050 to +0.100) |
+| A | home minus other hospital's model, female | +0.055 (+0.021 to +0.092) | +0.022 (-0.001 to +0.056) |
+| A | Septris (home) minus SIRS, female | +0.182 (+0.141 to +0.227) | +0.091 (+0.063 to +0.149) |
+| A | home minus other hospital's model, male | +0.119 (+0.086 to +0.152) | +0.031 (+0.018 to +0.053) |
+| A | Septris (home) minus SIRS, male | +0.204 (+0.156 to +0.252) | +0.070 (+0.051 to +0.100) |
+| A | under 45 minus 65 and over, home model | +0.018 (-0.051 to +0.088) | +0.089 (+0.007 to +0.222) |
+| B | men minus women, home model | -0.061 (-0.132 to +0.006) | -0.039 (-0.109 to +0.023) |
+| B | men minus women, other hospital's model | -0.096 (-0.169 to -0.024) | -0.048 (-0.119 to +0.012) |
+| B | home minus other hospital's model, all | +0.044 (+0.014 to +0.073) | +0.035 (+0.006 to +0.061) |
+| B | Septris (home) minus SIRS, all | +0.147 (+0.115 to +0.185) | +0.092 (+0.077 to +0.133) |
+| B | home minus other hospital's model, age <45 | +0.044 (-0.002 to +0.098) | +0.101 (-0.051 to +0.226) |
+| B | Septris (home) minus SIRS, age <45 | +0.169 (+0.098 to +0.249) | +0.174 (+0.047 to +0.330) |
+| B | home minus other hospital's model, age 45-64 | +0.058 (+0.000 to +0.114) | +0.009 (-0.041 to +0.095) |
+| B | Septris (home) minus SIRS, age 45-64 | +0.127 (+0.074 to +0.194) | +0.097 (+0.062 to +0.174) |
+| B | home minus other hospital's model, age >=65 | +0.034 (-0.003 to +0.085) | +0.037 (+0.009 to +0.078) |
+| B | Septris (home) minus SIRS, age >=65 | +0.153 (+0.105 to +0.212) | +0.083 (+0.062 to +0.133) |
+| B | home minus other hospital's model, female | +0.025 (-0.012 to +0.063) | +0.027 (-0.034 to +0.101) |
+| B | Septris (home) minus SIRS, female | +0.131 (+0.096 to +0.180) | +0.114 (+0.079 to +0.195) |
+| B | home minus other hospital's model, male | +0.060 (+0.016 to +0.107) | +0.036 (+0.018 to +0.064) |
+| B | Septris (home) minus SIRS, male | +0.157 (+0.108 to +0.217) | +0.080 (+0.063 to +0.131) |
+| B | under 45 minus 65 and over, home model | +0.069 (-0.044 to +0.173) | +0.088 (-0.041 to +0.237) |
 
 ### Robustness (models frozen; mean of 3 seeds, min–max in brackets)
 

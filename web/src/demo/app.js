@@ -261,14 +261,18 @@ function renderEval() {
   const ur = e.useful_threshold_range[0];
   const ls = e.lead_septris, lr = e.lead_sirs;
   $("evalCards").innerHTML = [
+    (() => {
+      const m = e.paired_alerts.find(r => r.a === "Septris, alert-matched to SIRS >= 2");
+      return card("Same alert rate as SIRS ≥ 2", `${m.sensitivity_diff > 0 ? "+" : ""}${num(100 * m.sensitivity_diff)} pts`,
+        `sepsis cases caught: ${pct(m.sensitivity_a)} vs ${pct(m.sensitivity_b)} at ${num(m.alerts_per_100_patient_days_a)} vs ${num(m.alerts_per_100_patient_days_b)} alerts per 100 patient-days · paired CI ${num(100 * m.sensitivity_diff_ci[0])} to ${num(100 * m.sensitivity_diff_ci[1])} pts`);
+    })(),
     card("Hourly AUROC", `${num(e.auroc.auroc, 3)}`, `95% CI ${ivn(e.auroc.auroc_ci)} · SIRS ${num(e.auroc_sirs.auroc, 3)} · ${e.patients} test patients, ${e.eligible_sepsis_patients} with sepsis`),
     card("Sensitivity at the alert threshold", pct(op.sensitivity), `CI ${iv(op.sensitivity_ci)} · SIRS ≥ 2: ${pct(s2.sensitivity)} · caught = alerted 0–12 h before onset`),
     card("Alerts per 100 patient-days", num(op.alerts_per_100_patient_days), `CI ${ivn(op.alerts_per_100_patient_days_ci, 1)} · SIRS ≥ 2: ${num(s2.alerts_per_100_patient_days)}`),
     card("Alerts per sepsis case caught", num(op.alerts_per_case_caught), `PPV ${pct(op.ppv)} · SIRS ≥ 2: ${num(s2.alerts_per_case_caught)} alerts, PPV ${pct(s2.ppv)}`),
     card("Calibration (ECE)", num(cal.ece, 4), `Brier ${num(cal.brier, 4)} · observed/expected ${num(cal.observed_to_expected, 2)}`),
     card("Useful decision thresholds", ur ? `${pct(ur[0], 1)}–${pct(ur[1], 1)}` : "none", "Net benefit above SIRS ≥ 2, alerting everyone and alerting no one (95% CI)"),
-    card("Median first-alert lead time", `${num(ls.median_lead_h, 0)} h`, `IQR ${num(ls.lead_q1_h, 0)}–${num(ls.lead_q3_h, 0)} h · SIRS ≥ 2: ${num(lr.median_lead_h, 0)} h`),
-    card("Non-sepsis patients ever alerted", pct(ls.non_septic_share_alerted), `SIRS ≥ 2: ${pct(lr.non_septic_share_alerted)}`),
+    card("Median first-alert lead time", `${num(ls.median_lead_h, 0)} h`, `IQR ${num(ls.lead_q1_h, 0)}–${num(ls.lead_q3_h, 0)} h · SIRS ≥ 2: ${num(lr.median_lead_h, 0)} h · non-sepsis patients ever alerted ${pct(ls.non_septic_share_alerted)} vs ${pct(lr.non_septic_share_alerted)}`),
   ].join("");
   const weakest = e.subgroups.filter(s => s.subgroup !== "all").sort((a, b) => a.auroc - b.auroc)[0];
   const small = e.subgroups.filter(s => s.too_small_to_trust).map(s => `${s.subgroup} (${s.eligible_sepsis_patients} cases)`);
@@ -276,9 +280,18 @@ function renderEval() {
   const base = (e.robustness || []).find(r => r.condition === "baseline");
   $("fails").innerHTML = [
     `It is only a useful alarm when an alert is worth acting on at a risk of about ${ur ? pct(ur[1], 1) : "–"} or less; above that it almost never alerts and adds nothing over doing nothing.`,
+    (() => {
+      const o = e.paired_alerts.find(r => r.a === "Septris, validation utility");
+      return `At its own alert threshold it does not catch significantly more cases than SIRS ≥ 2 (${num(100 * o.sensitivity_diff)} pts, CI ${num(100 * o.sensitivity_diff_ci[0])} to ${num(100 * o.sensitivity_diff_ci[1])}); the gain there is ${num(-o.alerts_per_100_patient_days_diff)} fewer alerts per 100 patient-days.`;
+    })(),
     `Most alerts are false: ${num(op.alerts_per_case_caught)} alerts per sepsis case caught (PPV ${pct(op.ppv)}).`,
     `The first alert usually comes days early (median ${num(ls.median_lead_h, 0)} h before onset), much like SIRS (${num(lr.median_lead_h, 0)} h), so "lead time" mostly reflects early, non-specific alerts; Septris's gain is fewer false alerts (${pct(ls.non_septic_share_alerted)} vs ${pct(lr.non_septic_share_alerted)} of non-sepsis patients ever alerted).`,
-    `Weakest subgroup: ${weakest.subgroup}, AUROC ${num(weakest.auroc, 3)} (${ivn(weakest.auroc_ci)}).${small.length ? ` Too small to trust: ${small.join(", ")}.` : ""}`,
+    (() => {
+      const home = e.paired_subgroups.find(r => r.comparison === "men minus women, home model");
+      const other = e.paired_subgroups.find(r => r.comparison.startsWith("men minus women, other"));
+      const sig = c => c[0] > 0 || c[1] < 0;
+      return `Weakest subgroup: ${weakest.subgroup}, AUROC ${num(weakest.auroc, 3)} (${ivn(weakest.auroc_ci)}). Men minus women, paired: ${num(home.auroc_diff, 3)} (${num(home.auroc_diff_ci[0], 3)} to ${num(home.auroc_diff_ci[1], 3)}) with the home model${sig(home.auroc_diff_ci) ? "" : ", not distinguishable from zero"}; ${num(other.auroc_diff, 3)} (${num(other.auroc_diff_ci[0], 3)} to ${num(other.auroc_diff_ci[1], 3)}) with the other hospital's model${sig(other.auroc_diff_ci) ? ", a real gap" : ""}.${small.length ? ` Too small to trust: ${small.join(", ")}.` : ""}`;
+    })(),
     labs50 && base ? `With half the lab results missing, ranking barely moves (AUROC ${num(base.auroc_mean, 3)} → ${num(labs50.auroc_mean, 3)}) but the alert rate shifts from ${num(base.alerts_per_100_patient_days_mean)} to ${num(labs50.alerts_per_100_patient_days_mean)} per 100 patient-days and sensitivity from ${pct(base.sensitivity_mean)} to ${pct(labs50.sensitivity_mean)}: the threshold would need re-checking at a hospital that draws labs differently.` : "",
     "Raw LightGBM and GRU outputs are badly miscalibrated; only the frozen Platt step makes the score a usable probability.",
   ].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join("");

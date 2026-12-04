@@ -61,7 +61,7 @@ def main():
     patients = pd.read_csv(ROOT / "outputs/patients.csv")
     ops = json.loads((RES / "alert_burden.json").read_text())["operating_points"]
     sirs = np.load(SC / "sirs.npy")
-    out = {"config": CONFIG, "operating_points": ops, "hospitals": {}}
+    out = {"config": CONFIG, "operating_points": ops, "hospitals": {}, "paired_differences": {}}
     for T in C.HOSPITALS:
         ts = AL.test_set(rows, patients, T)
         fully = patients.set_index("patient_id").loc[ts.ids, "fully_observed"].to_numpy(bool)
@@ -81,6 +81,19 @@ def main():
                          "fully_observed": summarize(ts, st, fo)}
             leads[name] = st["first_lead"][ts.group == "eligible_septic"]
             print(T, name, {k: round(v, 3) for k, v in res[name]["all_eligible"].items() if not k.endswith("_ci")})
+        # paired differences, Septris (validation utility) minus SIRS >= 2, same patient resamples
+        sa = AL.alert_stats(ts, policies["Septris, validation utility threshold"][0], ops[T]["utility"])
+        sb = AL.alert_stats(ts, policies["SIRS >= 2"][0], 2)
+        keys = ["alerted_before_onset", "median_lead_h", "share_ge_3h", "share_ge_6h", "share_ge_12h",
+                "non_septic_share_alerted", "non_septic_alerts_per_100_patient_days"]
+        pa, pb = AL.lead_summary(ts, sa), AL.lead_summary(ts, sb)
+        boot = [(AL.lead_summary(ts, sa, idx), AL.lead_summary(ts, sb, idx))
+                for idx in (AL.boot_indices(T, ts.n, b) for b in range(C.N_BOOT))]
+        out["paired_differences"][T] = {
+            "a": "Septris, validation utility threshold", "b": "SIRS >= 2",
+            **{f"{k}_diff": pa[k] - pb[k] for k in keys},
+            **{f"{k}_diff_ci": AL.ci([x[k] - y[k] for x, y in boot]) for k in keys}}
+        print(T, "paired", {k: round(v, 3) for k, v in out["paired_differences"][T].items() if k.endswith("_diff")})
         out["hospitals"][T] = res
         plot(T, leads)
     (RES / "lead_time.json").write_text(json.dumps(AL.clean(out), indent=1, allow_nan=False))
