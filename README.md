@@ -214,6 +214,12 @@ python app/app.py                       # Gradio app, http://127.0.0.1:7860 (add
 ```
 
 The five-review headline table comes from `python scripts/19_five_review_final.py`.
+The alert-burden, lead-time, subgroup, robustness and demo numbers come from `make alarm`
+(see [Septris as an alarm](#septris-as-an-alarm-burden-calibration-lead-time-and-where-it-fails));
+seeds and settings for every run are written to `outputs/configs/`.
+
+**Web pages.** `cd web && python3 -m http.server 8000`, then open http://localhost:8000 (3D ward)
+or http://localhost:8000/demo.html (replay and try-a-case). No build step; three.js and fonts load from CDNs.
 
 **API (optional).** `make api` starts a local FastAPI server on
 http://127.0.0.1:8000 (docs at `/docs`). It serves the frozen LightGBM model,
@@ -315,6 +321,18 @@ vendor/     official PhysioNet 2019 scoring code (BSD-2)
   Models for Critical Care. *JMIR Medical Informatics* 9(12):e25022 (2021).
 - Libraries: LightGBM, scikit-learn, pandas, NumPy, PyArrow, Matplotlib,
   PyTorch, Gradio, FastAPI, Uvicorn, pytest; three.js (MIT) for the 3D ward.
+- Lundberg SM et al. From local explanations to global understanding with
+  explainable AI for trees. *Nature Machine Intelligence* 2:56–67 (2020).
+  The demo's in-browser TreeSHAP (`web/src/demo/model.js`) is our JavaScript
+  implementation of that paper's algorithm; Python uses LightGBM's built-in
+  `pred_contrib`.
+- Platt JC. Probabilistic outputs for support vector machines and comparisons
+  to regularized likelihood methods (1999), the calibration method used for both models.
+- Fonts: Source Serif 4 (Adobe) and IBM Plex Mono (IBM), both SIL Open Font
+  License, served by Google Fonts.
+- Voice commands use the browser's built-in Web Speech API. Ward sounds are
+  synthesized in code with the Web Audio API (no recorded audio files).
+- Hosting: Vercel.
 - Night-sky background in the ward: shader adapted from the **Galaxy**
   background in [React Bits](https://reactbits.dev/backgrounds/galaxy) by
   David Haz (MIT + Commons Clause), ported to three.js in `web/src/scene/galaxy.js`.
@@ -326,6 +344,6 @@ Data from PhysioNet Computing in Cardiology Challenge (see Sources).
 
 ## AI assistance
 
-Code, analysis scripts and documentation were drafted with Claude (Anthropic) during the Veritas AI hackathon weekend, but everything was reviewed by the team. Planning documents were drafted manually from research paper synthesis (https://drive.google.com/file/d/1knUZUf2W-wntAkIAkoB-wLlmNRLwzkvK/view?usp=sharing) and polished with Claude and ChatGPT. All results come from the code in this repository.
+Code, analysis scripts and documentation were drafted with Claude (Anthropic), through Claude Code, during the Veritas AI hackathon weekend and again for the AI for Medicine hackathon (the alert-burden, lead-time, subgroup, robustness and demo work), but everything was reviewed by the team. Planning documents were drafted manually from research paper synthesis (https://drive.google.com/file/d/1knUZUf2W-wntAkIAkoB-wLlmNRLwzkvK/view?usp=sharing) and polished with Claude and ChatGPT. All results come from the code in this repository.
 
 > **This project is a prototype and is not medical advice.**
