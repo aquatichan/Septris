@@ -1,0 +1,693 @@
+{
+ "config": {
+  "script": "scripts/24_lead_time.py",
+  "split": "test",
+  "n_boot": 200,
+  "bootstrap_seed": "numpy default_rng([2026, ord(hospital), b]); same as 03_evaluate.py",
+  "onset": "first SepsisLabel hour + 6",
+  "snooze_hours": 12,
+  "thresholds": "operating points from outputs/results/alert_burden.json; SIRS >= 2"
+ },
+ "operating_points": {
+  "A": {
+   "utility": 0.0273697271968348,
+   "budget": 0.033372124657034874
+  },
+  "B": {
+   "utility": 0.0183884534953256,
+   "budget": 0.01653339248150587
+  }
+ },
+ "hospitals": {
+  "A": {
+   "Septris, validation utility threshold": {
+    "threshold": 0.0273697271968348,
+    "all_eligible": {
+     "eligible_cases": 238,
+     "alerted_before_onset": 0.8697478991596639,
+     "median_lead_h": 38.0,
+     "lead_q1_h": 16.5,
+     "lead_q3_h": 83.5,
+     "share_ge_3h": 0.8403361344537815,
+     "share_ge_6h": 0.8235294117647058,
+     "share_ge_12h": 0.7310924369747899,
+     "share_first_alert_in_first_hour": 0.2028985507246377,
+     "non_septic_patients": 2782,
+     "non_septic_share_alerted": 0.4611790079079799,
+     "non_septic_alerts_per_100_patient_days": 58.90819729682289,
+     "alerted_before_onset_ci": [
+      0.8263277596258569,
+      0.9188375350140056
+     ],
+     "median_lead_h_ci": [
+      31.9875,
+      45.5125
+     ],
+     "lead_q1_h_ci": [
+      13.99375,
+      20.0
+     ],
+     "lead_q3_h_ci": [
+      69.21875,
+      97.5
+     ],
+     "share_ge_3h_ci": [
+      0.7974256939554535,
+      0.8912094621163518
+     ],
+     "share_ge_6h_ci": [
+      0.7809736686061594,
+      0.8777979783921085
+     ],
+     "share_ge_12h_ci": [
+      0.675796001480933,
+      0.7918937575030012
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.143708869389933,
+      0.2612149417035919
+     ],
+     "non_septic_share_alerted_ci": [
+      0.44398786176413524,
+      0.4815511623722804
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      55.76951192190086,
+      61.79804270958409
+     ]
+    },
+    "fully_observed": {
+     "eligible_cases": 211,
+     "alerted_before_onset": 0.8815165876777251,
+     "median_lead_h": 44.5,
+     "lead_q1_h": 21.0,
+     "lead_q3_h": 89.75,
+     "share_ge_3h": 0.8483412322274881,
+     "share_ge_6h": 0.8436018957345972,
+     "share_ge_12h": 0.8246445497630331,
+     "share_first_alert_in_first_hour": 0.20430107526881722,
+     "non_septic_patients": 2782,
+     "non_septic_share_alerted": 0.4611790079079799,
+     "non_septic_alerts_per_100_patient_days": 58.90819729682289,
+     "alerted_before_onset_ci": [
+      0.837782302850796,
+      0.9271948996178009
+     ],
+     "median_lead_h_ci": [
+      38.0,
+      51.0
+     ],
+     "lead_q1_h_ci": [
+      17.49375,
+      26.025000000000006
+     ],
+     "lead_q3_h_ci": [
+      73.0,
+      106.26875000000001
+     ],
+     "share_ge_3h_ci": [
+      0.7999541284403671,
+      0.902177704752275
+     ],
+     "share_ge_6h_ci": [
+      0.7951069161376546,
+      0.8967625126390293
+     ],
+     "share_ge_12h_ci": [
+      0.7722701496138996,
+      0.8786856268467709
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.14506188831318365,
+      0.26882266251842146
+     ],
+     "non_septic_share_alerted_ci": [
+      0.44398786176413524,
+      0.4815511623722804
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      55.76951192190086,
+      61.79804270958409
+     ]
+    }
+   },
+   "Septris, k = 5 budget threshold": {
+    "threshold": 0.033372124657034874,
+    "all_eligible": {
+     "eligible_cases": 238,
+     "alerted_before_onset": 0.7689075630252101,
+     "median_lead_h": 40.0,
+     "lead_q1_h": 16.0,
+     "lead_q3_h": 87.0,
+     "share_ge_3h": 0.7521008403361344,
+     "share_ge_6h": 0.7226890756302521,
+     "share_ge_12h": 0.6596638655462185,
+     "share_first_alert_in_first_hour": 0.15300546448087432,
+     "non_septic_patients": 2782,
+     "non_septic_share_alerted": 0.3364485981308411,
+     "non_septic_alerts_per_100_patient_days": 39.763618278626176,
+     "alerted_before_onset_ci": [
+      0.7164515046084355,
+      0.8201698252522767
+     ],
+     "median_lead_h_ci": [
+      35.0,
+      49.0125
+     ],
+     "lead_q1_h_ci": [
+      15.0,
+      21.5
+     ],
+     "lead_q3_h_ci": [
+      69.0,
+      104.20625000000004
+     ],
+     "share_ge_3h_ci": [
+      0.6991218469877006,
+      0.8059275608977768
+     ],
+     "share_ge_6h_ci": [
+      0.6751383125864454,
+      0.7815544359336655
+     ],
+     "share_ge_12h_ci": [
+      0.6039862068965517,
+      0.718579969432707
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.10955710530159195,
+      0.20327540106951875
+     ],
+     "non_septic_share_alerted_ci": [
+      0.32120684538530025,
+      0.3521825148576791
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      37.340668803241314,
+      42.37293613231905
+     ]
+    },
+    "fully_observed": {
+     "eligible_cases": 211,
+     "alerted_before_onset": 0.7914691943127962,
+     "median_lead_h": 46.0,
+     "lead_q1_h": 21.5,
+     "lead_q3_h": 93.5,
+     "share_ge_3h": 0.7772511848341233,
+     "share_ge_6h": 0.7677725118483413,
+     "share_ge_12h": 0.7440758293838863,
+     "share_first_alert_in_first_hour": 0.16167664670658682,
+     "non_septic_patients": 2782,
+     "non_septic_share_alerted": 0.3364485981308411,
+     "non_septic_alerts_per_100_patient_days": 39.763618278626176,
+     "alerted_before_onset_ci": [
+      0.7289518452033064,
+      0.8448736603023635
+     ],
+     "median_lead_h_ci": [
+      38.0,
+      56.025000000000006
+     ],
+     "lead_q1_h_ci": [
+      17.0,
+      27.0
+     ],
+     "lead_q3_h_ci": [
+      73.25,
+      121.0
+     ],
+     "share_ge_3h_ci": [
+      0.7182903149419844,
+      0.8318362306910076
+     ],
+     "share_ge_6h_ci": [
+      0.7053079600484262,
+      0.8238510781671159
+     ],
+     "share_ge_12h_ci": [
+      0.6801659669378116,
+      0.7991338608857561
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.11268456375838927,
+      0.2099502917242439
+     ],
+     "non_septic_share_alerted_ci": [
+      0.32120684538530025,
+      0.3521825148576791
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      37.340668803241314,
+      42.37293613231905
+     ]
+    }
+   },
+   "SIRS >= 2": {
+    "threshold": 2.0,
+    "all_eligible": {
+     "eligible_cases": 238,
+     "alerted_before_onset": 0.8823529411764706,
+     "median_lead_h": 39.0,
+     "lead_q1_h": 15.25,
+     "lead_q3_h": 87.0,
+     "share_ge_3h": 0.8781512605042017,
+     "share_ge_6h": 0.8319327731092437,
+     "share_ge_12h": 0.7226890756302521,
+     "share_first_alert_in_first_hour": 0.08095238095238096,
+     "non_septic_patients": 2782,
+     "non_septic_share_alerted": 0.7861250898634076,
+     "non_septic_alerts_per_100_patient_days": 121.2568018255222,
+     "alerted_before_onset_ci": [
+      0.842550505050505,
+      0.919207402848602
+     ],
+     "median_lead_h_ci": [
+      30.0,
+      46.05000000000001
+     ],
+     "lead_q1_h_ci": [
+      12.4875,
+      20.0
+     ],
+     "lead_q3_h_ci": [
+      72.0,
+      101.0
+     ],
+     "share_ge_3h_ci": [
+      0.8392825848849945,
+      0.9149551608932653
+     ],
+     "share_ge_6h_ci": [
+      0.7827600875060768,
+      0.8745364597451885
+     ],
+     "share_ge_12h_ci": [
+      0.6703283837806967,
+      0.7783133253301321
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.04949773505307929,
+      0.1202644230769231
+     ],
+     "non_septic_share_alerted_ci": [
+      0.7681730763263077,
+      0.8004508938032375
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      118.5339798183234,
+      124.43865050868352
+     ]
+    },
+    "fully_observed": {
+     "eligible_cases": 211,
+     "alerted_before_onset": 0.919431279620853,
+     "median_lead_h": 44.0,
+     "lead_q1_h": 19.25,
+     "lead_q3_h": 88.0,
+     "share_ge_3h": 0.9146919431279621,
+     "share_ge_6h": 0.9004739336492891,
+     "share_ge_12h": 0.8151658767772512,
+     "share_first_alert_in_first_hour": 0.08247422680412371,
+     "non_septic_patients": 2782,
+     "non_septic_share_alerted": 0.7861250898634076,
+     "non_septic_alerts_per_100_patient_days": 121.2568018255222,
+     "alerted_before_onset_ci": [
+      0.8827805077805078,
+      0.949583240098456
+     ],
+     "median_lead_h_ci": [
+      38.0,
+      50.0
+     ],
+     "lead_q1_h_ci": [
+      16.24375,
+      25.0
+     ],
+     "lead_q3_h_ci": [
+      73.0,
+      104.525
+     ],
+     "share_ge_3h_ci": [
+      0.8793817572712045,
+      0.9466842105263158
+     ],
+     "share_ge_6h_ci": [
+      0.8632578397212544,
+      0.9343793438976925
+     ],
+     "share_ge_12h_ci": [
+      0.7624875640927528,
+      0.8654738656637253
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.04784924083508141,
+      0.12310734463276837
+     ],
+     "non_septic_share_alerted_ci": [
+      0.7681730763263077,
+      0.8004508938032375
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      118.5339798183234,
+      124.43865050868352
+     ]
+    }
+   }
+  },
+  "B": {
+   "Septris, validation utility threshold": {
+    "threshold": 0.0183884534953256,
+    "all_eligible": {
+     "eligible_cases": 134,
+     "alerted_before_onset": 0.7014925373134329,
+     "median_lead_h": 41.0,
+     "lead_q1_h": 16.25,
+     "lead_q3_h": 102.75,
+     "share_ge_3h": 0.6940298507462687,
+     "share_ge_6h": 0.6268656716417911,
+     "share_ge_12h": 0.5447761194029851,
+     "share_first_alert_in_first_hour": 0.07446808510638298,
+     "non_septic_patients": 2828,
+     "non_septic_share_alerted": 0.2545968882602546,
+     "non_septic_alerts_per_100_patient_days": 33.57470875429013,
+     "alerted_before_onset_ci": [
+      0.6347403816077573,
+      0.7678755903187722
+     ],
+     "median_lead_h_ci": [
+      32.975,
+      51.53750000000001
+     ],
+     "lead_q1_h_ci": [
+      8.4875,
+      26.012500000000003
+     ],
+     "lead_q3_h_ci": [
+      72.0,
+      148.5
+     ],
+     "share_ge_3h_ci": [
+      0.6291436239427456,
+      0.7604712502197996
+     ],
+     "share_ge_6h_ci": [
+      0.5470935072142065,
+      0.7017637178051511
+     ],
+     "share_ge_12h_ci": [
+      0.4692045454545455,
+      0.6307663640059629
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.03393957094307562,
+      0.12631578947368421
+     ],
+     "non_septic_share_alerted_ci": [
+      0.2383926459208701,
+      0.27112541073384444
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      31.19151453939751,
+      35.98319454969125
+     ]
+    },
+    "fully_observed": {
+     "eligible_cases": 117,
+     "alerted_before_onset": 0.7606837606837606,
+     "median_lead_h": 42.0,
+     "lead_q1_h": 18.0,
+     "lead_q3_h": 104.0,
+     "share_ge_3h": 0.7521367521367521,
+     "share_ge_6h": 0.7008547008547008,
+     "share_ge_12h": 0.6239316239316239,
+     "share_first_alert_in_first_hour": 0.06741573033707865,
+     "non_septic_patients": 2828,
+     "non_septic_share_alerted": 0.2545968882602546,
+     "non_septic_alerts_per_100_patient_days": 33.57470875429013,
+     "alerted_before_onset_ci": [
+      0.6938551736484068,
+      0.8359780047132758
+     ],
+     "median_lead_h_ci": [
+      36.975,
+      54.53750000000001
+     ],
+     "lead_q1_h_ci": [
+      10.975000000000001,
+      31.018750000000004
+     ],
+     "lead_q3_h_ci": [
+      76.4625,
+      152.0
+     ],
+     "share_ge_3h_ci": [
+      0.6840544157002676,
+      0.8320955223880597
+     ],
+     "share_ge_6h_ci": [
+      0.6260098864601837,
+      0.7819696969696971
+     ],
+     "share_ge_12h_ci": [
+      0.5415340909090909,
+      0.7145255863539446
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.028445378151260504,
+      0.116983016983017
+     ],
+     "non_septic_share_alerted_ci": [
+      0.2383926459208701,
+      0.27112541073384444
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      31.19151453939751,
+      35.98319454969125
+     ]
+    }
+   },
+   "Septris, k = 5 budget threshold": {
+    "threshold": 0.01653339248150587,
+    "all_eligible": {
+     "eligible_cases": 134,
+     "alerted_before_onset": 0.7761194029850746,
+     "median_lead_h": 38.0,
+     "lead_q1_h": 10.75,
+     "lead_q3_h": 96.5,
+     "share_ge_3h": 0.7238805970149254,
+     "share_ge_6h": 0.664179104477612,
+     "share_ge_12h": 0.5671641791044776,
+     "share_first_alert_in_first_hour": 0.0673076923076923,
+     "non_septic_patients": 2828,
+     "non_septic_share_alerted": 0.29384724186704386,
+     "non_septic_alerts_per_100_patient_days": 40.860443756948804,
+     "alerted_before_onset_ci": [
+      0.698265008682709,
+      0.8371428571428572
+     ],
+     "median_lead_h_ci": [
+      27.950000000000003,
+      48.0
+     ],
+     "lead_q1_h_ci": [
+      6.0,
+      20.0
+     ],
+     "lead_q3_h_ci": [
+      55.9625,
+      129.525
+     ],
+     "share_ge_3h_ci": [
+      0.650340909090909,
+      0.7914408898413184
+     ],
+     "share_ge_6h_ci": [
+      0.5808047385620916,
+      0.7368607689436356
+     ],
+     "share_ge_12h_ci": [
+      0.47794117647058826,
+      0.6636454545454546
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.030477190876350542,
+      0.11342415316642121
+     ],
+     "non_septic_share_alerted_ci": [
+      0.2791928011243089,
+      0.3104980303118681
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      38.51477967396426,
+      43.50208957035002
+     ]
+    },
+    "fully_observed": {
+     "eligible_cases": 117,
+     "alerted_before_onset": 0.8376068376068376,
+     "median_lead_h": 39.0,
+     "lead_q1_h": 15.25,
+     "lead_q3_h": 101.0,
+     "share_ge_3h": 0.7777777777777778,
+     "share_ge_6h": 0.7435897435897436,
+     "share_ge_12h": 0.6495726495726496,
+     "share_first_alert_in_first_hour": 0.061224489795918366,
+     "non_septic_patients": 2828,
+     "non_septic_share_alerted": 0.29384724186704386,
+     "non_septic_alerts_per_100_patient_days": 40.860443756948804,
+     "alerted_before_onset_ci": [
+      0.7679964285714286,
+      0.8889393939393939
+     ],
+     "median_lead_h_ci": [
+      31.9875,
+      52.025000000000006
+     ],
+     "lead_q1_h_ci": [
+      9.0,
+      23.0
+     ],
+     "lead_q3_h_ci": [
+      70.23125,
+      141.05
+     ],
+     "share_ge_3h_ci": [
+      0.7053079600484262,
+      0.8507819597663855
+     ],
+     "share_ge_6h_ci": [
+      0.6637891849529781,
+      0.8189206923458892
+     ],
+     "share_ge_12h_ci": [
+      0.5700877192982456,
+      0.7444026733500418
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.025972417017297803,
+      0.1111111111111111
+     ],
+     "non_septic_share_alerted_ci": [
+      0.2791928011243089,
+      0.3104980303118681
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      38.51477967396426,
+      43.50208957035002
+     ]
+    }
+   },
+   "SIRS >= 2": {
+    "threshold": 2.0,
+    "all_eligible": {
+     "eligible_cases": 134,
+     "alerted_before_onset": 0.8805970149253731,
+     "median_lead_h": 35.0,
+     "lead_q1_h": 16.0,
+     "lead_q3_h": 97.75,
+     "share_ge_3h": 0.8656716417910447,
+     "share_ge_6h": 0.8283582089552238,
+     "share_ge_12h": 0.7238805970149254,
+     "share_first_alert_in_first_hour": 0.00847457627118644,
+     "non_septic_patients": 2828,
+     "non_septic_share_alerted": 0.6729137199434229,
+     "non_septic_alerts_per_100_patient_days": 96.47798134093874,
+     "alerted_before_onset_ci": [
+      0.8115799383772682,
+      0.9197468245301454
+     ],
+     "median_lead_h_ci": [
+      24.0,
+      44.0
+     ],
+     "lead_q1_h_ci": [
+      10.74375,
+      21.0
+     ],
+     "lead_q3_h_ci": [
+      61.0,
+      130.80625
+     ],
+     "share_ge_3h_ci": [
+      0.8015476190476191,
+      0.9104688252286952
+     ],
+     "share_ge_6h_ci": [
+      0.7686069651741294,
+      0.8823831587429493
+     ],
+     "share_ge_12h_ci": [
+      0.6402732225983919,
+      0.8013710774312639
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.0,
+      0.02654867256637168
+     ],
+     "non_septic_share_alerted_ci": [
+      0.6559985821814428,
+      0.6877743006164059
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      93.61334459306343,
+      99.55842544902467
+     ]
+    },
+    "fully_observed": {
+     "eligible_cases": 117,
+     "alerted_before_onset": 0.9145299145299145,
+     "median_lead_h": 39.0,
+     "lead_q1_h": 20.0,
+     "lead_q3_h": 103.5,
+     "share_ge_3h": 0.8974358974358975,
+     "share_ge_6h": 0.8888888888888888,
+     "share_ge_12h": 0.8290598290598291,
+     "share_first_alert_in_first_hour": 0.009345794392523364,
+     "non_septic_patients": 2828,
+     "non_septic_share_alerted": 0.6729137199434229,
+     "non_septic_alerts_per_100_patient_days": 96.47798134093874,
+     "alerted_before_onset_ci": [
+      0.8529139433551198,
+      0.9527687835749503
+     ],
+     "median_lead_h_ci": [
+      30.9875,
+      50.0
+     ],
+     "lead_q1_h_ci": [
+      16.0,
+      24.0
+     ],
+     "lead_q3_h_ci": [
+      78.375,
+      139.76875
+     ],
+     "share_ge_3h_ci": [
+      0.8332207207207207,
+      0.9387843833185449
+     ],
+     "share_ge_6h_ci": [
+      0.8317594537815126,
+      0.9304497751124438
+     ],
+     "share_ge_12h_ci": [
+      0.7518895348837209,
+      0.8797522214627478
+     ],
+     "share_first_alert_in_first_hour_ci": [
+      0.0,
+      0.029463872163038456
+     ],
+     "non_septic_share_alerted_ci": [
+      0.6559985821814428,
+      0.6877743006164059
+     ],
+     "non_septic_alerts_per_100_patient_days_ci": [
+      93.61334459306343,
+      99.55842544902467
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "script": "scripts/24_lead_time.py",
+ "split": "test",
+ "n_boot": 200,
+ "bootstrap_seed": "numpy default_rng([2026, ord(hospital), b]); same as 03_evaluate.py",
+ "onset": "first SepsisLabel hour + 6",
+ "snooze_hours": 12,
+ "thresholds": "operating points from outputs/results/alert_burden.json; SIRS >= 2"
+}
