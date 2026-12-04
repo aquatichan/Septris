@@ -13,7 +13,7 @@ export function createCameraRig(world) {
     const narrow = window.innerWidth < 860;
     const span = freeSpan();
     const wide = (span.right - span.left) / window.innerHeight; // the part of the screen the ward can use
-    const d = narrow ? Math.max(2.6, 1.65 / wide) : Math.max(1.1, 1.9 / wide); // keep the full ward in view
+    const d = narrow ? 2.6 : Math.max(1.1, 1.9 / wide); // pull back on tall or narrow views
     const cx = 8; // centre of ward + lobby
     return [new THREE.Vector3(cx, 34 * d, 36 * d), new THREE.Vector3(cx, 0, 1.5)];
   }
