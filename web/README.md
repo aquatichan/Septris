@@ -10,7 +10,7 @@ answer key, clickable beds, a guided tour, and typed or spoken commands.
 
 ```bash
 cd web
-python -m http.server 8000     # then open http://localhost:8000
+python3 -m http.server 8000    # then open http://localhost:8000 (or /demo.html)
 ```
 
 It needs to be served over http (opening index.html as a file won't load the
@@ -49,7 +49,7 @@ jsDelivr, so the demo browser needs network access.
 | `src/scene/world.js` | Renderer, lights, bloom, room, nurse station |
 | `src/scene/beds.js` | The 20 bed bays; `update()` restyles them for the current review |
 | `src/scene/camera.js` | Camera moves (`overview()`, `bed(n)`) |
-| `src/ui/panel.js` | Right panel: This review, Bed chart, Results, About |
+| `src/ui/panel.js` | Right panel tabs: Priority, Patient, Queue |
 | `src/ui/chart.js` | Canvas chart of one patient's stay |
 | `src/ui/tour.js` | The 5-step guided tour |
 | `src/commands.js` | Sentence → action rules, shared by voice and typing |
